@@ -4,6 +4,7 @@ import Link from "next/link";
 import styles from "./page.module.css";
 import { BartenderBanner } from "@/components/BartenderBanner";
 import { ROCKEFELLERS_URL } from "@/lib/links";
+import logo from "@/public/brand/seadrift-logo-on-dark.png";
 
 export const metadata: Metadata = {
   title: "Home",
@@ -275,20 +276,14 @@ export default function HomePage() {
           </div>
 
           <div className={styles.badge} aria-hidden="true">
-            <div>
-              <div className={styles.badgeName1}>SEADRIFT</div>
-              <svg className={styles.wave} viewBox="0 0 60 22">
-                <path
-                  d="M2 15c5-5 9 4 14 0s9 4 14 0 9 4 14 0 9 4 14 0"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M8 8c4-3 7 2 11 0"
-                  strokeLinecap="round"
-                  opacity=".7"
-                />
-              </svg>
-              <div className={styles.badgeName2}>SPORTS BAR &amp; GRILL</div>
+            <div className={styles.badgeInner}>
+              <Image
+                src={logo}
+                alt=""
+                className={styles.badgeLogo}
+                sizes="190px"
+              />
+              <div className={styles.badgeTown}>Ormond Beach, FL</div>
             </div>
           </div>
 
@@ -308,7 +303,7 @@ export default function HomePage() {
               <li>Games</li>
             </ul>
             <div className={styles.acts}>
-              <Link className="btn btn-red" href="/menu">
+              <Link className="btn btn-brand" href="/menu">
                 View Menu
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M8.1 13.34l2.83-2.83L3.91 3.5a4 4 0 0 0 0 5.66l4.19 4.18zm6.78-1.81a4.6 4.6 0 0 0 4.24-1.23l.02-.02a4.6 4.6 0 0 0 0-6.5l-6.5 6.5 2.24 1.25zM14.5 14.5L20 20l-1.4 1.4-5.5-5.5-5.5 5.5L6.2 20l9.9-9.9" />
@@ -414,7 +409,7 @@ export default function HomePage() {
             />
             <div className={styles.tc}>
               <h3>Delicious Food</h3>
-              <Link className="btn btn-red btn-sm" href="/menu">
+              <Link className="btn btn-brand btn-sm" href="/menu">
                 View Menu
               </Link>
             </div>
@@ -428,7 +423,7 @@ export default function HomePage() {
             />
             <div className={styles.tc}>
               <h3>Ice Cold Drinks</h3>
-              <Link className="btn btn-red btn-sm" href="/drinks">
+              <Link className="btn btn-brand btn-sm" href="/drinks">
                 Drinks Menu
               </Link>
             </div>
@@ -535,7 +530,7 @@ export default function HomePage() {
               <div className={styles.kb}>
                 <h3>Need To Book A Party?</h3>
                 <p>We will help celebrate any party. Just call and ask for a manager.</p>
-                <a className="btn btn-red btn-sm" href="tel:+13863339786">
+                <a className="btn btn-brand btn-sm" href="tel:+13863339786">
                   Call 386-333-9786
                 </a>
               </div>
@@ -561,7 +556,7 @@ export default function HomePage() {
               <strong>the game, the music, or just to hang with friends</strong>{" "}
               — you&apos;re always welcome at Seadrift.
             </p>
-            <Link className="btn btn-red" href="/menu">
+            <Link className="btn btn-brand" href="/menu">
               See The Menu
             </Link>
           </div>
@@ -609,7 +604,7 @@ export default function HomePage() {
                 </p>
               </div>
               <a
-                className="btn btn-red"
+                className="btn btn-brand"
                 href={ROCKEFELLERS_URL}
                 target="_blank"
                 rel="noopener noreferrer"

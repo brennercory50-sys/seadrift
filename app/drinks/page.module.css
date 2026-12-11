@@ -36,7 +36,7 @@
   display: block;
   font-family: var(--font-script);
   font-weight: 400;
-  color: var(--red);
+  color: var(--brand);
   text-transform: uppercase;
   font-size: clamp(1.6rem, 3.4vw, 2.6rem);
   transform: skewX(-6deg);
@@ -52,7 +52,8 @@
 
 /* ---------- info bar ---------- */
 .servedbar {
-  background: var(--red);
+  background: var(--brand);
+  color: var(--on-brand);
   padding: 0.85rem 0;
 }
 
@@ -115,8 +116,9 @@
 }
 
 .jump a:hover {
-  background: var(--red);
-  border-color: var(--red);
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
 }
 
 /* ---------- sections ---------- */
@@ -142,7 +144,7 @@
   top: 0.15em;
   bottom: 0.15em;
   width: 4px;
-  background: var(--red);
+  background: var(--brand);
 }
 
 .dsecHead h2 {
@@ -197,7 +199,7 @@
   font-family: var(--font-heading);
   font-weight: 600;
   font-size: 1rem;
-  color: var(--red);
+  color: var(--brand);
   white-space: nowrap;
 }
 
@@ -213,8 +215,8 @@
   font-family: var(--font-heading);
   font-size: 0.58rem;
   letter-spacing: 0.14em;
-  background: var(--red);
-  color: #fff;
+  background: var(--brand);
+  color: var(--on-brand);
   padding: 0.15rem 0.4rem;
   margin-left: 0.6rem;
   vertical-align: middle;

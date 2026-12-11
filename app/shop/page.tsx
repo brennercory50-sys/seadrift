@@ -95,7 +95,7 @@ export default function ShopPage() {
               Give us a call and we&apos;ll set it aside for you. Sizes run out
               fast on game days.
             </p>
-            <a className="btn btn-red" href="tel:+13863339786">
+            <a className="btn btn-brand" href="tel:+13863339786">
               Call 386-333-9786
             </a>
           </div>

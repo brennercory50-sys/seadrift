@@ -139,7 +139,7 @@ export default function DrinksPage() {
               menu.
             </p>
             <div className={styles.acts}>
-              <Link className="btn btn-red" href="/menu">
+              <Link className="btn btn-brand" href="/menu">
                 Food Menu
               </Link>
               <a className={`btn btn-ghost ${styles.ctaGhost}`} href="tel:+13863339786">

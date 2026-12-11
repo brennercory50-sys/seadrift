@@ -11,7 +11,7 @@ export function MobileDock() {
     <div className="dock">
       {isMenu ? (
         <>
-          <a className="btn btn-red btn-sm" href="tel:+13863339786">
+          <a className="btn btn-brand btn-sm" href="tel:+13863339786">
             Call To Order
           </a>
           <Link className="btn btn-ghost btn-sm" href="/#contact">
@@ -20,7 +20,7 @@ export function MobileDock() {
         </>
       ) : (
         <>
-          <Link className="btn btn-red btn-sm" href="/menu">
+          <Link className="btn btn-brand btn-sm" href="/menu">
             View Menu
           </Link>
           <a className="btn btn-ghost btn-sm" href="tel:+13863339786">

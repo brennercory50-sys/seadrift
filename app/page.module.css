@@ -89,7 +89,7 @@
   display: block;
   font-family: var(--font-script);
   font-weight: 400;
-  color: var(--red);
+  color: var(--brand);
   text-transform: uppercase;
   font-size: clamp(2.4rem, 6vw, 4.8rem);
   transform: skewX(-6deg);
@@ -135,7 +135,7 @@
 
 .pills li + li::before {
   content: "◆";
-  color: var(--red);
+  color: var(--brand);
   margin: 0 0.85rem;
   font-size: 0.6rem;
   vertical-align: middle;
@@ -154,43 +154,39 @@
   top: 50%;
   transform: translateY(-50%);
   z-index: 2;
-  width: clamp(140px, 17vw, 215px);
+  width: clamp(160px, 17vw, 230px);
   aspect-ratio: 1;
   border-radius: 50%;
   border: 3px solid rgba(255, 255, 255, 0.85);
-  background: rgba(13, 13, 13, 0.55);
+  background: rgba(13, 13, 13, 0.6);
   backdrop-filter: blur(3px);
   display: grid;
   place-items: center;
   text-align: center;
-  padding: 1.1rem;
   box-shadow:
-    0 0 46px rgba(80, 170, 255, 0.35),
-    inset 0 0 26px rgba(80, 170, 255, 0.16);
+    0 0 46px rgba(0, 154, 166, 0.4),
+    inset 0 0 26px rgba(0, 154, 166, 0.18);
 }
 
-.badgeName1 {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: clamp(0.95rem, 1.7vw, 1.5rem);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+/* The logo is about 3:1, so it sits across the middle of the circle,
+   where the circle is widest. */
+.badgeInner {
+  width: 84%;
 }
 
-.wave {
-  width: 52%;
-  margin: 0.3rem auto;
-  stroke: #fff;
-  fill: none;
-  stroke-width: 1.6;
+.badgeLogo {
+  width: 100%;
+  height: auto;
 }
 
-.badgeName2 {
+.badgeTown {
   font-family: var(--font-heading);
   font-weight: 500;
-  font-size: clamp(0.5rem, 0.85vw, 0.72rem);
-  letter-spacing: 0.13em;
+  font-size: clamp(0.5rem, 0.75vw, 0.66rem);
+  letter-spacing: 0.22em;
   text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+  margin-top: 0.55rem;
 }
 
 @media (max-width: 1080px) {
@@ -434,8 +430,8 @@
 }
 
 .date .m {
-  background: var(--red);
-  color: #fff;
+  background: var(--palm);
+  color: var(--on-brand);
   width: 100%;
   text-align: center;
   font-family: var(--font-heading);
@@ -531,7 +527,7 @@
   left: 1.6rem;
   width: 34px;
   height: 3px;
-  background: var(--red);
+  background: var(--brand);
 }
 
 .kb h3 {
@@ -714,7 +710,7 @@
 }
 
 .instaTag b {
-  color: var(--red);
+  color: var(--brand);
   font-weight: 600;
 }
 
@@ -744,7 +740,7 @@
   padding-left: 1.2rem;
 }
 
-/* Same red bar motif as the "good to know" boxes above. */
+/* Same teal bar motif as the "good to know" boxes above. */
 .otherInner::before {
   content: "";
   position: absolute;
@@ -752,7 +748,7 @@
   top: 0.2em;
   bottom: 0.2em;
   width: 4px;
-  background: var(--red);
+  background: var(--brand);
 }
 
 .otherCopy {

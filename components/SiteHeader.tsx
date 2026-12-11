@@ -113,7 +113,7 @@ export function SiteHeader() {
               Visit Rockefeller&apos;s <span aria-hidden="true">&rarr;</span>
             </a>
           </nav>
-          <Link className="btn btn-red btn-sm" href="/menu">
+          <Link className="btn btn-brand btn-sm" href="/menu">
             Order Online
           </Link>
           <CartButton />

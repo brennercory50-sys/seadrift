@@ -5,8 +5,8 @@
   gap: 0.4rem;
   margin-top: 0.6rem;
   background: none;
-  border: 1px solid var(--red);
-  color: var(--red);
+  border: 1px solid var(--brand);
+  color: var(--brand);
   font-family: var(--font-heading);
   font-weight: 600;
   font-size: 0.74rem;
@@ -20,8 +20,8 @@
 }
 
 .addBtn:hover {
-  background: var(--red);
-  color: #fff;
+  background: var(--brand);
+  color: var(--on-brand);
 }
 
 .addBtn svg {
@@ -48,8 +48,9 @@
 }
 
 .cartBtn:hover {
-  background: var(--red);
-  border-color: var(--red);
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
 }
 
 .cartBtn svg {
@@ -66,8 +67,8 @@
   height: 20px;
   padding: 0 0.3rem;
   border-radius: 10px;
-  background: var(--red);
-  color: #fff;
+  background: var(--brand);
+  color: var(--on-brand);
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 0.7rem;
@@ -146,8 +147,8 @@
 }
 
 .headCount {
-  background: var(--red);
-  color: #fff;
+  background: var(--brand);
+  color: var(--on-brand);
   font-size: 0.72rem;
   min-width: 22px;
   height: 22px;
@@ -175,8 +176,9 @@
 }
 
 .closeBtn:hover {
-  background: var(--red);
-  border-color: var(--red);
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
 }
 
 /* ---------- empty state ---------- */
@@ -231,7 +233,7 @@
 .linePrice {
   font-family: var(--font-heading);
   font-weight: 600;
-  color: var(--red);
+  color: var(--brand);
   white-space: nowrap;
 }
 
@@ -269,7 +271,8 @@
 }
 
 .stepper button:hover {
-  background: var(--red);
+  background: var(--brand);
+  color: var(--on-brand);
 }
 
 .stepper span {
@@ -294,7 +297,7 @@
 }
 
 .removeBtn:hover {
-  color: var(--red);
+  color: var(--brand);
 }
 
 .noteInput {
@@ -313,7 +316,7 @@
 }
 
 .noteInput:focus {
-  border-color: var(--red);
+  border-color: var(--brand);
   outline: none;
 }
 

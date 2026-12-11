@@ -192,7 +192,7 @@ export default function MenuPage() {
               in Ormond by the Sea, open every day from 11AM to 2AM.
             </p>
             <div className={styles.acts}>
-              <a className="btn btn-red" href="tel:+13863339786">
+              <a className="btn btn-brand" href="tel:+13863339786">
                 Call 386-333-9786
               </a>
               <Link className={`btn btn-ghost ${styles.ctaGhost}`} href="/#events">

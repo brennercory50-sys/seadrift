@@ -14,8 +14,8 @@
   align-self: stretch;
   display: flex;
   align-items: center;
-  background: var(--red);
-  color: #fff;
+  background: var(--brand);
+  color: var(--on-brand);
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 0.72rem;
@@ -149,7 +149,7 @@
 }
 
 .sep {
-  color: var(--red);
+  color: var(--brand);
   font-size: 0.52rem;
   margin: 0 1.5rem;
   transform: translateY(-0.15em);
@@ -174,9 +174,9 @@
 }
 
 .toggle:hover {
-  background: var(--red);
-  border-color: var(--red);
-  color: #fff;
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
 }
 
 .toggle svg {
