@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CartButton } from "./CartButton";
 import { ROCKEFELLERS_URL } from "@/lib/links";
+import logo from "@/public/brand/seadrift-logo-on-dark.png";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -41,7 +43,10 @@ export function SiteHeader() {
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" />
             </svg>
-            1368 Ocean Shore Blvd, Ormond Beach, FL 32176
+            <span>
+              1368 Ocean Shore Blvd
+              <span className="pin-city">, Ormond Beach, FL 32176</span>
+            </span>
           </span>
           <a className="tel" href="tel:+13863339786">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -81,15 +86,13 @@ export function SiteHeader() {
             href="/"
             aria-label="Seadrift Sports Bar and Grill, home"
           >
-            <span className="mark" aria-hidden="true">
-              <svg viewBox="0 0 44 26">
-                <path d="M22 2v10M13 8l9-6 9 6M4 17c3.5-3 6.5 3 10 0s6.5 3 10 0 6.5 3 10 0" />
-                <circle cx="22" cy="12" r="2" />
-              </svg>
-            </span>
-            <span className="n1">SEADRIFT</span>
-            <span className="n2">SPORTS BAR &amp; GRILL</span>
-            <span className="n3">ORMOND BEACH, FL</span>
+            <Image
+              src={logo}
+              alt=""
+              className="logo-img"
+              sizes="(max-width: 560px) 128px, 170px"
+              loading="eager"
+            />
           </Link>
           <nav className="main" aria-label="Main">
             {NAV_LINKS.map((link) => (

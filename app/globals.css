@@ -126,6 +126,21 @@ img {
   gap: 0.5rem;
 }
 
+/* On phones the full address wrapped to two lines, making this bar
+   taller than the 41px the home page's floating header is placed under,
+   so the logo overlapped it. Show just the street there; the footer
+   still has the full address. */
+@media (max-width: 560px) {
+  .pin-city {
+    display: none;
+  }
+
+  .util .pin,
+  .util .tel {
+    white-space: nowrap;
+  }
+}
+
 .pin svg,
 .tel svg {
   width: 14px;
@@ -232,58 +247,31 @@ img {
 
 .logo {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  line-height: 1;
+  line-height: 0;
   flex: none;
 }
 
-.logo .mark {
-  width: 34px;
-  height: 20px;
-  margin-bottom: 0.3rem;
+/* The real Seadrift logo, light-on-dark version. The file is 873 x 287,
+   so height drives the size and width follows. */
+.logo .logo-img {
+  display: block;
+  height: 58px;
+  width: auto;
 }
 
-.logo .mark svg {
-  width: 100%;
-  height: 100%;
-  fill: none;
-  stroke: #fff;
-  stroke-width: 1.4;
+@media (max-width: 560px) {
+  .logo .logo-img {
+    height: 44px;
+  }
 }
 
-.logo .n1 {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 1.65rem;
-  letter-spacing: 0.06em;
+.logo-footer {
+  align-self: start;
 }
 
-.logo .n2 {
-  font-family: var(--font-heading);
-  font-weight: 500;
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  margin-top: 0.2rem;
-}
-
-.logo .n3 {
-  font-family: var(--font-body);
-  font-size: 0.52rem;
-  letter-spacing: 0.22em;
-  color: var(--muted);
-  margin-top: 0.32rem;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.logo .n3::before,
-.logo .n3::after {
-  content: "";
-  width: 14px;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.4);
+.logo-footer .logo-img {
+  height: 72px;
 }
 
 nav.main {

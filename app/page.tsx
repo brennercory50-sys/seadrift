@@ -33,6 +33,7 @@ const jsonLd = {
       "@id": "https://www.seadriftobs.com/#bar",
       name: "Seadrift Sports Bar & Grill",
       url: "https://www.seadriftobs.com/",
+      logo: "https://www.seadriftobs.com/brand/seadrift-logo.png",
       telephone: "+1-386-333-9786",
       email: "seadriftobs@gmail.com",
       servesCuisine: ["American", "Bar Food", "Seafood"],

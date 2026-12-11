@@ -19,18 +19,17 @@ page.
 
 ---
 
-## 1. Brand files (copied into this repo)
+## 1. Brand files (now used on the site)
 
 | File | What it is |
 | --- | --- |
-| `public/brand/seadrift-logo.png` | Full colour logo: palm tree, "SeaDrift", "SPORTS BAR & GRILL". 923 × 462, transparent background. |
-| `public/brand/favicon-256.png` | Square app icon (palm tree "S" on dark navy), 256 × 256. |
-| `public/brand/favicon-32.png` | Same icon at 32 × 32. |
+| `public/brand/seadrift-logo.png` | The original full-colour logo: palm tree, "SeaDrift", "SPORTS BAR & GRILL". Transparent background, for light backgrounds. Trimmed to 873 × 287 and a stray 1px line along the bottom edge removed. |
+| `public/brand/seadrift-logo-on-dark.png` | A light version made from the original for this site's dark background: the dark tagline, trunk and letter shadows are turned white. Used in the header and footer. |
+| `app/icon.png`, `app/apple-icon.png`, `app/favicon.ico` | Browser tab and phone home-screen icons: the palm tree and "S" from the logo on the site's black. They replace the stock Next.js icon. |
 
 Notes:
-- This site currently uses a drawn wave mark and text for its logo, and the
-  stock Next.js `app/favicon.ico`. These files are the bar's real logo and can
-  replace both.
+- `sea-drift` also had square icons (`favicon.png`, `favicon-32.png`). They
+  cut the "S" off and are replaced by the icons above.
 - `sea-drift` also referenced a **white logo** and a **hero video** stored in
   Emergent's file storage (`seadrift/brand/…`). Those files were never in the
   repo, so they aren't saved here. Get them from Emergent before closing that

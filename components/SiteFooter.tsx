@@ -1,15 +1,24 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ROCKEFELLERS_URL } from "@/lib/links";
+import logo from "@/public/brand/seadrift-logo-on-dark.png";
 
 export function SiteFooter() {
   return (
     <footer id="contact">
       <div className="wrap">
         <div className="fgrid">
-          <Link className="logo" href="/" style={{ alignItems: "flex-start" }}>
-            <span className="n1">SEADRIFT</span>
-            <span className="n2">SPORTS BAR &amp; GRILL</span>
-            <span className="n3">ORMOND BEACH, FL</span>
+          <Link
+            className="logo logo-footer"
+            href="/"
+            aria-label="Seadrift Sports Bar and Grill, home"
+          >
+            <Image
+              src={logo}
+              alt=""
+              className="logo-img"
+              sizes="210px"
+            />
           </Link>
 
           <div>
