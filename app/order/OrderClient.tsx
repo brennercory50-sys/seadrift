@@ -28,8 +28,8 @@ export function OrderClient() {
             <span className={styles.script}>Pickup At The Bar.</span>
           </h1>
           <p>
-            1368 Ocean Shore Blvd, Ormond Beach — kitchen open 11AM till 1AM
-            every day.
+            1368 Ocean Shore Blvd, Ormond Beach — full menu 11AM till 1AM, fried
+            food till 2AM, every day.
           </p>
         </header>
 

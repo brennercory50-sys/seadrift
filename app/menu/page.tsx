@@ -179,7 +179,8 @@ export default function MenuPage() {
           <div className="wrap">
             <h2>Kitchen&apos;s On Till 1AM</h2>
             <p>
-              Call ahead for pickup, or just come sit down. We&apos;re on A1A
+              Call ahead for pickup, or just come sit down. Full menu till 1AM and
+              fried food till 2AM. We&apos;re on A1A
               in Ormond by the Sea, open every day from 11AM to 2AM.
             </p>
             <div className={styles.acts}>

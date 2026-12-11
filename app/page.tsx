@@ -143,7 +143,7 @@ export default async function Home() {
               </h1>
               <p>
                 42 screens with every NFL and college game, pool and darts all day, and a
-                kitchen open till 1AM on Ocean Shore Blvd.
+                the full menu till 1AM and fried food till 2AM on Ocean Shore Blvd.
               </p>
               <div className={styles.ctas}>
                 <Link className={`${styles.btn} ${styles.btnTeal}`} href="/menu">
@@ -354,7 +354,9 @@ export default async function Home() {
                 <div className={styles.locHours}>
                   Open daily 11AM – 2AM
                   <br />
-                  Kitchen till 1AM
+                  Full menu till 1AM
+                  <br />
+                  Fried food till 2AM
                 </div>
               </div>
               <div className={styles.locbtns}>

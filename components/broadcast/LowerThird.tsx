@@ -16,7 +16,7 @@ export function LowerThird() {
           <b>Karaoke Thu &amp; Sun</b>
           <span>Free pool Mon &amp; Thu</span>
         </div>
-        <span className={styles.l3Sub}>Kitchen till 1AM every day</span>
+        <span className={styles.l3Sub}>Kitchen till 1AM · fried food till 2AM</span>
       </div>
     );
   }
