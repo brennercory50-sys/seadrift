@@ -97,8 +97,8 @@ const NIGHTS = [
   {
     when: "Every Friday",
     title: "Fish Friday",
-    text: "Fried fish n chips for $12.95, every Friday. Then stay for the live music.",
-    tags: ["$12.95"],
+    text: "Fish & chips for $13.95 every Friday: fried, grilled or blackened. Then stay for the live music.",
+    tags: ["$13.95"],
   },
   {
     when: "Every day · 11AM – 2AM",

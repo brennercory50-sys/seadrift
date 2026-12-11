@@ -98,12 +98,12 @@ export const WEEK: DayProgram[] = [
   },
   {
     day: 5,
-    banner: { main: "Live entertainment", side: "Fish Friday $12.95" },
-    allDay: { title: "Fish Friday $12.95", detail: "Fried fish n chips" },
+    banner: { main: "Live entertainment", side: "Fish Friday $13.95" },
+    allDay: { title: "Fish Friday $13.95", detail: "Fried, grilled or blackened" },
     night: { title: "Live entertainment", detail: "Dance floor" },
-    special: { label: "Fish Friday · fish n chips $12.95", from: OPENS, to: KITCHEN_CLOSES },
+    special: { label: "Fish Friday · fish & chips $13.95", from: OPENS, to: KITCHEN_CLOSES },
     stage: LIVE_ENTERTAINMENT,
-    ticker: "Fish Friday $12.95 · live entertainment",
+    ticker: "Fish Friday $13.95 · live entertainment",
   },
   {
     day: 6,

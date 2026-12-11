@@ -129,7 +129,7 @@ export default function MenuPage() {
               <b>Fried Only</b> 1AM – 2AM
             </span>
             <span>
-              <b>Fridays</b> Fish Friday $12.95
+              <b>Fridays</b> Fish Friday $13.95
             </span>
             <span>
               <b>Tuesdays</b> Taco Tuesday
