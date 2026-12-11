@@ -7,11 +7,10 @@ import { Crawl } from "@/components/broadcast/Crawl";
 import { LiveBug } from "@/components/broadcast/LiveBug";
 import { LowerThird } from "@/components/broadcast/LowerThird";
 import { NextUp } from "@/components/broadcast/NextUp";
-import { OnTonight } from "@/components/broadcast/OnTonight";
 import { RunOfShow } from "@/components/broadcast/RunOfShow";
 import { WeekGuide } from "@/components/broadcast/WeekGuide";
 import { formatPrice, getMenuItem, type MenuItem } from "@/lib/menu";
-import { BARTENDERS, bartenderSubtitle } from "@/lib/staff";
+import { BARTENDERS } from "@/lib/staff";
 import aerial from "@/public/photos/aerial.jpg";
 import bar from "@/public/photos/bar.jpg";
 import beach from "@/public/photos/beach.jpg";
@@ -388,13 +387,12 @@ export default function Home() {
             <ul className={styles.lineup}>
               {BARTENDERS.map((person) => (
                 <li className={styles.player} key={person.id}>
-                  {person.days && <OnTonight days={person.days} />}
                   <span className={styles.big} aria-hidden="true">
                     {person.name.charAt(0)}
                   </span>
                   <span className={styles.pos}>Bartender</span>
                   <h3>{person.name}</h3>
-                  <p>{bartenderSubtitle(person) || "Behind the bar"}</p>
+                  <p>{person.role ?? "Behind the bar"}</p>
                 </li>
               ))}
             </ul>

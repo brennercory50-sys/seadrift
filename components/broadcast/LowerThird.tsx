@@ -1,14 +1,8 @@
 "use client";
 
 import { featuredDay, featuredWord, programFor } from "@/lib/schedule";
-import { bartendersOn } from "@/lib/staff";
 import { useBarMoment } from "@/lib/useBarMoment";
 import styles from "./broadcast.module.css";
-
-function joinNames(names: string[]): string {
-  if (names.length <= 1) return names.join("");
-  return `${names.slice(0, -1).join(", ")} & ${names[names.length - 1]}`;
-}
 
 /** The "Tonight at Seadrift" caption bar over the hero video. */
 export function LowerThird() {
@@ -29,10 +23,6 @@ export function LowerThird() {
 
   const day = featuredDay(now);
   const { banner } = programFor(day);
-  const crew = bartendersOn(day).map((person) => person.name);
-  const sub = crew.length
-    ? `${joinNames(crew)} behind the bar · kitchen till 1AM`
-    : "Kitchen till 1AM · fried food till 2AM";
 
   return (
     <div className={styles.l3}>
@@ -41,7 +31,7 @@ export function LowerThird() {
         <b>{banner.main}</b>
         <span>{banner.side}</span>
       </div>
-      <span className={styles.l3Sub}>{sub}</span>
+      <span className={styles.l3Sub}>Kitchen till 1AM · fried food till 2AM</span>
     </div>
   );
 }
