@@ -1,15 +1,26 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Saira, Saira_Condensed } from "next/font/google";
+import { JsonLd } from "@/components/JsonLd";
 import styles from "@/components/broadcast/broadcast.module.css";
 import { Crawl } from "@/components/broadcast/Crawl";
 import { LiveBug } from "@/components/broadcast/LiveBug";
 import { LowerThird } from "@/components/broadcast/LowerThird";
 import { NextUp } from "@/components/broadcast/NextUp";
+import { PartyBand } from "@/components/broadcast/PartyBand";
 import { RunOfShow } from "@/components/broadcast/RunOfShow";
+import { SectionHead } from "@/components/broadcast/SectionHead";
 import { WeekGuide } from "@/components/broadcast/WeekGuide";
+import { fontVariables } from "@/components/broadcast/fonts";
+import { DIRECTIONS_URL, PHONE, TEL } from "@/lib/business";
 import { formatPrice, getMenuItem, type MenuItem } from "@/lib/menu";
+import {
+  businessNode,
+  eventNodes,
+  graph,
+  pageMetadata,
+  webPageNode,
+  websiteNode,
+} from "@/lib/seo";
 import { BARTENDERS } from "@/lib/staff";
 import aerial from "@/public/photos/aerial.jpg";
 import bar from "@/public/photos/bar.jpg";
@@ -18,201 +29,23 @@ import mainRoom from "@/public/photos/main-room.jpg";
 import storefront from "@/public/seadrift-exterior.jpg";
 import pool from "@/public/photos/pool.jpg";
 
-const display = Saira_Condensed({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["600", "700", "800", "900"],
+const TITLE = "Seadrift Sports Bar & Grill | Sports Bar in Ormond Beach, FL";
+const DESCRIPTION =
+  "Sports bar & grill on A1A in Ormond Beach, FL: 42 TVs, every NFL & college game, happy hour 11AM–7PM daily, karaoke, live music, pool and darts. Food till 1AM.";
+
+export const metadata = pageMetadata({
+  path: "/",
+  title: TITLE,
+  description: DESCRIPTION,
+  shareTitle: "Seadrift Sports Bar & Grill | Ormond Beach, FL",
 });
 
-const text = Saira({
-  variable: "--font-text",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
-
-export const metadata: Metadata = {
-  title: "Home",
-  description:
-    "Your favorite sports bar in Ormond Beach. Great food, ice cold drinks, karaoke, live music, pool, darts and arcade games. Every game, every Sunday. (386) 333-9786.",
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    type: "website",
-    siteName: "Seadrift Sports Bar & Grill",
-    title: "Seadrift Sports Bar & Grill | Ormond Beach, FL",
-    description:
-      "Good times. Cold drinks. Great people. Your local hangout spot in Ormond Beach.",
-    url: "https://www.seadriftobs.com/",
-  },
-  twitter: {
-    card: "summary_large_image",
-  },
-};
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": ["BarOrPub", "Restaurant"],
-      "@id": "https://www.seadriftobs.com/#bar",
-      name: "Seadrift Sports Bar & Grill",
-      url: "https://www.seadriftobs.com/",
-      logo: "https://www.seadriftobs.com/brand/seadrift-logo.png",
-      telephone: "+1-386-333-9786",
-      email: "seadriftobs@gmail.com",
-      servesCuisine: ["American", "Bar Food", "Seafood"],
-      priceRange: "$",
-      smokingAllowed: false,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "1368 Ocean Shore Blvd",
-        addressLocality: "Ormond Beach",
-        addressRegion: "FL",
-        postalCode: "32176",
-        addressCountry: "US",
-      },
-      openingHoursSpecification: [
-        {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: [
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday",
-            "Saturday",
-            "Sunday",
-          ],
-          opens: "11:00",
-          closes: "02:00",
-        },
-      ],
-      amenityFeature: [
-        { "@type": "LocationFeatureSpecification", name: "Big screen TVs", value: true },
-        { "@type": "LocationFeatureSpecification", name: "Pool tables", value: true },
-        { "@type": "LocationFeatureSpecification", name: "Darts", value: true },
-        { "@type": "LocationFeatureSpecification", name: "Arcade games", value: true },
-        { "@type": "LocationFeatureSpecification", name: "Karaoke", value: true },
-        { "@type": "LocationFeatureSpecification", name: "Live music", value: true },
-        { "@type": "LocationFeatureSpecification", name: "Smoke-free indoors", value: true },
-        { "@type": "LocationFeatureSpecification", name: "Outdoor seating", value: true },
-      ],
-      sameAs: ["https://www.facebook.com/seadriftsportsbarandgrill/"],
-    },
-    {
-      "@type": "Event",
-      "@id": "https://www.seadriftobs.com/#karaoke",
-      name: "Karaoke Night at SeaDrift",
-      description: "Karaoke every Sunday and Thursday from 9PM to 1AM.",
-      eventSchedule: {
-        "@type": "Schedule",
-        byDay: ["https://schema.org/Sunday", "https://schema.org/Thursday"],
-        startTime: "21:00",
-        endTime: "01:00",
-        repeatFrequency: "P1W",
-      },
-      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-      location: { "@id": "https://www.seadriftobs.com/#bar" },
-      organizer: { "@id": "https://www.seadriftobs.com/#bar" },
-      isAccessibleForFree: true,
-    },
-    {
-      "@type": "Event",
-      "@id": "https://www.seadriftobs.com/#freepool",
-      name: "Free Pool at SeaDrift",
-      description: "Free pool all day every Monday and Thursday.",
-      eventSchedule: {
-        "@type": "Schedule",
-        byDay: ["https://schema.org/Monday", "https://schema.org/Thursday"],
-        startTime: "11:00",
-        endTime: "02:00",
-        repeatFrequency: "P1W",
-      },
-      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-      location: { "@id": "https://www.seadriftobs.com/#bar" },
-      organizer: { "@id": "https://www.seadriftobs.com/#bar" },
-      isAccessibleForFree: true,
-    },
-    {
-      "@type": "Event",
-      "@id": "https://www.seadriftobs.com/#livemusic",
-      name: "Live Entertainment at SeaDrift",
-      description:
-        "Live entertainment Friday and Saturday nights with a light up dance floor.",
-      eventSchedule: {
-        "@type": "Schedule",
-        byDay: ["https://schema.org/Friday", "https://schema.org/Saturday"],
-        startTime: "21:00",
-        endTime: "01:00",
-        repeatFrequency: "P1W",
-      },
-      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-      location: { "@id": "https://www.seadriftobs.com/#bar" },
-      organizer: { "@id": "https://www.seadriftobs.com/#bar" },
-      isAccessibleForFree: true,
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://www.seadriftobs.com/#faq",
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "How late is the kitchen open?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "The full menu is available from 11AM till 1AM, every day. From 1AM to 2AM we do fried food only.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Is SeaDrift smoke-free?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Yes. SeaDrift is the only smoke-free establishment in the area, with plenty of outdoor seating to accommodate smoking guests.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "What nights is karaoke?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Karaoke is held Sundays and Thursdays from 9PM to 1AM.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "When is free pool?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Free pool all day on Mondays and Thursdays.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Do you show all the football games?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Yes. We have all NFL and college football games across 42 flat screens throughout the bar.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Can I book a party at SeaDrift?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "We will help celebrate any party. Call 386-333-9786 and ask for a manager.",
-          },
-        },
-      ],
-    },
-  ],
-};
-
-const PHONE = "386-333-9786";
-const TEL = "tel:+13863339786";
-const DIRECTIONS =
-  "https://www.google.com/maps/dir/?api=1&destination=1368+Ocean+Shore+Blvd%2C+Ormond+Beach%2C+FL+32176";
+const jsonLd = graph([
+  businessNode,
+  websiteNode,
+  webPageNode({ path: "/", name: TITLE, description: DESCRIPTION, image: "/hero-poster.jpg" }),
+  ...eventNodes,
+]);
 
 const FEEDS = [
   { photo: mainRoom, cam: "Cam 1 · Main room", title: "42 screens", note: "Every NFL & college game", position: "center 30%" },
@@ -229,62 +62,55 @@ const FAVORITES = FAVORITE_IDS.map((id) => getMenuItem(id)).filter(
 
 const FACTS = [
   {
+    label: "Happy hour",
+    title: "$5 drafts",
+    text: "Happy hour every day from 11AM to 7PM, and all day on Sunday.",
+    href: "/happy-hour",
+    cta: "Happy hour",
+  },
+  {
     label: "Game day",
     title: "42 screens",
-    text: "Every NFL and college football game, on 42 flat screens throughout the bar.",
+    text: "Every NFL and college football game. Home of the Ormond Beach Browns Backers.",
+    href: "/game-day",
+    cta: "Game day",
   },
   {
     label: "Kitchen",
     title: "Food till 1AM",
     text: "The full menu runs 11AM to 1AM every day. From 1AM to 2AM it's fried food only.",
+    href: "/menu",
+    cta: "The menu",
+  },
+  {
+    label: "Game room",
+    title: "Pool & darts",
+    text: "3 pool tables, 4 dartboards, pinball, air hockey and arcade games. Free pool Monday and Thursday.",
+    href: "/events",
+    cta: "This week",
+  },
+  {
+    label: "Nights",
+    title: "Live music",
+    text: "Live entertainment Friday and Saturday on the light-up dance floor, with no cover. Karaoke Thursday and Sunday.",
+    href: "/events",
+    cta: "Events",
   },
   {
     label: "Inside",
     title: "Smoke-free",
     text: "The only smoke-free bar in the area, with plenty of outdoor seating for smokers.",
-  },
-  {
-    label: "Games",
-    title: "Pool, darts & arcade",
-    text: "Pool tables and darts all day, every day, plus arcade games.",
+    href: "/about",
+    cta: "About Seadrift",
   },
 ];
-
-function SectionHead({
-  kick,
-  title,
-  accent,
-  children,
-}: {
-  kick: string;
-  title: string;
-  accent: string;
-  children?: React.ReactNode;
-}) {
-  return (
-    <div className={styles.head}>
-      <div>
-        <span className={styles.kick}>{kick}</span>
-        <h2>
-          {title} <em>{accent}</em>
-        </h2>
-      </div>
-      {children}
-    </div>
-  );
-}
 
 export default function Home() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={jsonLd} />
 
-      <main id="main" className={`${styles.home} ${display.variable} ${text.variable}`}>
+      <main id="main" className={`${styles.home} ${fontVariables}`}>
         <section className={styles.hero} aria-labelledby="hero-title">
           <div className={styles.heroMedia} aria-hidden="true">
             <video
@@ -402,9 +228,14 @@ export default function Home() {
         <section className={styles.section} id="events" aria-label="Weekly schedule">
           <div className="wrap">
             <SectionHead kick="Schedule" title="The week's" accent="programming">
-              <a className={`${styles.btn} ${styles.btnTeal} ${styles.btnSm}`} href={TEL}>
-                Book a party
-              </a>
+              <div className={styles.ctas}>
+                <Link className={`${styles.btn} ${styles.btnWhite} ${styles.btnSm}`} href="/events">
+                  All events
+                </Link>
+                <a className={`${styles.btn} ${styles.btnTeal} ${styles.btnSm}`} href={TEL}>
+                  Book a party
+                </a>
+              </div>
             </SectionHead>
             <WeekGuide />
           </div>
@@ -443,7 +274,8 @@ export default function Home() {
             <SectionHead kick="Scouting report" title="Good to" accent="know">
               <p>
                 Your local hangout for good food, cold drinks and games. Whether you&apos;re here
-                for the game, the music or just to hang with friends, you&apos;re always welcome.
+                for the game, the music or just to hang with friends, you&apos;re always welcome.{" "}
+                <Link href="/sports-bar-ormond-beach">Everything at Seadrift</Link>.
               </p>
             </SectionHead>
             <ul className={styles.facts}>
@@ -452,6 +284,13 @@ export default function Home() {
                   <span className={styles.factLabel}>{fact.label}</span>
                   <h3>{fact.title}</h3>
                   <p>{fact.text}</p>
+                  <Link className={styles.factLink} href={fact.href}>
+                    {fact.cta}
+                    <span className={styles.sr}>: {fact.title}</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 12h12m-5-6 6 6-6 6" />
+                    </svg>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -503,7 +342,7 @@ export default function Home() {
                 </div>
               </div>
               <div className={styles.locbtns}>
-                <a className={`${styles.btn} ${styles.btnTeal}`} href={DIRECTIONS}>
+                <a className={`${styles.btn} ${styles.btnTeal}`} href={DIRECTIONS_URL}>
                   Get directions
                 </a>
                 <a className={`${styles.btn} ${styles.btnWhite}`} href={TEL}>
@@ -514,22 +353,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className={styles.party} aria-labelledby="party-title">
-          <div className={styles.stripe} aria-hidden="true" />
-          <div className={`wrap ${styles.partyInner}`}>
-            <div>
-              <h2 id="party-title">Bring the whole crew</h2>
-              <p>
-                We&apos;ll help celebrate any party: birthdays, game days, whatever you&apos;ve
-                got. Call and ask for a manager.
-              </p>
-            </div>
-            <a className={`${styles.btn} ${styles.btnInk}`} href={TEL}>
-              Call {PHONE}
-            </a>
-          </div>
-          <div className={styles.stripe} aria-hidden="true" />
-        </section>
+        <PartyBand />
       </main>
     </>
   );

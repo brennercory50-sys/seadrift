@@ -28,31 +28,34 @@ export function SiteFooter() {
                 <Link href="/">Home</Link>
               </li>
               <li>
-                <Link href="/#about">About</Link>
-              </li>
-              <li>
                 <Link href="/menu">Menu</Link>
               </li>
               <li>
-                <Link href="/shop">Merch</Link>
+                <Link href="/drinks">Drinks</Link>
               </li>
               <li>
-                <Link href="/drinks">Drinks</Link>
+                <Link href="/happy-hour">Happy Hour</Link>
+              </li>
+              <li>
+                <Link href="/game-day">Game Day</Link>
               </li>
             </ul>
           </div>
 
           <div>
-            <h4>&nbsp;</h4>
+            <h4>Seadrift</h4>
             <ul>
               <li>
-                <Link href="/#events">Events</Link>
+                <Link href="/events">Events</Link>
               </li>
               <li>
-                <Link href="/#gallery">Gallery</Link>
+                <Link href="/about">About</Link>
               </li>
               <li>
-                <Link href="/#contact">Contact</Link>
+                <Link href="/shop">Merch</Link>
+              </li>
+              <li>
+                <Link href="/sports-bar-ormond-beach">Sports Bar in Ormond Beach</Link>
               </li>
             </ul>
           </div>

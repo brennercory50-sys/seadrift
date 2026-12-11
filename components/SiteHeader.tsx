@@ -7,15 +7,16 @@ import { usePathname } from "next/navigation";
 import { CartButton } from "./CartButton";
 import logo from "@/public/brand/seadrift-logo-on-dark.png";
 
+/* The logo links home, so there's no separate Home link. */
 const NAV_LINKS = [
-  { href: "/", label: "Home" },
-  { href: "/#about", label: "About" },
   { href: "/menu", label: "Menu" },
-  { href: "/shop", label: "Merch" },
   { href: "/drinks", label: "Drinks" },
-  { href: "/#events", label: "Events" },
-  { href: "/#gallery", label: "Gallery" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/happy-hour", label: "Happy Hour" },
+  { href: "/game-day", label: "Game Day" },
+  { href: "/events", label: "Events" },
+  { href: "/shop", label: "Merch" },
+  { href: "/about", label: "About" },
+  { href: "#contact", label: "Contact" },
 ];
 
 export function SiteHeader() {
@@ -121,7 +122,12 @@ export function SiteHeader() {
         <div id="mnav" className={menuOpen ? "open" : undefined}>
           <div className="wrap">
             {NAV_LINKS.map((link) => (
-              <Link key={link.href} href={link.href}>
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={pathname === link.href ? "page" : undefined}
+                onClick={() => setMenuOpen(false)}
+              >
                 {link.label}
               </Link>
             ))}

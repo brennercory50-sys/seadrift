@@ -1,7 +1,8 @@
 /* ==============================================================
    Homepage, "Broadcast" style: the bar presented like a live game
    on TV. Colors come from the logo's teal and palm green, set on a
-   deep navy. Only the homepage uses this file.
+   deep navy. The homepage and the inner pages built on it
+   (pages.module.css) share this file.
    ============================================================== */
 
 .home {
@@ -553,6 +554,12 @@
   color: var(--muted);
 }
 
+.head p a {
+  color: var(--teal-b);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ---------- run of show ---------- */
 .tl {
   --label: 130px;
@@ -654,6 +661,11 @@
 
 .seg[data-tone="bar"] {
   background: linear-gradient(90deg, #0c6f78, var(--teal));
+}
+
+.seg[data-tone="happy"] {
+  background: linear-gradient(90deg, var(--palm), #0fb6a0);
+  color: var(--on-teal);
 }
 
 .seg[data-tone="kitchen"] {
@@ -1029,7 +1041,7 @@
 /* ---------- good to know ---------- */
 .facts {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1038,12 +1050,18 @@
 }
 
 .fact {
+  display: flex;
+  flex-direction: column;
   padding: 28px 26px 30px;
   border-left: 1px solid var(--rule);
 }
 
-.fact:first-child {
+.fact:nth-child(3n + 1) {
   border-left: 0;
+}
+
+.fact:nth-child(n + 4) {
+  border-top: 1px solid var(--rule);
 }
 
 .factLabel {
@@ -1066,6 +1084,33 @@
   margin: 0;
   color: #b9cbd1;
   font-size: 15px;
+}
+
+.factLink {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 18px;
+  color: var(--teal-b);
+  font: 800 14px/1 var(--fd);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.factLink:hover {
+  color: var(--paper);
+}
+
+.factLink svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* ---------- location ---------- */
@@ -1194,7 +1239,11 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .fact:nth-child(3) {
+  .fact:nth-child(n) {
+    border-left: 1px solid var(--rule);
+  }
+
+  .fact:nth-child(odd) {
     border-left: 0;
   }
 
@@ -1424,7 +1473,7 @@
     min-height: 200px;
   }
 
-  .fact {
+  .fact:nth-child(n) {
     border-left: 0;
   }
 

@@ -18,6 +18,8 @@ export const OPENS = 0;
 export const KITCHEN_CLOSES = 840;
 /** 2:00 AM. */
 export const CLOSES = 900;
+/** 7:00 PM: happy hour ends, except on Sunday, when it runs all day. */
+export const HAPPY_HOUR_ENDS = 480;
 /** 5:00 AM: where one bar day hands over to the next. */
 const BAR_DAY_START = -360;
 
@@ -113,13 +115,20 @@ export const WEEK: DayProgram[] = [
   {
     day: 0,
     banner: { main: "Karaoke 9PM – 1AM", side: "Every NFL & college game" },
-    allDay: { title: "NFL & college football", detail: "Every game on" },
+    allDay: { title: "NFL & college football", detail: "Happy hour all day" },
     night: { title: "Karaoke", detail: "9PM – 1AM" },
     special: { label: "Every NFL & college game", from: OPENS, to: CLOSES },
     stage: KARAOKE,
-    ticker: "Football + karaoke",
+    ticker: "Football · happy hour all day · karaoke",
   },
 ];
+
+/** Happy hour: 11AM – 7PM every day, all day on Sunday. $5 drafts. */
+export function happyHourFor(day: Weekday): Block {
+  return day === 0
+    ? { label: "Happy hour all day · $5 drafts", from: OPENS, to: CLOSES }
+    : { label: "Happy hour till 7PM · $5 drafts", from: OPENS, to: HAPPY_HOUR_ENDS };
+}
 
 export function programFor(day: Weekday): DayProgram {
   const program = WEEK.find((entry) => entry.day === day);

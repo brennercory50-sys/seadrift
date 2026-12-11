@@ -4,17 +4,22 @@ import { useState } from "react";
 import { DAY_SHORT, WEEK } from "@/lib/schedule";
 import styles from "./broadcast.module.css";
 
-const ITEMS = WEEK.filter((entry) => entry.ticker);
+const ITEMS = [
+  { tag: "DAILY", text: "Happy hour 11AM – 7PM · $5 drafts" },
+  ...WEEK.flatMap((entry) =>
+    entry.ticker ? [{ tag: DAY_SHORT[entry.day], text: entry.ticker }] : [],
+  ),
+];
 
 function Items({ hidden }: { hidden?: boolean }) {
   return (
     <ul className={styles.crawlList} aria-hidden={hidden || undefined}>
       {/* Twice per list, so one list is always wider than the screen. */}
       {[0, 1].flatMap((pass) =>
-        ITEMS.map((entry) => (
-          <li key={`${entry.day}-${pass}`} aria-hidden={pass > 0 || undefined}>
-            <b>{DAY_SHORT[entry.day]}</b>
-            {entry.ticker}
+        ITEMS.map((item) => (
+          <li key={`${item.tag}-${pass}`} aria-hidden={pass > 0 || undefined}>
+            <b>{item.tag}</b>
+            {item.text}
           </li>
         )),
       )}

@@ -1,25 +1,16 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./page.module.css";
 import { DRINKS, formatDrinkPrice } from "@/lib/drinks";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Drinks",
+export const metadata = pageMetadata({
+  path: "/drinks",
+  title: "Drinks: Draft Beer & Cocktails in Ormond Beach | Seadrift",
   description:
-    "The Seadrift drink menu — draft beer, bottles and cans, seltzers, cocktails, shots and wine. Ice cold drinks every day 11AM to 2AM in Ormond Beach.",
-  alternates: {
-    canonical: "/drinks",
-  },
-  openGraph: {
-    type: "website",
-    siteName: "Seadrift Sports Bar & Grill",
-    title: "Drinks | Seadrift Sports Bar & Grill",
-    description:
-      "Draft beer, bottles, seltzers, cocktails and shots. Open every day 11AM to 2AM.",
-    url: "https://www.seadriftobs.com/drinks",
-  },
-};
+    "The Seadrift drink menu: draft beer, bottles and cans, seltzers, cocktails, shots and wine. $5 drafts at happy hour, 11AM to 7PM. Open daily till 2AM.",
+  shareTitle: "Drinks at Seadrift: draft beer, cocktails and shots",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",

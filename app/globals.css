@@ -308,6 +308,22 @@ nav.main a[aria-current] {
   border-bottom-color: var(--brand);
 }
 
+nav.main a {
+  white-space: nowrap;
+}
+
+/* Eight links, two of them two words: tighten up on small laptops so
+   the row still fits before the burger menu takes over at 1080px. */
+@media (max-width: 1200px) {
+  .site-header .wrap {
+    gap: 1.25rem;
+  }
+
+  nav.main {
+    gap: 1.15rem;
+  }
+}
+
 @media (max-width: 1080px) {
   nav.main {
     display: none;

@@ -7,6 +7,7 @@ import {
   KITCHEN_CLOSES,
   OPENS,
   featuredDay,
+  happyHourFor,
   isOpen,
   programFor,
   type Block,
@@ -15,7 +16,7 @@ import {
 import { useBarMoment } from "@/lib/useBarMoment";
 import styles from "./broadcast.module.css";
 
-type Tone = "bar" | "kitchen" | "late" | "special" | "pool" | "quiet" | "stage";
+type Tone = "bar" | "happy" | "kitchen" | "late" | "special" | "pool" | "quiet" | "stage";
 type Segment = Block & { tone: Tone };
 type Lane = { name: string; segments: Segment[]; empty: string };
 
@@ -28,6 +29,11 @@ function lanesFor(day: Weekday): Lane[] {
     {
       name: "Bar",
       segments: [{ label: "Open 11AM – 2AM", from: OPENS, to: CLOSES, tone: "bar" }],
+      empty: "",
+    },
+    {
+      name: "Happy hour",
+      segments: [{ ...happyHourFor(day), tone: "happy" }],
       empty: "",
     },
     {
@@ -60,7 +66,7 @@ function lanesFor(day: Weekday): Lane[] {
   ];
 }
 
-const LANE_NAMES = ["Bar", "Kitchen", "Special", "Pool", "Stage"];
+const LANE_NAMES = ["Bar", "Happy hour", "Kitchen", "Special", "Pool", "Stage"];
 
 function place(from: number, to: number): CSSProperties {
   return {
