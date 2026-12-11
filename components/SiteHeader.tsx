@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CartButton } from "./CartButton";
-import { ROCKEFELLERS_URL } from "@/lib/links";
 import logo from "@/public/brand/seadrift-logo-on-dark.png";
 
 const NAV_LINKS = [
@@ -104,14 +103,6 @@ export function SiteHeader() {
                 {link.label}
               </Link>
             ))}
-            <a
-              className="nav-rock"
-              href={ROCKEFELLERS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Visit Rockefeller&apos;s <span aria-hidden="true">&rarr;</span>
-            </a>
           </nav>
           <Link className="btn btn-brand btn-sm" href="/menu">
             Order Online
@@ -134,14 +125,6 @@ export function SiteHeader() {
                 {link.label}
               </Link>
             ))}
-            <a
-              className="nav-rock"
-              href={ROCKEFELLERS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Visit Rockefeller&apos;s <span aria-hidden="true">&rarr;</span>
-            </a>
           </div>
         </div>
       </header>

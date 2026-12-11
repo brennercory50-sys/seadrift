@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ROCKEFELLERS_URL, STUDIO_URL } from "@/lib/links";
+import { STUDIO_URL } from "@/lib/links";
 import logo from "@/public/brand/seadrift-logo-on-dark.png";
 
 export function SiteFooter() {
@@ -116,17 +116,6 @@ export function SiteFooter() {
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
           />
-        </div>
-
-        <div className="fother">
-          <span className="fother-label">Our Other Spot</span>
-          <a
-            href={ROCKEFELLERS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Rockefeller&apos;s <span aria-hidden="true">&rarr;</span>
-          </a>
         </div>
 
         <div className="fbottom">
