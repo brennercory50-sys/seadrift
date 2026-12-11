@@ -89,14 +89,14 @@ const NIGHTS = [
     tone: "palm",
   },
   {
-    when: "Tuesday · all day",
+    when: "Every Tuesday · all day",
     title: "Taco Tuesday",
     text: "Tacos all day, every Tuesday.",
     tags: ["All day"],
   },
   {
-    when: "Friday",
-    title: "Fish n chips",
+    when: "Every Friday",
+    title: "Fish Friday",
     text: "Fried fish n chips for $12.95, every Friday. Then stay for the live music.",
     tags: ["$12.95"],
   },
