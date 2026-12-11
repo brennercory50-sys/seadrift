@@ -75,7 +75,7 @@ export function CartDrawer() {
               <path d="M7 4h-2l-1 2H2v2h2l3 8h10l3-8h2V6h-2l-1-2H7zm0 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z" />
             </svg>
             <p>Your order is empty.</p>
-            <Link className="btn btn-red btn-sm" href="/menu" onClick={closeDrawer}>
+            <Link className="btn btn-brand btn-sm" href="/menu" onClick={closeDrawer}>
               Browse The Menu
             </Link>
           </div>
@@ -164,7 +164,7 @@ export function CartDrawer() {
                   <dd>{formatPrice(totalCents)}</dd>
                 </div>
               </dl>
-              <Link className="btn btn-red" href="/order" onClick={closeDrawer}>
+              <Link className="btn btn-brand" href="/order" onClick={closeDrawer}>
                 Checkout
               </Link>
             </footer>

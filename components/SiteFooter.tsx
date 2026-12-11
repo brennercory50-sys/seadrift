@@ -1,15 +1,24 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ROCKEFELLERS_URL } from "@/lib/links";
+import { STUDIO_URL } from "@/lib/links";
+import logo from "@/public/brand/seadrift-logo-on-dark.png";
 
 export function SiteFooter() {
   return (
     <footer id="contact">
       <div className="wrap">
         <div className="fgrid">
-          <Link className="logo" href="/" style={{ alignItems: "flex-start" }}>
-            <span className="n1">SEADRIFT</span>
-            <span className="n2">SPORTS BAR &amp; GRILL</span>
-            <span className="n3">ORMOND BEACH, FL</span>
+          <Link
+            className="logo logo-footer"
+            href="/"
+            aria-label="Seadrift Sports Bar and Grill, home"
+          >
+            <Image
+              src={logo}
+              alt=""
+              className="logo-img"
+              sizes="210px"
+            />
           </Link>
 
           <div>
@@ -19,31 +28,34 @@ export function SiteFooter() {
                 <Link href="/">Home</Link>
               </li>
               <li>
-                <Link href="/#about">About</Link>
-              </li>
-              <li>
                 <Link href="/menu">Menu</Link>
               </li>
               <li>
-                <Link href="/shop">Merch</Link>
+                <Link href="/drinks">Drinks</Link>
               </li>
               <li>
-                <Link href="/drinks">Drinks</Link>
+                <Link href="/happy-hour">Happy Hour</Link>
+              </li>
+              <li>
+                <Link href="/game-day">Game Day</Link>
               </li>
             </ul>
           </div>
 
           <div>
-            <h4>&nbsp;</h4>
+            <h4>Seadrift</h4>
             <ul>
               <li>
-                <Link href="/#events">Events</Link>
+                <Link href="/events">Events</Link>
               </li>
               <li>
-                <Link href="/#gallery">Gallery</Link>
+                <Link href="/about">About</Link>
               </li>
               <li>
-                <Link href="/#contact">Contact</Link>
+                <Link href="/shop">Merch</Link>
+              </li>
+              <li>
+                <Link href="/sports-bar-ormond-beach">Sports Bar in Ormond Beach</Link>
               </li>
             </ul>
           </div>
@@ -109,21 +121,19 @@ export function SiteFooter() {
           />
         </div>
 
-        <div className="fother">
-          <span className="fother-label">Our Other Spot</span>
-          <a
-            href={ROCKEFELLERS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Rockefeller&apos;s <span aria-hidden="true">&rarr;</span>
-          </a>
+        <div className="fbottom">
+          {/* One string: as separate JSX text the space after the year was
+              dropped, rendering "2026Seadrift". */}
+          <p className="copy">
+            {`© ${new Date().getFullYear()} Seadrift Sports Bar & Grill. All rights reserved.`}
+          </p>
+          <p className="credit">
+            Website by{" "}
+            <a href={STUDIO_URL} target="_blank" rel="noopener">
+              NXT Level Builds
+            </a>
+          </p>
         </div>
-
-        <p className="copy">
-          &copy; {new Date().getFullYear()} Seadrift Sports Bar &amp; Grill.
-          All Rights Reserved.
-        </p>
       </div>
     </footer>
   );

@@ -1,26 +1,18 @@
 /* ---------------------------------------------------------------
-   The crew shown in the "Behind The Bar" banner.
-   Add the rest of the bartenders here as they're confirmed — Friday
-   and Sunday nights aren't covered below yet.
+   The crew shown in the homepage's "Starting lineup".
+   Names only: the site deliberately doesn't say which nights anyone
+   works.
 ---------------------------------------------------------------- */
 
 export type Bartender = {
   id: string;
   name: string;
-  /** Nights they're usually behind the bar. */
-  nights?: string;
-  /** Optional title, shown instead of nights when present. */
+  /** Optional title shown under the name, e.g. "Bar manager". */
   role?: string;
 };
 
 export const BARTENDERS: Bartender[] = [
-  { id: "amber", name: "Amber", nights: "Nights · Mon–Thu & Sat" },
-  // Nights not confirmed yet — add `nights:` once we know who covers
-  // Friday and who covers Sunday.
+  { id: "amber", name: "Amber" },
   { id: "lexi", name: "Lexi" },
   { id: "trenti", name: "Trenti" },
 ];
-
-export function bartenderSubtitle(person: Bartender): string {
-  return person.role ?? person.nights ?? "";
-}

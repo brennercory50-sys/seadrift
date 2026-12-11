@@ -37,7 +37,7 @@ export function OrderClient() {
           <div className={styles.empty}>
             <h2>Nothing here yet</h2>
             <p>Add something off the menu and it&apos;ll show up here.</p>
-            <Link className="btn btn-red" href="/menu">
+            <Link className="btn btn-brand" href="/menu">
               Browse The Menu
             </Link>
           </div>
@@ -150,7 +150,7 @@ export function OrderClient() {
                   </div>
                 </dl>
 
-                <button type="submit" className="btn btn-red" disabled>
+                <button type="submit" className="btn btn-brand" disabled>
                   Pay &amp; Place Order
                 </button>
 

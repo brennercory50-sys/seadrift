@@ -1,26 +1,17 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./page.module.css";
 import { AddToCart } from "@/components/AddToCart";
 import { MENU, formatItemPrice, formatPrice, type MenuItem } from "@/lib/menu";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Menu",
+export const metadata = pageMetadata({
+  path: "/menu",
+  title: "Menu: Wings, Burgers & Bar Food in Ormond Beach | Seadrift",
   description:
-    "The full Seadrift menu — First Down Starters, wings, burgers, handhelds, salads, soup and dessert. Order online for pickup. Full menu served 11AM till 1AM every day in Ormond Beach.",
-  alternates: {
-    canonical: "/menu",
-  },
-  openGraph: {
-    type: "website",
-    siteName: "Seadrift Sports Bar & Grill",
-    title: "Menu | Seadrift Sports Bar & Grill",
-    description:
-      "Wings, burgers, handhelds, starters, salads and dessert. Order online for pickup. Full menu 11AM – 1AM every day.",
-    url: "https://www.seadriftobs.com/menu",
-  },
-};
+    "The full Seadrift menu: wings, burgers, handhelds, pizza, starters, salads and dessert, served 11AM till 1AM every day in Ormond Beach. Call ahead for pickup.",
+  shareTitle: "The Seadrift menu: wings, burgers and bar food till 1AM",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -188,14 +179,14 @@ export default function MenuPage() {
           <div className="wrap">
             <h2>Kitchen&apos;s On Till 1AM</h2>
             <p>
-              Order online for pickup, or just come sit down. We&apos;re on A1A
+              Call ahead for pickup, or just come sit down. We&apos;re on A1A
               in Ormond by the Sea, open every day from 11AM to 2AM.
             </p>
             <div className={styles.acts}>
-              <a className="btn btn-red" href="tel:+13863339786">
+              <a className="btn btn-brand" href="tel:+13863339786">
                 Call 386-333-9786
               </a>
-              <Link className={`btn btn-ghost ${styles.ctaGhost}`} href="/#events">
+              <Link className={`btn btn-ghost ${styles.ctaGhost}`} href="/events">
                 See What&apos;s On
               </Link>
             </div>

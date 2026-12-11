@@ -1,25 +1,16 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { ShopGrid } from "./ShopGrid";
 import { MERCH, MERCH_SECTIONS, totalStock } from "@/lib/merch";
 import styles from "./page.module.css";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Merch",
+export const metadata = pageMetadata({
+  path: "/shop",
+  title: "Seadrift Merch: Tees, Hoodies & Hats | Ormond Beach",
   description:
-    "Seadrift Sports Bar & Grill merch — tees, hoodies, trucker hats, beanies and visors. Reserve online and pick it up at the bar in Ormond Beach.",
-  alternates: {
-    canonical: "/shop",
-  },
-  openGraph: {
-    type: "website",
-    siteName: "Seadrift Sports Bar & Grill",
-    title: "Merch | Seadrift Sports Bar & Grill",
-    description:
-      "Tees, hoodies and hats from your favorite sports bar in Ormond Beach.",
-    url: "https://www.seadriftobs.com/shop",
-  },
-};
+    "Seadrift Sports Bar & Grill merch: tees, hoodies, trucker hats, beanies and visors from your favorite sports bar in Ormond Beach.",
+  shareTitle: "Seadrift merch: tees, hoodies and hats",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -95,7 +86,7 @@ export default function ShopPage() {
               Give us a call and we&apos;ll set it aside for you. Sizes run out
               fast on game days.
             </p>
-            <a className="btn btn-red" href="tel:+13863339786">
+            <a className="btn btn-brand" href="tel:+13863339786">
               Call 386-333-9786
             </a>
           </div>

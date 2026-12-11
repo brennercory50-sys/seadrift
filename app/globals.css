@@ -1,8 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --red: #d0281f;
-  --red-dark: #a81e17;
+  /* Brand colours, taken from the Seadrift logo. */
+  --brand: #009aa6; /* logo teal */
+  --brand-hover: #00b5c2;
+  /* Text and icons on teal are dark: white on this teal is only 3.4:1,
+     dark ink is 5.7:1. */
+  --on-brand: #0d0d0d;
+  /* Slightly deeper teal for focus rings, so they read on both the
+     black (4.8:1) and the cream sections (3.5:1). */
+  --brand-deep: #008c97;
+  --palm: #12a93e; /* logo palm green: small accents only */
   --ink: #0d0d0d;
   --ink-2: #161616;
   --ink-3: #1f1f1f;
@@ -66,7 +74,7 @@ img {
 }
 
 :focus-visible {
-  outline: 3px solid var(--red);
+  outline: 3px solid var(--brand-deep);
   outline-offset: 3px;
 }
 
@@ -79,8 +87,8 @@ img {
   position: absolute;
   left: -9999px;
   z-index: 300;
-  background: var(--red);
-  color: #fff;
+  background: var(--brand);
+  color: var(--on-brand);
   padding: 0.8rem 1.2rem;
   font-weight: 700;
 }
@@ -126,11 +134,26 @@ img {
   gap: 0.5rem;
 }
 
+/* On phones the full address wrapped to two lines, making this bar
+   taller than the 41px the home page's floating header is placed under,
+   so the logo overlapped it. Show just the street there; the footer
+   still has the full address. */
+@media (max-width: 560px) {
+  .pin-city {
+    display: none;
+  }
+
+  .util .pin,
+  .util .tel {
+    white-space: nowrap;
+  }
+}
+
 .pin svg,
 .tel svg {
   width: 14px;
   height: 14px;
-  fill: var(--red);
+  fill: var(--brand);
   flex: none;
 }
 
@@ -147,8 +170,12 @@ img {
 }
 
 .soc:hover {
-  background: var(--red);
-  border-color: var(--red);
+  background: var(--brand);
+  border-color: var(--brand);
+}
+
+.soc:hover svg {
+  fill: var(--on-brand);
 }
 
 .soc svg {
@@ -232,58 +259,31 @@ img {
 
 .logo {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  line-height: 1;
+  line-height: 0;
   flex: none;
 }
 
-.logo .mark {
-  width: 34px;
-  height: 20px;
-  margin-bottom: 0.3rem;
+/* The real Seadrift logo, light-on-dark version. The file is 873 x 287,
+   so height drives the size and width follows. */
+.logo .logo-img {
+  display: block;
+  height: 58px;
+  width: auto;
 }
 
-.logo .mark svg {
-  width: 100%;
-  height: 100%;
-  fill: none;
-  stroke: #fff;
-  stroke-width: 1.4;
+@media (max-width: 560px) {
+  .logo .logo-img {
+    height: 44px;
+  }
 }
 
-.logo .n1 {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 1.65rem;
-  letter-spacing: 0.06em;
+.logo-footer {
+  align-self: start;
 }
 
-.logo .n2 {
-  font-family: var(--font-heading);
-  font-weight: 500;
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  margin-top: 0.2rem;
-}
-
-.logo .n3 {
-  font-family: var(--font-body);
-  font-size: 0.52rem;
-  letter-spacing: 0.22em;
-  color: var(--muted);
-  margin-top: 0.32rem;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.logo .n3::before,
-.logo .n3::after {
-  content: "";
-  width: 14px;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.4);
+.logo-footer .logo-img {
+  height: 72px;
 }
 
 nav.main {
@@ -305,7 +305,23 @@ nav.main a {
 
 nav.main a:hover,
 nav.main a[aria-current] {
-  border-bottom-color: var(--red);
+  border-bottom-color: var(--brand);
+}
+
+nav.main a {
+  white-space: nowrap;
+}
+
+/* Eight links, two of them two words: tighten up on small laptops so
+   the row still fits before the burger menu takes over at 1080px. */
+@media (max-width: 1200px) {
+  .site-header .wrap {
+    gap: 1.25rem;
+  }
+
+  nav.main {
+    gap: 1.15rem;
+  }
 }
 
 @media (max-width: 1080px) {
@@ -341,13 +357,13 @@ nav.main a[aria-current] {
   flex: none;
 }
 
-.btn-red {
-  background: var(--red);
-  color: #fff;
+.btn-brand {
+  background: var(--brand);
+  color: var(--on-brand);
 }
 
-.btn-red:hover {
-  background: var(--red-dark);
+.btn-brand:hover {
+  background: var(--brand-hover);
   transform: translateY(-2px);
 }
 
@@ -486,18 +502,48 @@ footer a:hover {
 .fcontact svg {
   width: 14px;
   height: 14px;
-  fill: var(--red);
+  fill: var(--brand);
   flex: none;
   margin-top: 0.32rem;
 }
 
-.copy {
+/* Bottom row: copyright on the left, the studio credit on the right. */
+.fbottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.6rem 2rem;
   margin-top: 2.4rem;
   padding-top: 1.2rem;
   border-top: 1px solid var(--line);
-  text-align: center;
   color: var(--muted);
   font-size: 0.8rem;
+}
+
+.fbottom p {
+  margin: 0;
+}
+
+.credit a {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  transition: color 0.15s;
+}
+
+.credit a:hover {
+  color: var(--brand);
+}
+
+@media (max-width: 560px) {
+  .fbottom {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
 }
 
 /* ---------- mobile dock ---------- */
@@ -509,7 +555,7 @@ footer a:hover {
   z-index: 130;
   display: none;
   background: var(--ink-2);
-  border-top: 2px solid var(--red);
+  border-top: 2px solid var(--brand);
   padding: 0.65rem;
   gap: 0.55rem;
 }
@@ -525,103 +571,6 @@ footer a:hover {
 
   body {
     padding-bottom: 74px;
-  }
-}
-
-/* ---------- Rockefeller's cross-link (sister venue) ---------- */
-/* Sea Drift's own palette only — this is a signpost, not a rebrand. */
-nav.main .nav-rock {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-family: var(--font-heading);
-  font-weight: 600;
-  font-size: 0.76rem;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  white-space: nowrap;
-  color: rgba(255, 255, 255, 0.9);
-  border: 1px solid var(--line);
-  padding: 0.42rem 0.8rem;
-  padding-bottom: 0.42rem;
-  border-bottom: 1px solid var(--line);
-  transition:
-    background 0.18s,
-    border-color 0.18s,
-    color 0.18s;
-}
-
-nav.main .nav-rock:hover {
-  background: var(--red);
-  border-color: var(--red);
-  color: #fff;
-}
-
-#mnav .nav-rock {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.9rem 0.2rem;
-  font-family: var(--font-heading);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-size: 0.95rem;
-  color: var(--red);
-  border-bottom: none;
-}
-
-/* ---------- footer: our other spot ---------- */
-.fother {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.3rem 0.8rem;
-  margin-top: 2.4rem;
-  padding-top: 1.4rem;
-  border-top: 1px solid var(--line);
-}
-
-.fother .fother-label {
-  font-family: var(--font-heading);
-  font-weight: 600;
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.fother a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 0.88rem;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: #fff;
-  transition: color 0.15s;
-}
-
-.fother a:hover {
-  color: var(--red);
-}
-
-/* The copyright already draws its own top rule; avoid a double line. */
-.fother + .copy {
-  margin-top: 1.4rem;
-  padding-top: 0;
-  border-top: none;
-}
-
-/* The Rockefeller's link makes the desktop nav a nine-item row, which
-   overflowed the viewport between where that nav appears (1081px) and
-   ~1200px. Tighten the gap in just that band; every wider screen keeps
-   the original 1.9rem spacing. */
-@media (min-width: 1081px) and (max-width: 1200px) {
-  nav.main {
-    gap: 1rem;
   }
 }
 

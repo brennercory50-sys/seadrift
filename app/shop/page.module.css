@@ -36,7 +36,7 @@
   display: block;
   font-family: var(--font-script);
   font-weight: 400;
-  color: var(--red);
+  color: var(--brand);
   text-transform: uppercase;
   font-size: clamp(1.5rem, 3.4vw, 2.6rem);
   transform: skewX(-6deg);
@@ -92,8 +92,9 @@
 }
 
 .jump a:hover {
-  background: var(--red);
-  border-color: var(--red);
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
 }
 
 /* ---------- sections ---------- */
@@ -119,7 +120,7 @@
   top: 0.15em;
   bottom: 0.15em;
   width: 4px;
-  background: var(--red);
+  background: var(--brand);
 }
 
 .msecHead h2 {
@@ -159,7 +160,7 @@
   background:
     radial-gradient(
       circle at 50% 40%,
-      rgba(80, 170, 255, 0.14),
+      rgba(0, 154, 166, 0.16),
       transparent 62%
     ),
     var(--ink-2);
@@ -189,7 +190,8 @@
 }
 
 .tag {
-  background: var(--red);
+  background: var(--brand);
+  color: var(--on-brand);
 }
 
 .tagOut {
@@ -218,7 +220,7 @@
 .price {
   font-family: var(--font-heading);
   font-weight: 600;
-  color: var(--red);
+  color: var(--brand);
   white-space: nowrap;
 }
 
@@ -254,14 +256,14 @@
 }
 
 .sizeBtn:hover:not(:disabled) {
-  border-color: var(--red);
+  border-color: var(--brand);
   color: #fff;
 }
 
 .sizeBtn[data-active] {
-  background: var(--red);
-  border-color: var(--red);
-  color: #fff;
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
 }
 
 .sizeBtn:disabled {
@@ -280,9 +282,9 @@
 
 .addBtn {
   width: 100%;
-  background: var(--red);
-  border: 2px solid var(--red);
-  color: #fff;
+  background: var(--brand);
+  border: 2px solid var(--brand);
+  color: var(--on-brand);
   font-family: var(--font-heading);
   font-weight: 600;
   font-size: 0.82rem;
@@ -296,8 +298,8 @@
 }
 
 .addBtn:hover:not(:disabled) {
-  background: var(--red-dark);
-  border-color: var(--red-dark);
+  background: var(--brand-hover);
+  border-color: var(--brand-hover);
 }
 
 .addBtn:disabled {
