@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ROCKEFELLERS_URL } from "@/lib/links";
+import { ROCKEFELLERS_URL, STUDIO_URL } from "@/lib/links";
 import logo from "@/public/brand/seadrift-logo-on-dark.png";
 
 export function SiteFooter() {
@@ -129,10 +129,19 @@ export function SiteFooter() {
           </a>
         </div>
 
-        <p className="copy">
-          &copy; {new Date().getFullYear()} Seadrift Sports Bar &amp; Grill.
-          All Rights Reserved.
-        </p>
+        <div className="fbottom">
+          {/* One string: as separate JSX text the space after the year was
+              dropped, rendering "2026Seadrift". */}
+          <p className="copy">
+            {`© ${new Date().getFullYear()} Seadrift Sports Bar & Grill. All rights reserved.`}
+          </p>
+          <p className="credit">
+            Website by{" "}
+            <a href={STUDIO_URL} target="_blank" rel="noopener">
+              NXT Level Builds
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   );
