@@ -4,11 +4,13 @@ import styles from "@/components/broadcast/broadcast.module.css";
 import pages from "@/components/broadcast/pages.module.css";
 import { Explore } from "@/components/broadcast/Explore";
 import { Faq } from "@/components/broadcast/Faq";
+import { GamesBoard } from "@/components/broadcast/GamesBoard";
 import { PageHero } from "@/components/broadcast/PageHero";
 import { PartyBand } from "@/components/broadcast/PartyBand";
 import { SectionHead } from "@/components/broadcast/SectionHead";
 import { fontVariables } from "@/components/broadcast/fonts";
 import { HAPPY_HOUR, HOURS, PHONE, SCREENS, TEL } from "@/lib/business";
+import { getGamesBoard } from "@/lib/games";
 import { formatPrice, getMenuItem, type MenuItem } from "@/lib/menu";
 import {
   breadcrumbNode,
@@ -107,7 +109,9 @@ const jsonLd = graph([
   breadcrumbNode(PATH, CRUMBS),
 ]);
 
-export default function GameDayPage() {
+export default async function GameDayPage() {
+  const games = await getGamesBoard();
+
   return (
     <>
       <JsonLd data={jsonLd} />
@@ -142,6 +146,18 @@ export default function GameDayPage() {
             { label: "Kitchen", value: "Till 1AM" },
           ]}
         />
+
+        <section className={styles.section} id="games" aria-labelledby="games-title">
+          <div className="wrap">
+            <SectionHead id="games-title" kick="On the screens" title="Today's" accent="games">
+              <p>
+                Today&apos;s games with kickoff and tip-off times, channels and live scores.
+                Want yours on? Just ask the bar.
+              </p>
+            </SectionHead>
+            <GamesBoard initial={games} />
+          </div>
+        </section>
 
         <section className={styles.section} aria-labelledby="watch-title">
           <div className="wrap">

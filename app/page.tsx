@@ -3,6 +3,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import styles from "@/components/broadcast/broadcast.module.css";
 import { Crawl } from "@/components/broadcast/Crawl";
+import { GamesBoard } from "@/components/broadcast/GamesBoard";
 import { LiveBug } from "@/components/broadcast/LiveBug";
 import { LowerThird } from "@/components/broadcast/LowerThird";
 import { NextUp } from "@/components/broadcast/NextUp";
@@ -12,6 +13,7 @@ import { SectionHead } from "@/components/broadcast/SectionHead";
 import { WeekGuide } from "@/components/broadcast/WeekGuide";
 import { fontVariables } from "@/components/broadcast/fonts";
 import { DIRECTIONS_URL, PHONE, TEL } from "@/lib/business";
+import { getGamesBoard } from "@/lib/games";
 import { formatPrice, getMenuItem, type MenuItem } from "@/lib/menu";
 import {
   businessNode,
@@ -105,7 +107,9 @@ const FACTS = [
   },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const games = await getGamesBoard();
+
   return (
     <>
       <JsonLd data={jsonLd} />
@@ -154,6 +158,18 @@ export default function Home() {
           </div>
 
           <Crawl />
+        </section>
+
+        <section className={styles.section} id="games" aria-labelledby="games-title">
+          <div className="wrap">
+            <SectionHead id="games-title" kick="On the screens" title="Who's" accent="playing">
+              <p>
+                Today&apos;s games with start times, channels and live scores, updated all day.
+                Want yours on? Just ask the bar.
+              </p>
+            </SectionHead>
+            <GamesBoard initial={games} />
+          </div>
         </section>
 
         <section className={styles.section} id="tonight" aria-labelledby="tonight-title">

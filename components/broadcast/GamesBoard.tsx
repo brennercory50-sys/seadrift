@@ -1,0 +1,251 @@
+"use client";
+
+import type { CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { Game, GamesBoard as Board, GameTeam, LeagueKey } from "@/lib/games";
+import styles from "./games.module.css";
+
+const ZONE = "America/New_York";
+/** Cards shown before "Show all": three rows on a desktop, fewer on a phone (CSS). */
+const FIRST_LOOK = 9;
+const FIRST_LOOK_PHONE = 4;
+const LIVE_REFRESH_MS = 60_000;
+const IDLE_REFRESH_MS = 180_000;
+
+/*
+ * Times are built from parts rather than taken whole from Intl, because
+ * Node and browsers disagree on the space before "PM" (some use a
+ * narrow no-break space), which would make the server and browser
+ * render different text.
+ */
+const timeParts = new Intl.DateTimeFormat("en-US", {
+  timeZone: ZONE,
+  hour: "numeric",
+  minute: "2-digit",
+  hour12: true,
+});
+
+function clock(iso: string): string {
+  const parts = timeParts.formatToParts(new Date(iso));
+  const get = (type: Intl.DateTimeFormatPartTypes) =>
+    parts.find((part) => part.type === type)?.value ?? "";
+  return `${get("hour")}:${get("minute")} ${get("dayPeriod").toUpperCase()}`;
+}
+
+const dayParts = new Intl.DateTimeFormat("en-US", {
+  timeZone: "UTC",
+  weekday: "long",
+  month: "short",
+  day: "numeric",
+});
+
+function dayLabel(day: string): string {
+  const parts = dayParts.formatToParts(new Date(`${day}T12:00:00Z`));
+  const get = (type: Intl.DateTimeFormatPartTypes) =>
+    parts.find((part) => part.type === type)?.value ?? "";
+  return `${get("weekday")} ${get("month")} ${get("day")}`;
+}
+
+function statusText(game: Game): string {
+  if (game.state === "pre") return game.timeSet ? `${clock(game.start)} ET` : "Time TBA";
+  return game.detail.replace(" - ", " · ") || (game.state === "live" ? "Live" : "Final");
+}
+
+/**
+ * Keep the last good games for any league whose feed didn't answer
+ * this time, so one hiccup doesn't blank part of the board.
+ */
+function merge(previous: Board, next: Board): Board {
+  if (next.day !== previous.day || next.failed.length === 0) return next;
+  const kept = previous.games.filter((game) => next.failed.includes(game.league));
+  return { ...next, games: [...next.games, ...kept] };
+}
+
+function useLiveBoard(initial: Board): Board {
+  const [board, setBoard] = useState(initial);
+  const hasLive = board.games.some((game) => game.state === "live");
+  const lastFetch = useRef(0);
+
+  useEffect(() => {
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    const refresh = async () => {
+      if (document.visibilityState !== "visible") return;
+      lastFetch.current = Date.now();
+      try {
+        const response = await fetch("/api/games", { cache: "no-store" });
+        if (!response.ok) return;
+        const next = (await response.json()) as Board;
+        if (!cancelled && Array.isArray(next.games)) setBoard((previous) => merge(previous, next));
+      } catch {
+        // Keep showing what we have; the next refresh tries again.
+      }
+    };
+
+    const schedule = () => {
+      timer = setTimeout(async () => {
+        await refresh();
+        if (!cancelled) schedule();
+      }, hasLive ? LIVE_REFRESH_MS : IDLE_REFRESH_MS);
+    };
+
+    const onVisible = () => {
+      if (document.visibilityState === "visible" && Date.now() - lastFetch.current > LIVE_REFRESH_MS) {
+        void refresh();
+      }
+    };
+
+    lastFetch.current = Date.now();
+    schedule();
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [hasLive]);
+
+  return board;
+}
+
+function TeamRow({ team, game }: { team: GameTeam; game: Game }) {
+  const decided = game.state === "final" && (game.away.winner || game.home.winner);
+  return (
+    <div
+      className={styles.team}
+      data-won={decided && team.winner ? "" : undefined}
+      data-lost={decided && !team.winner ? "" : undefined}
+    >
+      <i className={styles.swatch} style={{ "--c": team.color ?? "#2c4a58" } as CSSProperties} aria-hidden="true" />
+      <span className={styles.name} title={team.fullName}>
+        {team.rank !== null && <small className={styles.rank}>#{team.rank}</small>}
+        {team.name}
+      </span>
+      {team.score !== null && <b className={styles.score}>{team.score}</b>}
+    </div>
+  );
+}
+
+function GameCard({ game }: { game: Game }) {
+  return (
+    <li className={styles.card} data-state={game.state} data-browns={game.browns ? "" : undefined}>
+      <div className={styles.cardTop}>
+        <span>{game.leagueLabel}</span>
+        <span className={styles.status}>
+          {game.state === "live" && <i className={styles.dot} aria-hidden="true" />}
+          {game.state === "live" && <span className={styles.sr}>Live: </span>}
+          {statusText(game)}
+        </span>
+      </div>
+
+      <TeamRow team={game.away} game={game} />
+      <span className={styles.sr}>{game.neutral ? " versus " : " at "}</span>
+      <TeamRow team={game.home} game={game} />
+
+      {(game.tv.length > 0 || game.note || game.browns) && (
+        <div className={styles.cardFoot}>
+          {game.tv.length > 0 && (
+            <span className={styles.tv}>
+              <span className={styles.tvTag}>TV</span>
+              {game.tv.join(" · ")}
+            </span>
+          )}
+          {game.browns ? (
+            <span className={styles.browns}>Browns Backers&apos; home bar</span>
+          ) : (
+            game.note && <span className={styles.note}>{game.note}</span>
+          )}
+        </div>
+      )}
+    </li>
+  );
+}
+
+/** Today's games across the big leagues, with start times, channels and live scores. */
+export function GamesBoard({ initial }: { initial: Board }) {
+  const board = useLiveBoard(initial);
+  const [league, setLeague] = useState<LeagueKey | "all">("all");
+  const [showAll, setShowAll] = useState(false);
+
+  const leagues = useMemo(() => {
+    const counts = new Map<LeagueKey, { label: string; count: number }>();
+    for (const game of board.games) {
+      const entry = counts.get(game.league) ?? { label: game.leagueLabel, count: 0 };
+      entry.count += 1;
+      counts.set(game.league, entry);
+    }
+    return [...counts].map(([key, entry]) => ({ key, ...entry }));
+  }, [board.games]);
+
+  // A league picked earlier may have no games left after a refresh.
+  const active = league !== "all" && leagues.some((entry) => entry.key === league) ? league : "all";
+  const games = active === "all" ? board.games : board.games.filter((game) => game.league === active);
+  const visible = showAll ? games : games.slice(0, FIRST_LOOK);
+  const liveCount = board.games.filter((game) => game.state === "live").length;
+  const feedDown = board.games.length === 0 && board.failed.length > 0;
+
+  return (
+    <div className={styles.board}>
+      <div className={styles.bar}>
+        <p className={styles.summary}>
+          <b>{dayLabel(board.day)}</b>
+          <span>
+            {board.games.length} {board.games.length === 1 ? "game" : "games"}
+            {liveCount > 0 && ` · ${liveCount} live now`}
+          </span>
+          <span>Updated {clock(board.updatedAt)}</span>
+        </p>
+
+        {leagues.length > 1 && (
+          <div className={styles.chips} role="group" aria-label="Show games for">
+            <button
+              type="button"
+              className={styles.chip}
+              aria-pressed={active === "all"}
+              onClick={() => setLeague("all")}
+            >
+              All <span>{board.games.length}</span>
+            </button>
+            {leagues.map((entry) => (
+              <button
+                key={entry.key}
+                type="button"
+                className={styles.chip}
+                aria-pressed={active === entry.key}
+                onClick={() => setLeague(entry.key)}
+              >
+                {entry.label} <span>{entry.count}</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {games.length === 0 ? (
+        <p className={styles.empty}>
+          {feedDown
+            ? "The live scores feed isn't answering right now. Call the bar to ask what's on."
+            : "No big games on the schedule today. The pool tables and dartboards are always on."}
+        </p>
+      ) : (
+        <ul className={styles.grid} data-collapsed={showAll ? undefined : ""}>
+          {visible.map((game) => (
+            <GameCard key={game.id} game={game} />
+          ))}
+        </ul>
+      )}
+
+      {games.length > FIRST_LOOK_PHONE && (
+        <button
+          type="button"
+          className={styles.more}
+          data-phone-only={games.length <= FIRST_LOOK ? "" : undefined}
+          onClick={() => setShowAll((open) => !open)}
+        >
+          {showAll ? "Show fewer" : `Show all ${games.length} games`}
+        </button>
+      )}
+    </div>
+  );
+}
