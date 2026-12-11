@@ -134,6 +134,9 @@ export default function MenuPage() {
             <span>
               <b>Tuesdays</b> Taco Tuesday
             </span>
+            <span>
+              <b>Soup of the Day</b> $7.95 · add grilled cheese $2
+            </span>
           </div>
         </div>
 

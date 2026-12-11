@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import styles from "@/components/broadcast/broadcast.module.css";
@@ -21,6 +22,7 @@ import {
   type Faq as FaqItem,
 } from "@/lib/seo";
 import bar from "@/public/photos/bar.jpg";
+import tacos from "@/public/photos/tacos.jpg";
 
 const PATH = "/happy-hour";
 const TITLE = "Happy Hour in Ormond Beach | $5 Drafts 11AM–7PM | Seadrift";
@@ -77,6 +79,9 @@ const SPECIALS = [
     title: "Taco Tuesday",
     text: "Tacos all day, every Tuesday. Pair them with a $5 draft before 7PM.",
     tags: ["All day"],
+    photo: tacos,
+    photoAlt:
+      "Two tacos piled with shredded cheese, lettuce, tomato and onion, with sour cream and salsa, in a checkered basket at Seadrift",
   },
   {
     when: "Every Friday",
@@ -243,6 +248,15 @@ export default function HappyHourPage() {
             <ul className={pages.cards}>
               {SPECIALS.map((special) => (
                 <li className={pages.card} key={special.title} data-tone={special.tone}>
+                  {special.photo && (
+                    <Image
+                      className={pages.cardPhoto}
+                      src={special.photo}
+                      alt={special.photoAlt}
+                      sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 400px"
+                      placeholder="blur"
+                    />
+                  )}
                   <span className={pages.cardWhen}>{special.when}</span>
                   <h3>{special.title}</h3>
                   <p>{special.text}</p>

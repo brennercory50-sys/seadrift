@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import styles from "@/components/broadcast/broadcast.module.css";
@@ -22,6 +23,7 @@ import {
   type Faq as FaqItem,
 } from "@/lib/seo";
 import pool from "@/public/photos/pool.jpg";
+import tacos from "@/public/photos/tacos.jpg";
 
 const PATH = "/events";
 const TITLE = "Karaoke, Live Music & Free Pool in Ormond Beach | Seadrift";
@@ -93,6 +95,9 @@ const NIGHTS = [
     title: "Taco Tuesday",
     text: "Tacos all day, every Tuesday.",
     tags: ["All day"],
+    photo: tacos,
+    photoAlt:
+      "Two tacos piled with shredded cheese, lettuce, tomato and onion, with sour cream and salsa, in a checkered basket at Seadrift",
   },
   {
     when: "Every Friday",
@@ -177,6 +182,15 @@ export default function EventsPage() {
             <ul className={pages.cards}>
               {NIGHTS.map((night) => (
                 <li className={pages.card} key={night.title} data-tone={night.tone}>
+                  {night.photo && (
+                    <Image
+                      className={pages.cardPhoto}
+                      src={night.photo}
+                      alt={night.photoAlt}
+                      sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 400px"
+                      placeholder="blur"
+                    />
+                  )}
                   <span className={pages.cardWhen}>{night.when}</span>
                   <h3>{night.title}</h3>
                   <p>{night.text}</p>
