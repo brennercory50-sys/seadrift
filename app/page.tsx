@@ -1,9 +1,35 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import styles from "./page.module.css";
-import { BartenderBanner } from "@/components/BartenderBanner";
-import logo from "@/public/brand/seadrift-logo-on-dark.png";
+import { Saira, Saira_Condensed } from "next/font/google";
+import styles from "@/components/broadcast/broadcast.module.css";
+import { Crawl } from "@/components/broadcast/Crawl";
+import { LiveBug } from "@/components/broadcast/LiveBug";
+import { LowerThird } from "@/components/broadcast/LowerThird";
+import { NextUp } from "@/components/broadcast/NextUp";
+import { OnTonight } from "@/components/broadcast/OnTonight";
+import { RunOfShow } from "@/components/broadcast/RunOfShow";
+import { WeekGuide } from "@/components/broadcast/WeekGuide";
+import { formatPrice, getMenuItem, type MenuItem } from "@/lib/menu";
+import { BARTENDERS, bartenderSubtitle } from "@/lib/staff";
+import aerial from "@/public/photos/aerial.jpg";
+import bar from "@/public/photos/bar.jpg";
+import beach from "@/public/photos/beach.jpg";
+import mainRoom from "@/public/photos/main-room.jpg";
+import storefront from "@/public/seadrift-exterior.jpg";
+import pool from "@/public/photos/pool.jpg";
+
+const display = Saira_Condensed({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["600", "700", "800", "900"],
+});
+
+const text = Saira({
+  variable: "--font-text",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
 
 export const metadata: Metadata = {
   title: "Home",
@@ -184,71 +210,72 @@ const jsonLd = {
   ],
 };
 
-const EVENTS = [
+const PHONE = "386-333-9786";
+const TEL = "tel:+13863339786";
+const DIRECTIONS =
+  "https://www.google.com/maps/dir/?api=1&destination=1368+Ocean+Shore+Blvd%2C+Ormond+Beach%2C+FL+32176";
+
+const FEEDS = [
+  { photo: mainRoom, cam: "Cam 1 · Main room", title: "42 screens", note: "Every NFL & college game", position: "center 30%" },
+  { photo: bar, cam: "Cam 2 · Bar", title: "The bar", position: "center" },
+  { photo: pool, cam: "Cam 3 · Pool", title: "Pool & darts", position: "68% center" },
+  { photo: storefront, cam: "Cam 4 · Out front", title: "Out front", position: "center" },
+  { photo: beach, cam: "Cam 5 · Ormond Beach", title: "The beach", position: "40% 60%" },
+];
+
+const FAVORITE_IDS = ["touchdown-wings", "seadrift-sampler", "gator-bites", "swiss-burger"];
+const FAVORITES = FAVORITE_IDS.map((id) => getMenuItem(id)).filter(
+  (item): item is MenuItem => item !== undefined,
+);
+
+const FACTS = [
   {
-    day: "MON",
-    img: "https://www.seadriftobs.com/wp-content/uploads/2024/08/image_50413569-1024x768.jpg",
-    title: "Free Pool",
-    k: "All Day Long",
-    t: "Open 11AM – 2AM",
+    label: "Game day",
+    title: "42 screens",
+    text: "Every NFL and college football game, on 42 flat screens throughout the bar.",
   },
   {
-    day: "TUE",
-    img: "https://www.seadriftobs.com/wp-content/uploads/2024/08/image_50429697-1024x768.jpg",
-    title: "Taco Tuesday",
-    k: "Tacos All Day",
-    t: "Kitchen till 1AM",
+    label: "Kitchen",
+    title: "Food till 1AM",
+    text: "The full menu runs 11AM to 1AM every day. From 1AM to 2AM it's fried food only.",
   },
   {
-    day: "THU",
-    img: "https://www.seadriftobs.com/wp-content/uploads/2024/08/image_50459393-1024x768.jpg",
-    title: "Karaoke + Free Pool",
-    k: "Free Tables All Day",
-    t: "Karaoke 9PM – 1AM",
+    label: "Inside",
+    title: "Smoke-free",
+    text: "The only smoke-free bar in the area, with plenty of outdoor seating for smokers.",
   },
   {
-    day: "FRI",
-    img: "https://www.seadriftobs.com/wp-content/uploads/2024/08/Seadrift-Fish-Dip-1-768x1024.jpg",
-    title: "Fried Fish N Chips",
-    k: "$12.95",
-    t: "Live entertainment & dance floor",
-  },
-  {
-    day: "SAT",
-    img: "https://www.seadriftobs.com/wp-content/uploads/2024/08/seadrift-pic11.jpg",
-    title: "Live Entertainment",
-    k: "Light Up Dance Floor",
-    t: "Kitchen till 1AM",
-  },
-  {
-    day: "SUN",
-    img: "https://www.seadriftobs.com/wp-content/uploads/2024/08/image_50408193-1024x768.jpg",
-    title: "Football + Karaoke",
-    k: "All NFL & College Games",
-    t: "Karaoke 9PM – 1AM",
+    label: "Games",
+    title: "Pool, darts & arcade",
+    text: "Pool tables and darts all day, every day, plus arcade games.",
   },
 ];
 
-const INSTA = [
-  {
-    img: "https://www.seadriftobs.com/wp-content/uploads/2024/08/Seadrift-Fish-Dip-1-768x1024.jpg",
-    alt: "Smoked fish dip at Seadrift",
-  },
-  {
-    img: "https://www.seadriftobs.com/wp-content/uploads/2024/08/image_50413569-1024x768.jpg",
-    alt: "Pool tables at Seadrift",
-  },
-  {
-    img: "https://www.seadriftobs.com/wp-content/uploads/2024/08/image_50408193-1024x768.jpg",
-    alt: "Guests watching the games on the big screens",
-  },
-  {
-    img: "https://www.seadriftobs.com/wp-content/uploads/2019/09/skiBall1-768x1024.jpg",
-    alt: "Skee-ball machines in the arcade",
-  },
-];
+function SectionHead({
+  kick,
+  title,
+  accent,
+  children,
+}: {
+  kick: string;
+  title: string;
+  accent: string;
+  children?: React.ReactNode;
+}) {
+  return (
+    <div className={styles.head}>
+      <div>
+        <span className={styles.kick}>{kick}</span>
+        <h2>
+          {title} <em>{accent}</em>
+        </h2>
+      </div>
+      {children}
+    </div>
+  );
+}
 
-export default function HomePage() {
+export default function Home() {
   return (
     <>
       <script
@@ -258,363 +285,252 @@ export default function HomePage() {
         }}
       />
 
-      <main id="main">
-        <section className={styles.hero}>
-          <div className={styles.heroMedia}>
+      <main id="main" className={`${styles.home} ${display.variable} ${text.variable}`}>
+        <section className={styles.hero} aria-labelledby="hero-title">
+          <div className={styles.heroMedia} aria-hidden="true">
             <video
               className={styles.heroVideo}
               autoPlay
               muted
               loop
               playsInline
-              poster="/seadrift-exterior.jpg"
-              aria-hidden="true"
+              poster="/hero-poster.jpg"
             >
               <source src="/hero.mp4" type="video/mp4" />
             </video>
           </div>
 
-          <div className={styles.badge} aria-hidden="true">
-            <div className={styles.badgeInner}>
-              <Image
-                src={logo}
-                alt=""
-                className={styles.badgeLogo}
-                sizes="190px"
-              />
-              <div className={styles.badgeTown}>Ormond Beach, FL</div>
-            </div>
+          <div className={`wrap ${styles.heroTop}`}>
+            <LiveBug />
+            <NextUp />
           </div>
 
-          <div className="wrap">
-            <h1>
-              Good Times.
-              <br />
-              Cold Drinks.
-              <span className={styles.script}>Great People.</span>
-            </h1>
-            <div className={styles.rule} />
-            <p className={styles.sub}>Your favorite sports bar in Ormond Beach.</p>
-            <ul className={styles.pills}>
-              <li>Great Food</li>
-              <li>Ice Cold Drinks</li>
-              <li>Live Entertainment</li>
-              <li>Games</li>
-            </ul>
-            <div className={styles.acts}>
-              <Link className="btn btn-brand" href="/menu">
-                View Menu
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M8.1 13.34l2.83-2.83L3.91 3.5a4 4 0 0 0 0 5.66l4.19 4.18zm6.78-1.81a4.6 4.6 0 0 0 4.24-1.23l.02-.02a4.6 4.6 0 0 0 0-6.5l-6.5 6.5 2.24 1.25zM14.5 14.5L20 20l-1.4 1.4-5.5-5.5-5.5 5.5L6.2 20l9.9-9.9" />
-                </svg>
-              </Link>
-              <a className="btn btn-ghost" href="#events">
-                See Events
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M7 2v2H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zm12 8v9H5v-9h14z" />
-                </svg>
-              </a>
+          <div className={`wrap ${styles.heroBody}`}>
+            <div className={styles.copy}>
+              <h1 id="hero-title">
+                <span className={styles.eyebrow}>Seadrift Sports Bar &amp; Grill · Ormond Beach</span>
+                <span className={styles.h1Line}>Game</span>
+                <span className={`${styles.h1Line} ${styles.h1Accent}`}>on.</span>
+              </h1>
+              <p>
+                42 screens with every NFL and college game, pool and darts all day, and a
+                kitchen open till 1AM on Ocean Shore Blvd.
+              </p>
+              <div className={styles.ctas}>
+                <Link className={`${styles.btn} ${styles.btnTeal}`} href="/menu">
+                  View the menu
+                </Link>
+                <a className={`${styles.btn} ${styles.btnWhite}`} href={TEL}>
+                  Call {PHONE}
+                </a>
+              </div>
             </div>
+            <LowerThird />
+          </div>
+
+          <Crawl />
+        </section>
+
+        <section className={styles.section} id="tonight" aria-labelledby="tonight-title">
+          <div className="wrap">
+            <div className={styles.head}>
+              <div>
+                <span className={styles.kick}>Today</span>
+                <h2 id="tonight-title">
+                  Run of <em>show</em>
+                </h2>
+              </div>
+              <p>Everything happening at the bar today, from open to close.</p>
+            </div>
+            <RunOfShow />
           </div>
         </section>
 
-        <section className={styles.strip} aria-label="What we have">
+        <section className={styles.section} id="gallery" aria-label="Inside Seadrift">
           <div className="wrap">
-            <div className={styles.ic}>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M21 6h-7.6l3.3-3.3-1.4-1.4L12 4.6 8.7 1.3 7.3 2.7 10.6 6H3a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm0 13H3V8h18v11z" />
-              </svg>
-              <h3>Big Screen TVs</h3>
-              <p>
-                Every game.
-                <br />
-                Every Sunday.
-              </p>
-            </div>
-            <div className={styles.ic}>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 2 2 21h20L12 2zm0 4.6 6.5 12.4h-13L12 6.6z" />
-                <circle cx="12" cy="10" r="1.5" />
-                <circle cx="9.6" cy="15" r="1.5" />
-                <circle cx="14.4" cy="15" r="1.5" />
-              </svg>
-              <h3>Pool Tables</h3>
-              <p>
-                All day.
-                <br />
-                Every day.
-              </p>
-            </div>
-            <div className={styles.ic}>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 0 1 8 8 8 8 0 0 1-8 8 8 8 0 0 1-8-8 8 8 0 0 1 8-8zm0 2.5A5.5 5.5 0 1 0 17.5 12 5.5 5.5 0 0 0 12 6.5zm0 2A3.5 3.5 0 1 1 8.5 12 3.5 3.5 0 0 1 12 8.5zm0 2A1.5 1.5 0 1 0 13.5 12 1.5 1.5 0 0 0 12 10.5z" />
-              </svg>
-              <h3>Darts</h3>
-              <p>
-                Bring your
-                <br />
-                A game.
-              </p>
-            </div>
-            <div className={styles.ic}>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 2v7h12V4H6zm0 9v7h12v-7H6zm2 1.5h3v2H8v-2z" />
-              </svg>
-              <h3>Arcade Games</h3>
-              <p>
-                Classic games.
-                <br />
-                New favorites.
-              </p>
-            </div>
-            <div className={styles.ic}>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z" />
-              </svg>
-              <h3>Karaoke</h3>
-              <p>
-                Sing your
-                <br />
-                heart out.
-              </p>
-            </div>
-            <div className={styles.ic}>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M20 3v12.5a3.5 3.5 0 1 1-2-3.16V7L10 8.6v9.9a3.5 3.5 0 1 1-2-3.16V6.2L20 3z" />
-              </svg>
-              <h3>Live Entertainment</h3>
-              <p>
-                Great music.
-                <br />
-                Good vibes.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <BartenderBanner />
-
-        <section
-          className={styles.tiles}
-          id="gallery"
-          aria-label="Food, drinks and entertainment"
-        >
-          <div className={styles.tile}>
-            <Image
-              src="https://www.seadriftobs.com/wp-content/uploads/2024/08/Seadrift-Fish-Dip-1-768x1024.jpg"
-              alt="House smoked fish dip served at Seadrift"
-              fill
-              sizes="(max-width: 520px) 100vw, (max-width: 900px) 50vw, 25vw"
-            />
-            <div className={styles.tc}>
-              <h3>Delicious Food</h3>
-              <Link className="btn btn-brand btn-sm" href="/menu">
-                View Menu
-              </Link>
-            </div>
-          </div>
-          <div className={styles.tile}>
-            <Image
-              src="https://www.seadriftobs.com/wp-content/uploads/2024/08/image_50429697-1024x768.jpg"
-              alt="The full bar at Seadrift Sports Bar and Grill"
-              fill
-              sizes="(max-width: 520px) 100vw, (max-width: 900px) 50vw, 25vw"
-            />
-            <div className={styles.tc}>
-              <h3>Ice Cold Drinks</h3>
-              <Link className="btn btn-brand btn-sm" href="/drinks">
-                Drinks Menu
-              </Link>
-            </div>
-          </div>
-          <div className={styles.tile}>
-            <Image
-              src="https://www.seadriftobs.com/wp-content/uploads/2024/08/image_50459393-1024x768.jpg"
-              alt="The dance floor and stage area at Seadrift"
-              fill
-              sizes="(max-width: 520px) 100vw, (max-width: 900px) 50vw, 25vw"
-            />
-            <div className={styles.tc}>
-              <h3>Karaoke Night</h3>
-              <p>
-                Sundays &amp; Thursdays
-                <br />
-                9PM – 1AM
-              </p>
-            </div>
-          </div>
-          <div className={styles.tile}>
-            <Image
-              src="https://www.seadriftobs.com/wp-content/uploads/2024/08/seadrift-pic11.jpg"
-              alt="Live music night inside Seadrift"
-              fill
-              sizes="(max-width: 520px) 100vw, (max-width: 900px) 50vw, 25vw"
-            />
-            <div className={styles.tc}>
-              <h3>Live Music</h3>
-              <p>
-                Fridays &amp; Saturdays
-                <br />
-                Check our events
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section className={styles.events} id="events">
-          <div className="wrap">
-            <div className={styles.evHead}>
-              <h2>What&apos;s On Every Week</h2>
-              <a className="btn btn-ghost btn-sm" href="tel:+13863339786">
-                Book A Party
-              </a>
-            </div>
-            <div className={styles.evGrid}>
-              {EVENTS.map((event) => (
-                <article className={styles.ev} key={event.day}>
-                  <div className={styles.evImg}>
-                    <Image
-                      src={event.img}
-                      alt=""
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw"
-                    />
-                  </div>
-                  <div className={styles.date}>
-                    <span className={styles.m}>Every</span>
-                    <span className={styles.d}>{event.day}</span>
-                    <span className={styles.w}>Weekly</span>
-                  </div>
-                  <div className={styles.info}>
-                    <h3>{event.title}</h3>
-                    <p className={styles.k}>{event.k}</p>
-                    <p className={styles.t}>{event.t}</p>
-                  </div>
-                </article>
+            <SectionHead kick="Multiview" title="Inside" accent="Seadrift">
+              <p>The screens, the bar, the pool tables, the patio out front and the beach.</p>
+            </SectionHead>
+            <div className={styles.mv}>
+              {FEEDS.map((feed, index) => (
+                <figure className={styles.feed} key={feed.cam}>
+                  <Image
+                    src={feed.photo}
+                    alt=""
+                    fill
+                    placeholder="blur"
+                    sizes={
+                      index === 0
+                        ? "(max-width: 760px) 93vw, 620px"
+                        : "(max-width: 760px) 46vw, 310px"
+                    }
+                    style={{ objectPosition: feed.position }}
+                  />
+                  <span className={styles.cam}>
+                    <i aria-hidden="true" />
+                    {feed.cam}
+                  </span>
+                  <figcaption>
+                    {feed.title}
+                    {feed.note && <small>{feed.note}</small>}
+                  </figcaption>
+                </figure>
               ))}
             </div>
           </div>
         </section>
 
-        <section className={styles.know}>
+        <section className={styles.section} aria-label="Bartenders">
           <div className="wrap">
-            <div className={styles.knowGrid}>
-              <div className={styles.kb}>
-                <h3>Smoke-Free Environment</h3>
-                <p>
-                  With plenty of outdoor seating to accommodate our smoking
-                  guests, SeaDrift Sports Bar &amp; Grill is the{" "}
-                  <strong>only smoke-free establishment in the area.</strong>
-                </p>
+            <SectionHead kick="The crew" title="Starting" accent="lineup">
+              <p>The bartenders running the show at Seadrift.</p>
+            </SectionHead>
+            <ul className={styles.lineup}>
+              {BARTENDERS.map((person) => (
+                <li className={styles.player} key={person.id}>
+                  {person.days && <OnTonight days={person.days} />}
+                  <span className={styles.big} aria-hidden="true">
+                    {person.name.charAt(0)}
+                  </span>
+                  <span className={styles.pos}>Bartender</span>
+                  <h3>{person.name}</h3>
+                  <p>{bartenderSubtitle(person) || "Behind the bar"}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className={styles.section} id="events" aria-label="Weekly schedule">
+          <div className="wrap">
+            <SectionHead kick="Schedule" title="The week's" accent="programming">
+              <a className={`${styles.btn} ${styles.btnTeal} ${styles.btnSm}`} href={TEL}>
+                Book a party
+              </a>
+            </SectionHead>
+            <WeekGuide />
+          </div>
+        </section>
+
+        <section className={styles.section} aria-label="Fan favorites">
+          <div className="wrap">
+            <SectionHead kick="Halftime" title="Fan" accent="favorites">
+              <div className={styles.ctas}>
+                <Link className={`${styles.btn} ${styles.btnWhite} ${styles.btnSm}`} href="/menu">
+                  Full menu
+                </Link>
+                <a className={`${styles.btn} ${styles.btnTeal} ${styles.btnSm}`} href={TEL}>
+                  Call to order
+                </a>
               </div>
-              <div className={styles.kb}>
-                <h3>Full Menu Till 1AM</h3>
-                <p>
-                  Our full menu is available from{" "}
-                  <strong>11AM till 1AM, every day.</strong> From 1AM to 2AM
-                  we do fried food only. Stop by for lunch, dinner or some
-                  late-night snacks.
-                </p>
+            </SectionHead>
+            <ol className={styles.favorites}>
+              {FAVORITES.map((item, index) => (
+                <li className={styles.food} key={item.id}>
+                  <span className={styles.rank} aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  {item.hot && <span className={styles.popular}>Popular</span>}
+                  <h3>{item.name}</h3>
+                  {item.desc && <p>{item.desc}</p>}
+                  <span className={styles.price}>{formatPrice(item.priceCents)}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className={styles.section} id="about" aria-label="Good to know">
+          <div className="wrap">
+            <SectionHead kick="Scouting report" title="Good to" accent="know">
+              <p>
+                Your local hangout for good food, cold drinks and games. Whether you&apos;re here
+                for the game, the music or just to hang with friends, you&apos;re always welcome.
+              </p>
+            </SectionHead>
+            <ul className={styles.facts}>
+              {FACTS.map((fact) => (
+                <li className={styles.fact} key={fact.title}>
+                  <span className={styles.factLabel}>{fact.label}</span>
+                  <h3>{fact.title}</h3>
+                  <p>{fact.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className={styles.section} aria-label="Location">
+          <div className="wrap">
+            <SectionHead kick="Location" title="Where to" accent="find us">
+              <p>On Ocean Shore Blvd in Ormond Beach, open every day from 11AM to 2AM.</p>
+            </SectionHead>
+            <div className={styles.shot}>
+              <div className={styles.shotMedia}>
+              <Image
+                src={aerial}
+                alt="Aerial view of the Seadrift building on Ocean Shore Blvd with the ocean behind it"
+                fill
+                placeholder="blur"
+                sizes="(max-width: 1240px) 93vw, 1240px"
+              />
+              <svg
+                className={styles.tele}
+                viewBox="0 0 1600 900"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path d="M612 556 C650 470 1120 462 1178 548 C1228 628 860 712 668 684 C560 668 560 598 640 540" />
+                <path d="M300 236 C350 350 440 440 560 520" />
+                <path d="M560 520 L512 512 M560 520 L546 474" />
+                <text x="150" y="214">
+                  WE&apos;RE RIGHT HERE
+                </text>
+                <path d="M1300 196 C1296 230 1300 262 1306 296" />
+                <path d="M1306 296 L1282 262 M1306 296 L1322 260" />
+                <text x="1210" y="176">
+                  THE BEACH
+                </text>
+              </svg>
               </div>
-              <div className={styles.kb}>
-                <h3>NFL Ticket</h3>
-                <p>
-                  With <strong>42 flat screens</strong>{" "}
-                  throughout the bar
-                  you&apos;ll never miss a moment of the action. Bring the
-                  family or bring your friends — with multiple games on you
-                  can hang out, eat and catch it all.
-                </p>
+              <div className={styles.locbar}>
+                <address className={styles.locAddress}>
+                  <b>1368 Ocean Shore Blvd</b>
+                  <span>Ormond Beach, FL 32176</span>
+                </address>
+                <div className={styles.locHours}>
+                  Open daily 11AM – 2AM
+                  <br />
+                  Kitchen till 1AM
+                </div>
               </div>
-              <div className={styles.kb}>
-                <h3>Need To Book A Party?</h3>
-                <p>We will help celebrate any party. Just call and ask for a manager.</p>
-                <a className="btn btn-brand btn-sm" href="tel:+13863339786">
-                  Call 386-333-9786
+              <div className={styles.locbtns}>
+                <a className={`${styles.btn} ${styles.btnTeal}`} href={DIRECTIONS}>
+                  Get directions
+                </a>
+                <a className={`${styles.btn} ${styles.btnWhite}`} href={TEL}>
+                  Call
                 </a>
               </div>
             </div>
           </div>
         </section>
 
-        <section className={styles.about} id="about">
-          <div className={styles.aboutImg}>
-            <Image
-              src="https://www.seadriftobs.com/wp-content/uploads/2024/08/outside-drift2024-1-1024x768.jpg"
-              alt="The Seadrift Sports Bar and Grill building on Ocean Shore Boulevard"
-              fill
-              sizes="(max-width: 1000px) 100vw, 33vw"
-            />
+        <section className={styles.party} aria-labelledby="party-title">
+          <div className={styles.stripe} aria-hidden="true" />
+          <div className={`wrap ${styles.partyInner}`}>
+            <div>
+              <h2 id="party-title">Bring the whole crew</h2>
+              <p>
+                We&apos;ll help celebrate any party: birthdays, game days, whatever you&apos;ve
+                got. Call and ask for a manager.
+              </p>
+            </div>
+            <a className={`${styles.btn} ${styles.btnInk}`} href={TEL}>
+              Call {PHONE}
+            </a>
           </div>
-          <div className={styles.aboutCopy}>
-            <h2>Your Local Hangout Spot</h2>
-            <p>
-              Seadrift Sports Bar &amp; Grill is the go-to spot in Ormond
-              Beach for good food, cold drinks, games, and unforgettable
-              nights. Whether you&apos;re here for{" "}
-              <strong>the game, the music, or just to hang with friends</strong>{" "}
-              — you&apos;re always welcome at Seadrift.
-            </p>
-            <Link className="btn btn-brand" href="/menu">
-              See The Menu
-            </Link>
-          </div>
-          <div className={styles.hours}>
-            <h2>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M12 7v5l3.5 2" strokeLinecap="round" />
-              </svg>
-              Hours
-            </h2>
-            <dl>
-              <div>
-                <dt>Every Day</dt>
-                <dd>11:00AM – 2:00AM</dd>
-              </div>
-              <div>
-                <dt>Full Menu</dt>
-                <dd>11:00AM – 1:00AM</dd>
-              </div>
-              <div>
-                <dt>Late Night</dt>
-                <dd>
-                  1:00AM – 2:00AM
-                  <br />
-                  Fried food only
-                </dd>
-              </div>
-              <div>
-                <dt>Kitchen</dt>
-                <dd>Open every day of the week</dd>
-              </div>
-            </dl>
-          </div>
-        </section>
-
-        <section className={styles.insta} aria-label="Photos from Seadrift">
-          <div className={styles.instaGrid}>
-            {INSTA.map((photo) => (
-              <a
-                key={photo.img}
-                className={styles.instaFrame}
-                href="https://www.instagram.com/seadrift_obs/"
-              >
-                <Image
-                  src={photo.img}
-                  alt={photo.alt}
-                  fill
-                  sizes="(max-width: 700px) 50vw, 25vw"
-                />
-              </a>
-            ))}
-          </div>
-          <a className={styles.instaTag} href="https://www.instagram.com/seadrift_obs/">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.86s0 3.6-.07 4.86c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.9.07s-3.6 0-4.86-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.86c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.4 2.2 8.8 2.2 12 2.2zm0 4.86a4.94 4.94 0 1 1 0 9.88 4.94 4.94 0 0 1 0-9.88zm0 8.15a3.21 3.21 0 1 0 0-6.42 3.21 3.21 0 0 0 0 6.42zm6.29-8.35a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0z" />
-            </svg>
-            Follow Us <b>@SEADRIFT_OBS</b>
-          </a>
+          <div className={styles.stripe} aria-hidden="true" />
         </section>
       </main>
     </>
