@@ -12,6 +12,8 @@ import { WeekGuide } from "@/components/broadcast/WeekGuide";
 import { fontVariables } from "@/components/broadcast/fonts";
 import { DARTBOARDS, POOL_TABLES } from "@/lib/business";
 import { facts } from "@/lib/server/facts";
+import { upcomingEvents } from "@/lib/server/content";
+import { shortDateLabel, rangeLabel, timeLabel } from "@/lib/content/time";
 import {
   breadcrumbNode,
   businessNode,
@@ -131,8 +133,11 @@ function jsonLd() {
   ]);
 }
 
+const KIND = { music: "Live music", sports: "Watch party", party: "Party", other: "Event" };
+
 export default function EventsPage() {
   const { PHONE, TEL } = facts();
+  const calendar = upcomingEvents().slice(0, 12);
   return (
     <>
       <JsonLd data={jsonLd()} />
@@ -167,6 +172,35 @@ export default function EventsPage() {
             { label: "Cover charge", value: "None" },
           ]}
         />
+
+        {calendar.length > 0 && (
+          <section className={styles.section} id="calendar" aria-labelledby="calendar-title">
+            <div className="wrap">
+              <SectionHead id="calendar-title" kick="Coming up" title="On the" accent="calendar">
+                <p>One-off nights on top of the weekly schedule.</p>
+              </SectionHead>
+              <ul className={pages.cards}>
+                {calendar.map((event) => (
+                  <li className={pages.card} key={event.id}>
+                    {event.photo && (
+                      // eslint-disable-next-line @next/next/no-img-element -- owner upload, already resized
+                      <img className={pages.cardPhoto} src={event.photo} alt="" loading="lazy" />
+                    )}
+                    <span className={pages.cardWhen}>
+                      {shortDateLabel(event.date)} · {event.end ? rangeLabel(event.start, event.end) : timeLabel(event.start)}
+                    </span>
+                    <h3>{event.title}</h3>
+                    {event.description && <p>{event.description}</p>}
+                    <ul className={pages.tags}>
+                      <li>{KIND[event.category]}</li>
+                      {event.channel && <li>{event.channel}</li>}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
 
         <section className={styles.section} id="schedule" aria-labelledby="schedule-title">
           <div className="wrap">

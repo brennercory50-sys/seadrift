@@ -24,6 +24,8 @@ export type PublicSettings = {
   instagramUrl: string;
   orderOnlineUrl: string;
   showBartendersTonight: boolean;
+  /** Page path to the owner's chosen background photo. */
+  backdrops: Record<string, string>;
 };
 
 export type SiteData = {
@@ -48,6 +50,7 @@ const fallback: SiteData = {
     instagramUrl: DEFAULT_SETTINGS.instagramUrl,
     orderOnlineUrl: DEFAULT_SETTINGS.orderOnlineUrl,
     showBartendersTonight: false,
+    backdrops: {},
   },
   announcement: null,
   tonight: null,

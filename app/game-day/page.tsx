@@ -13,7 +13,7 @@ import { SCREENS } from "@/lib/business";
 import { facts } from "@/lib/server/facts";
 import { getGamesBoard } from "@/lib/games";
 import { formatPrice } from "@/lib/menu";
-import { featuredItems } from "@/lib/server/content";
+import { featuredItems, getSports } from "@/lib/server/content";
 import {
   breadcrumbNode,
   businessNode,
@@ -113,7 +113,8 @@ function jsonLd() {
 export default async function GameDayPage() {
   const { HAPPY_HOUR, HOURS, PHONE, TEL } = facts();
   const FOOD = featuredItems(FOOD_IDS);
-  const games = await getGamesBoard();
+  const sports = getSports();
+  const games = await getGamesBoard(new Date(), sports.leagues);
 
   return (
     <>
@@ -163,6 +164,7 @@ export default async function GameDayPage() {
               </p>
             </SectionHead>
             <GamesBoard initial={games} />
+            {sports.note && <p className={styles.gamesNote}>{sports.note}</p>}
           </div>
         </section>
 

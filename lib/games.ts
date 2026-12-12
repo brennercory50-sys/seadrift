@@ -263,16 +263,18 @@ function compareGames(a: Game, b: Game): number {
 
 /* ---------- the board ---------- */
 
-export async function getGamesBoard(now: Date = new Date()): Promise<GamesBoard> {
+/** Today's games. `only` limits the leagues (the owner's choice on the dashboard). */
+export async function getGamesBoard(now: Date = new Date(), only?: readonly LeagueKey[]): Promise<GamesBoard> {
   const day = barDay(now);
-  const results = await Promise.allSettled(LEAGUES.map((league) => fetchLeague(league, day)));
+  const leagues = only ? LEAGUES.filter((league) => only.includes(league.key)) : LEAGUES;
+  const results = await Promise.allSettled(leagues.map((league) => fetchLeague(league, day)));
 
   const games: Game[] = [];
   const failed: LeagueKey[] = [];
   results.forEach((result, index) => {
     if (result.status === "fulfilled") games.push(...result.value);
     else {
-      failed.push(LEAGUES[index].key);
+      failed.push(leagues[index].key);
       console.error(`[games] ${result.reason instanceof Error ? result.reason.message : result.reason}`);
     }
   });

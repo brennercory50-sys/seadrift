@@ -79,11 +79,13 @@ export function readToken(token: string | undefined, secret: string, now = Date.
  */
 export class Throttle {
   private hits = new Map<string, number[]>();
+  private limit: number;
+  private windowMs: number;
 
-  constructor(
-    private limit: number,
-    private windowMs: number,
-  ) {}
+  constructor(limit: number, windowMs: number) {
+    this.limit = limit;
+    this.windowMs = windowMs;
+  }
 
   private recent(key: string, now: number): number[] {
     const fresh = (this.hits.get(key) ?? []).filter((at) => now - at < this.windowMs);

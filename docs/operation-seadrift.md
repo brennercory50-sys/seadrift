@@ -24,47 +24,62 @@ is merged into `main`.
 
 ## 2. Foundation
 
-- [ ] Content store: JSON files in `DATA_DIR`, safe writes, no new database
-- [ ] Defaults taken from the current site, so an empty store changes nothing
-- [ ] Owner login: hashed passwords, signed session cookie, rate-limited
-- [ ] Roles: owner (everything) and staff (day-to-day content only)
-- [ ] `/admin` protected in `proxy.ts` and again in every action
-- [ ] Every save refreshes the public pages straight away
+- [x] Content store: JSON files in `DATA_DIR`, safe writes, no new database
+- [x] Defaults taken from the current site, so an empty store changes nothing
+- [x] Owner login: hashed passwords, signed session cookie, rate-limited
+- [x] Roles: owner (everything) and staff (day-to-day content only)
+- [x] `/admin` protected in `proxy.ts` and again in every action
+- [x] Every save refreshes the public pages straight away
 
 ## 3. Dashboard
 
-- [ ] Overview: what's on today, new messages, storage health
-- [ ] Tonight at Seadrift (clears itself at 5 AM)
-- [ ] Weekly schedule: all-day specials, night entertainment, times
-- [ ] Dated specials and events (disappear after their date)
-- [ ] Happy hour and business hours, holiday closures
-- [ ] Food menu: prices, descriptions, sold out, hide, add, popular
-- [ ] Drinks menu: same
-- [ ] Bartenders: profiles and private schedule (public schedule off by
+- [x] Overview: what's on today, new messages, storage health
+- [x] Tonight at Seadrift (clears itself at 5 AM)
+- [x] Weekly schedule: all-day specials, night entertainment, times
+- [x] Dated specials and events (disappear after their date)
+- [x] Happy hour and business hours, holiday closures
+- [x] Food menu: prices, descriptions, sold out, hide, add, popular
+- [x] Drinks menu: same
+- [x] Bartenders: profiles and private schedule (public schedule off by
       default, as the owner asked)
-- [ ] Sports: leagues shown, watch parties and fight nights
-- [ ] Photos: upload, caption, gallery, page backgrounds
-- [ ] Messages: contact and party inquiries, read / archive
-- [ ] Settings: contact details, social links, online ordering link,
+- [x] Sports: leagues shown, watch parties and fight nights
+- [x] Photos: upload, caption, gallery, page backgrounds
+- [x] Messages: contact and party inquiries, read / archive
+- [x] Settings: contact details, social links, online ordering link,
       announcement bar
-- [ ] Users (owner only) and change password
+- [x] Users (owner only) and change password
 
 ## 4. Public site
 
-- [ ] Pages read the store: menu, drinks, schedule, hours, staff, footer,
+- [x] Pages read the store: menu, drinks, schedule, hours, staff, footer,
       Google data
-- [ ] Contact page with contact and party inquiry forms (spam-protected)
-- [ ] Gallery page (shows once photos are uploaded)
-- [ ] Announcement bar
-- [ ] Dated events in Google's event data
+- [x] Contact page with contact and party inquiry forms (spam-protected)
+- [x] Gallery page (shows once photos are uploaded)
+- [x] Announcement bar
+- [x] Dated events in Google's event data
 
 ## 5. Quality
 
-- [ ] Unit tests for the store, login and schedule automation
-- [ ] End-to-end test: log in, change things, see them on the site
-- [ ] Type check, lint, build
-- [ ] Desktop and phone screenshots of the dashboard
-- [ ] Owner guide (`docs/owner-guide.md`) and Railway setup notes
+- [x] Unit tests for the login and schedule automation (`npm test`)
+- [x] End-to-end test: log in, change things, see them on the site
+- [x] Type check, lint, build
+- [x] Desktop and phone screenshots of the dashboard
+- [x] Owner guide (`docs/owner-guide.md`) and Railway setup notes
+
+## Found and fixed while testing
+
+- Two sections on the homepage shared the id `tonight`; the new board is now
+  `tonight-board`.
+- The owner login couldn't be recreated if the login file was lost while the
+  site was running.
+- The contact form's anti-spam timestamp used a pattern React warns about.
+
+## Not done, on purpose
+
+- No SpotOn connection (it stays the POS; prices are edited here).
+- No online payments; the Order button can link to DoorDash or SpotOn.
+- Advertising work is on hold.
+- Facts marked **confirm** in `docs/sea-drift-archive.md` stay off the site.
 
 ## Needs the owner's approval
 

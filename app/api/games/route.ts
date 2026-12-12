@@ -1,4 +1,5 @@
 import { getGamesBoard } from "@/lib/games";
+import { getSports } from "@/lib/server/content";
 
 /*
  * Today's games as JSON, for the "Who's playing" board to refresh
@@ -8,5 +9,5 @@ import { getGamesBoard } from "@/lib/games";
 export const revalidate = 60;
 
 export async function GET() {
-  return Response.json(await getGamesBoard());
+  return Response.json(await getGamesBoard(new Date(), getSports().leagues));
 }

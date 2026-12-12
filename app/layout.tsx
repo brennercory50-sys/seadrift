@@ -51,6 +51,7 @@ function siteData(): SiteData {
       instagramUrl: f.INSTAGRAM_URL,
       orderOnlineUrl: settings.orderOnlineUrl,
       showBartendersTonight: settings.showBartendersTonight,
+      backdrops: settings.backdrops,
     },
     announcement: activeAnnouncement(settings),
     tonight: tonightOn(),

@@ -2,10 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { STUDIO_URL } from "@/lib/links";
 import { facts } from "@/lib/server/facts";
+import { getPhotos } from "@/lib/server/content";
 import logo from "@/public/brand/seadrift-logo-on-dark.png";
 
 export function SiteFooter() {
   const f = facts();
+  const hasGallery = getPhotos().some((photo) => photo.inGallery);
   return (
     <footer id="contact">
       <div className="wrap">
@@ -62,6 +64,11 @@ export function SiteFooter() {
               <li>
                 <Link href="/contact">Contact &amp; Parties</Link>
               </li>
+              {hasGallery && (
+                <li>
+                  <Link href="/gallery">Photos</Link>
+                </li>
+              )}
             </ul>
           </div>
 

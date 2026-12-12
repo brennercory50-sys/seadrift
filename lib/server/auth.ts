@@ -41,7 +41,9 @@ export async function ensureOwner(): Promise<boolean> {
   const email = process.env.ADMIN_EMAIL ? normalizeEmail(process.env.ADMIN_EMAIL) : "";
   const password = process.env.ADMIN_PASSWORD ?? "";
   const existing = users();
-  if (bootstrapped || !email || password.length < 10) return existing.length > 0;
+  if (!email || password.length < 10) return existing.length > 0;
+  // Once per process (so ADMIN_RESET only resets once), unless the logins are gone.
+  if (bootstrapped && existing.length > 0) return true;
 
   const reset = process.env.ADMIN_RESET === "1";
   if (existing.length === 0 || reset) {

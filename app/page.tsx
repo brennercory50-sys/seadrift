@@ -15,7 +15,7 @@ import { fontVariables } from "@/components/broadcast/fonts";
 import { facts } from "@/lib/server/facts";
 import { getGamesBoard } from "@/lib/games";
 import { formatPrice } from "@/lib/menu";
-import { featuredItems } from "@/lib/server/content";
+import { featuredItems, getSports } from "@/lib/server/content";
 import {
   businessNode,
   eventNodes,
@@ -25,6 +25,7 @@ import {
   websiteNode,
 } from "@/lib/seo";
 import { Lineup } from "@/components/broadcast/Lineup";
+import { TonightBoard } from "@/components/broadcast/TonightBoard";
 import aerial from "@/public/photos/aerial.jpg";
 import bar from "@/public/photos/bar.jpg";
 import beach from "@/public/photos/beach.jpg";
@@ -110,7 +111,8 @@ const FACTS = [
 export default async function Home() {
   const { DIRECTIONS_URL, PHONE, TEL } = facts();
   const FAVORITES = featuredItems(FAVORITE_IDS);
-  const games = await getGamesBoard();
+  const sports = getSports();
+  const games = await getGamesBoard(new Date(), sports.leagues);
 
   return (
     <>
@@ -162,6 +164,8 @@ export default async function Home() {
           <Crawl />
         </section>
 
+        <TonightBoard />
+
         <section
           className={styles.section}
           id="games"
@@ -175,6 +179,7 @@ export default async function Home() {
               </p>
             </SectionHead>
             <GamesBoard initial={games} />
+            {sports.note && <p className={styles.gamesNote}>{sports.note}</p>}
           </div>
         </section>
 

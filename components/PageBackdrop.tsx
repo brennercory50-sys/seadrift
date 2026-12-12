@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { useSiteData } from "./SiteData";
 
 /*
  * The photo behind each page. It stays still while the page scrolls
@@ -19,6 +20,8 @@ const PHOTOS: Record<string, { src: string; position?: string }> = {
   "/menu": { src: "/photos/tacos.jpg", position: "center 45%" },
   "/drinks": { src: "/photos/bar.jpg" },
   "/shop": { src: "/seadrift-exterior.jpg" },
+  "/contact": { src: "/photos/bar.jpg" },
+  "/gallery": { src: "/photos/main-room.jpg" },
   "/order": { src: "/photos/tacos.jpg", position: "center 45%" },
 };
 
@@ -26,7 +29,8 @@ const FALLBACK = { src: "/photos/beach.jpg", position: "center 60%" };
 
 export function PageBackdrop() {
   const pathname = usePathname();
-  const photo = PHOTOS[pathname] ?? FALLBACK;
+  const chosen = useSiteData().settings.backdrops[pathname];
+  const photo = chosen ? { src: chosen, position: "center" } : PHOTOS[pathname] ?? FALLBACK;
   return (
     <div
       className="backdrop"
