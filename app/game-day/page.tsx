@@ -11,7 +11,7 @@ import { SectionHead } from "@/components/broadcast/SectionHead";
 import { fontVariables } from "@/components/broadcast/fonts";
 import { SCREENS } from "@/lib/business";
 import { facts } from "@/lib/server/facts";
-import { getGamesBoard } from "@/lib/games";
+import { feedIsDown, getGamesBoard } from "@/lib/games";
 import { formatPrice } from "@/lib/menu";
 import { featuredItems, getSports } from "@/lib/server/content";
 import {
@@ -151,22 +151,25 @@ export default async function GameDayPage() {
           ]}
         />
 
-        <section
-          className={styles.section}
-          id="games"
-          aria-labelledby="games-title"
-        >
-          <div className="wrap">
-            <SectionHead id="games-title" kick="On the screens" title="Today's" accent="games">
-              <p>
-                Today&apos;s games with kickoff and tip-off times, channels and live scores.
-                Want yours on? Just ask the bar.
-              </p>
-            </SectionHead>
-            <GamesBoard initial={games} />
-            {sports.note && <p className={styles.gamesNote}>{sports.note}</p>}
-          </div>
-        </section>
+        {/* If the scoreboard feed is down, show nothing instead of an error. */}
+        {!feedIsDown(games) && (
+          <section
+            className={styles.section}
+            id="games"
+            aria-labelledby="games-title"
+          >
+            <div className="wrap">
+              <SectionHead id="games-title" kick="On the screens" title="Today's" accent="games">
+                <p>
+                  Today&apos;s games with kickoff and tip-off times, channels and live scores.
+                  Want yours on? Just ask the bar.
+                </p>
+              </SectionHead>
+              <GamesBoard initial={games} />
+              {sports.note && <p className={styles.gamesNote}>{sports.note}</p>}
+            </div>
+          </section>
+        )}
 
         <section className={styles.section} aria-labelledby="watch-title">
           <div className="wrap">

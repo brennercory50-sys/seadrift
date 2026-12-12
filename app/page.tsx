@@ -12,7 +12,7 @@ import { SectionHead } from "@/components/broadcast/SectionHead";
 import { WeekGuide } from "@/components/broadcast/WeekGuide";
 import { fontVariables } from "@/components/broadcast/fonts";
 import { facts } from "@/lib/server/facts";
-import { getGamesBoard } from "@/lib/games";
+import { feedIsDown, getGamesBoard } from "@/lib/games";
 import { formatPrice } from "@/lib/menu";
 import { featuredItems, getSports } from "@/lib/server/content";
 import {
@@ -96,22 +96,25 @@ export default async function Home() {
 
         <TonightBoard />
 
-        <section
-          className={styles.section}
-          id="games"
-          aria-labelledby="games-title"
-        >
-          <div className="wrap">
-            <SectionHead id="games-title" kick="On the screens" title="Who's" accent="playing">
-              <p>
-                Today&apos;s games with start times, channels and live scores, updated all day.
-                Want yours on? Just ask the bar.
-              </p>
-            </SectionHead>
-            <GamesBoard initial={games} />
-            {sports.note && <p className={styles.gamesNote}>{sports.note}</p>}
-          </div>
-        </section>
+        {/* If the scoreboard feed is down, show nothing instead of an error. */}
+        {!feedIsDown(games) && (
+          <section
+            className={styles.section}
+            id="games"
+            aria-labelledby="games-title"
+          >
+            <div className="wrap">
+              <SectionHead id="games-title" kick="On the screens" title="Who's" accent="playing">
+                <p>
+                  Today&apos;s games with start times, channels and live scores, updated all day.
+                  Want yours on? Just ask the bar.
+                </p>
+              </SectionHead>
+              <GamesBoard initial={games} />
+              {sports.note && <p className={styles.gamesNote}>{sports.note}</p>}
+            </div>
+          </section>
+        )}
 
         <section className={styles.section} id="events" aria-label="Weekly schedule">
           <div className="wrap">
