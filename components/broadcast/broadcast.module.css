@@ -2069,3 +2069,205 @@
     font-size: clamp(50px, 15vw, 66px);
   }
 }
+
+/* ==============================================================
+   Stronger interactions
+   ============================================================== */
+
+/* Buttons lift and glow. */
+.btn {
+  transition: background-color 0.15s ease, transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  transform: translateY(-3px);
+  filter: drop-shadow(0 8px 18px rgba(0, 229, 223, 0.35));
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Photo cards: lift, deeper zoom, and the line of text slides up. */
+.expCard {
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.2s ease, box-shadow 0.3s ease;
+}
+
+.expCard:hover,
+.expCard:focus-visible {
+  transform: translateY(-8px);
+  box-shadow: 0 0 0 1px var(--teal), 0 18px 40px rgba(0, 0, 0, 0.5), 0 0 36px rgba(0, 229, 223, 0.35);
+}
+
+.expCard:hover img,
+.expCard:focus-visible img {
+  transform: scale(1.12);
+}
+
+.expText b::after {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 3px;
+  margin-top: 10px;
+  background: var(--teal);
+  box-shadow: 0 0 10px var(--teal);
+  transition: width 0.35s ease;
+}
+
+.expCard:hover .expText b::after,
+.expCard:focus-visible .expText b::after {
+  width: 100%;
+}
+
+/* Day cards and game cards react to the pointer too. */
+.dayCard {
+  transition: transform 0.25s ease, border-color 0.2s ease, box-shadow 0.25s ease;
+}
+
+.dayCard:hover {
+  transform: translateY(-5px);
+  border-color: var(--teal);
+  box-shadow: 0 0 26px rgba(0, 229, 223, 0.25);
+}
+
+/* Stats glow as they count. */
+.stats b[data-count] {
+  text-shadow: 0 0 22px rgba(0, 229, 223, 0.45);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Bigger entrance for the headline. */
+  .h1Line {
+    animation: slam 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .h1Script {
+    animation: swipe 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s both;
+  }
+
+  @supports (animation-timeline: view()) {
+    /* Parallax: the hero video drifts slower than the page, and the
+       happy hour photo slides against the scroll. */
+    .heroMedia {
+      animation: drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+
+    .happyImg {
+      animation: pan linear both;
+      animation-timeline: view();
+    }
+
+    /* Cards rise in a stagger, with a little scale. */
+    .expGrid li,
+    .dayCard,
+    .stats li {
+      animation: pop linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    .expGrid li:nth-child(2),
+    .dayCard:nth-child(2),
+    .stats li:nth-child(2) {
+      animation-range: entry 8% entry 78%;
+    }
+
+    .expGrid li:nth-child(3),
+    .dayCard:nth-child(3),
+    .stats li:nth-child(3) {
+      animation-range: entry 16% entry 86%;
+    }
+
+    .expGrid li:nth-child(4),
+    .dayCard:nth-child(4),
+    .stats li:nth-child(4) {
+      animation-range: entry 24% entry 94%;
+    }
+
+    .expGrid li:nth-child(n + 5),
+    .dayCard:nth-child(n + 5),
+    .stats li:nth-child(n + 5) {
+      animation-range: entry 32% entry 100%;
+    }
+
+    /* The happy hour title swings in. */
+    .happyScript {
+      animation: swing linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 80%;
+    }
+  }
+}
+
+@keyframes slam {
+  from {
+    opacity: 0;
+    translate: -60px 0;
+    letter-spacing: 0.12em;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+@keyframes swipe {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    translate: none;
+  }
+}
+
+@keyframes drift {
+  to {
+    translate: 0 8vh;
+    scale: 1.2;
+  }
+}
+
+@keyframes pan {
+  from {
+    translate: 0 -8%;
+    scale: 1.15;
+  }
+  to {
+    translate: 0 8%;
+    scale: 1.15;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    translate: 0 48px;
+    scale: 0.94;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+    scale: none;
+  }
+}
+
+@keyframes swing {
+  from {
+    opacity: 0;
+    translate: -80px 0;
+    rotate: -12deg;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+    rotate: none;
+  }
+}

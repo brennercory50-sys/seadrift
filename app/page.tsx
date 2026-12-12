@@ -24,6 +24,7 @@ import {
 } from "@/lib/seo";
 import { HeroVideo } from "@/components/broadcast/HeroVideo";
 import { TonightBoard } from "@/components/broadcast/TonightBoard";
+import { CountUp } from "@/components/broadcast/CountUp";
 import { DayStrip } from "@/components/broadcast/DayStrip";
 import { DAY_NAMES, weeklyShow } from "@/lib/schedule";
 import { getBarConfig } from "@/lib/server/content";
@@ -118,9 +119,9 @@ export default async function Home() {
 
         <section className={styles.stats} aria-label="Seadrift at a glance">
           <ul className="wrap">
-            <li><b data-count>42</b><span>TV screens</span></li>
-            <li><b data-count>3</b><span>Pool tables</span></li>
-            <li><b data-count>4</b><span>Dartboards</span></li>
+            <li><CountUp to={42} /><span>TV screens</span></li>
+            <li><CountUp to={3} /><span>Pool tables</span></li>
+            <li><CountUp to={4} /><span>Dartboards</span></li>
             {show && <li><b>{show.title}</b><span>{show.days}</span></li>}
             {liveDays && <li><b>Live music</b><span>{liveDays}</span></li>}
             <li><b>{cfg.labels.closes}</b><span>Open till</span></li>
