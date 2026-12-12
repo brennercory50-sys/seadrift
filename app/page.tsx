@@ -23,6 +23,7 @@ import {
   webPageNode,
   websiteNode,
 } from "@/lib/seo";
+import { HeroVideo } from "@/components/broadcast/HeroVideo";
 import { TonightBoard } from "@/components/broadcast/TonightBoard";
 import aerial from "@/public/photos/aerial.jpg";
 
@@ -60,18 +61,7 @@ export default async function Home() {
 
       <main id="main" className={`${styles.home} ${fontVariables}`}>
         <section className={styles.hero} aria-labelledby="hero-title">
-          <div className={styles.heroMedia} aria-hidden="true">
-            <video
-              className={styles.heroVideo}
-              autoPlay
-              muted
-              loop
-              playsInline
-              poster="/hero-poster.jpg"
-            >
-              <source src="/hero.mp4" type="video/mp4" />
-            </video>
-          </div>
+          <HeroVideo />
 
           <div className={`wrap ${styles.heroTop}`}>
             <LiveBug />

@@ -138,9 +138,9 @@
 
 .heroMedia::before {
   background:
-    linear-gradient(90deg, rgba(5, 18, 26, 0.94) 0%, rgba(5, 18, 26, 0.62) 44%, rgba(5, 18, 26, 0.1) 76%),
-    linear-gradient(0deg, rgba(5, 18, 26, 0.9), transparent 34%),
-    linear-gradient(180deg, rgba(5, 18, 26, 0.7), transparent 22%);
+    linear-gradient(90deg, rgba(5, 18, 26, 0.88) 0%, rgba(5, 18, 26, 0.48) 44%, rgba(5, 18, 26, 0) 78%),
+    linear-gradient(0deg, rgba(5, 18, 26, 0.8), transparent 30%),
+    linear-gradient(180deg, rgba(5, 18, 26, 0.55), transparent 20%);
 }
 
 /* Faint scan lines, like a TV picture. */
@@ -155,10 +155,37 @@
   object-fit: cover;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .heroVideo {
-    display: none;
-  }
+/* Pause / play for the background video. */
+.heroToggle {
+  position: absolute;
+  right: max(16px, calc((100vw - 1240px) / 2));
+  bottom: 84px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: rgba(5, 18, 26, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #fff;
+  cursor: pointer;
+}
+
+.heroToggle:hover {
+  background: rgba(5, 18, 26, 0.92);
+  border-color: #fff;
+}
+
+.heroToggle:focus-visible {
+  outline: 3px solid var(--teal-b);
+  outline-offset: 2px;
+}
+
+.heroToggle svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
 }
 
 .heroTop {
@@ -1311,9 +1338,9 @@
   .heroMedia::before {
     background: linear-gradient(
       180deg,
-      rgba(5, 18, 26, 0.82) 0%,
-      rgba(5, 18, 26, 0.68) 45%,
-      rgba(5, 18, 26, 0.9) 100%
+      rgba(5, 18, 26, 0.6) 0%,
+      rgba(5, 18, 26, 0.42) 45%,
+      rgba(5, 18, 26, 0.86) 100%
     );
   }
 
