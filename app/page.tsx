@@ -9,7 +9,6 @@ import { LowerThird } from "@/components/broadcast/LowerThird";
 import { NextUp } from "@/components/broadcast/NextUp";
 import { PartyBand } from "@/components/broadcast/PartyBand";
 import { SectionHead } from "@/components/broadcast/SectionHead";
-import { WeekGuide } from "@/components/broadcast/WeekGuide";
 import { fontVariables } from "@/components/broadcast/fonts";
 import { facts } from "@/lib/server/facts";
 import { feedIsDown, getGamesBoard } from "@/lib/games";
@@ -25,7 +24,24 @@ import {
 } from "@/lib/seo";
 import { HeroVideo } from "@/components/broadcast/HeroVideo";
 import { TonightBoard } from "@/components/broadcast/TonightBoard";
+import { DayStrip } from "@/components/broadcast/DayStrip";
+import { DAY_NAMES, weeklyShow } from "@/lib/schedule";
+import { getBarConfig } from "@/lib/server/content";
 import aerial from "@/public/photos/aerial.jpg";
+import barPhoto from "@/public/photos/bar.jpg";
+import mainRoom from "@/public/photos/main-room.jpg";
+import poolPhoto from "@/public/photos/pool.jpg";
+import tacos from "@/public/photos/tacos.jpg";
+import storefront from "@/public/seadrift-exterior.jpg";
+
+/* The five photo cards under "The Seadrift experience". */
+const EXPERIENCE = [
+  { title: "Live sports", text: "Every NFL and college game on 42 screens.", href: "/game-day", photo: mainRoom, alt: "TVs over the main room" },
+  { title: "Pool & darts", text: "3 pool tables and 4 dartboards. Free pool Mon & Thu.", href: "/events", photo: poolPhoto, alt: "Pool tables at Seadrift" },
+  { title: "Entertainment", text: "Karaoke, live music and the light-up dance floor.", href: "/events", photo: storefront, alt: "The Seadrift storefront at dusk" },
+  { title: "Food", text: "Full menu till 1AM, fried food till 2AM.", href: "/menu", photo: tacos, alt: "Tacos in a checkered basket" },
+  { title: "Drinks", text: "Cold drafts, cocktails and happy hour every day.", href: "/drinks", photo: barPhoto, alt: "The bar at Seadrift" },
+];
 
 const TITLE = "Seadrift Sports Bar & Grill | Sports Bar in Ormond Beach, FL";
 const DESCRIPTION =
@@ -54,6 +70,12 @@ export default async function Home() {
   const FAVORITES = featuredItems(FAVORITE_IDS);
   const sports = getSports();
   const games = await getGamesBoard(new Date(), sports.leagues);
+  const cfg = getBarConfig();
+  const show = weeklyShow(cfg);
+  const liveDays = cfg.week
+    .filter((entry) => /live/i.test(entry.night?.title ?? ""))
+    .map((entry) => DAY_NAMES[entry.day].slice(0, 3))
+    .join(" & ");
 
   return (
     <>
@@ -72,8 +94,8 @@ export default async function Home() {
             <div className={styles.copy}>
               <h1 id="hero-title">
                 <span className={styles.eyebrow}>Seadrift Sports Bar &amp; Grill · Ormond Beach</span>
-                <span className={styles.h1Line}>Game</span>
-                <span className={`${styles.h1Line} ${styles.h1Accent}`}>on.</span>
+                <span className={styles.h1Line}>Eat. Drink.</span>
+                <span className={styles.h1Script}>Game on.</span>
               </h1>
               <p>
                 42 screens with every NFL and college game, pool and darts all day, and
@@ -94,7 +116,50 @@ export default async function Home() {
           <Crawl />
         </section>
 
+        <section className={styles.stats} aria-label="Seadrift at a glance">
+          <ul className="wrap">
+            <li><b data-count>42</b><span>TV screens</span></li>
+            <li><b data-count>3</b><span>Pool tables</span></li>
+            <li><b data-count>4</b><span>Dartboards</span></li>
+            {show && <li><b>{show.title}</b><span>{show.days}</span></li>}
+            {liveDays && <li><b>Live music</b><span>{liveDays}</span></li>}
+            <li><b>{cfg.labels.closes}</b><span>Open till</span></li>
+          </ul>
+        </section>
+
+        <section className={styles.happy} aria-labelledby="happy-title">
+          <Image src={barPhoto} alt="" fill placeholder="blur" sizes="100vw" className={styles.happyImg} />
+          <div className={`wrap ${styles.happyBody}`}>
+            <h2 id="happy-title" className={styles.happyScript}>Happy hour</h2>
+            {cfg.happyHourDeal && <p className={styles.happyDeal}>{cfg.happyHourDeal}</p>}
+            <p className={styles.happyWhen}>
+              <span>Every day<b>{cfg.labels.happyHour}</b></span>
+              {cfg.happyHourAllDaySunday && <span>All day<b>Sunday</b></span>}
+            </p>
+          </div>
+        </section>
+
         <TonightBoard />
+
+        <section className={styles.section} aria-labelledby="exp-title">
+          <div className="wrap">
+            <p className={styles.kicker}>Your night. Your way.</p>
+            <h2 id="exp-title" className={styles.bigTitle}>The Seadrift experience</h2>
+            <ul className={styles.expGrid}>
+              {EXPERIENCE.map((card) => (
+                <li key={card.title}>
+                  <Link className={styles.expCard} href={card.href}>
+                    <Image src={card.photo} alt={card.alt} fill placeholder="blur" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 240px" />
+                    <span className={styles.expText}>
+                      <b>{card.title}</b>
+                      <small>{card.text}</small>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
         {/* If the scoreboard feed is down, show nothing instead of an error. */}
         {!feedIsDown(games) && (
@@ -118,7 +183,7 @@ export default async function Home() {
 
         <section className={styles.section} id="events" aria-label="Weekly schedule">
           <div className="wrap">
-            <SectionHead kick="Schedule" title="The week's" accent="programming">
+            <SectionHead kick="The weekly lineup" title="Something" accent="every night">
               <div className={styles.ctas}>
                 <Link className={`${styles.btn} ${styles.btnWhite} ${styles.btnSm}`} href="/events">
                   All events
@@ -128,7 +193,7 @@ export default async function Home() {
                 </a>
               </div>
             </SectionHead>
-            <WeekGuide />
+            <DayStrip />
           </div>
         </section>
 

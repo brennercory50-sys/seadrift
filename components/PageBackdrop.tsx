@@ -36,7 +36,7 @@ export function PageBackdrop() {
       className="backdrop"
       aria-hidden="true"
       style={{
-        backgroundImage: `radial-gradient(ellipse at 15% 0%, rgba(0, 154, 166, 0.28), transparent 55%), linear-gradient(rgba(7, 8, 8, 0.3), rgba(7, 8, 8, 0.58)), url("${photo.src}")`,
+        backgroundImage: `radial-gradient(ellipse at 15% 0%, rgba(0, 229, 223, 0.18), transparent 55%), linear-gradient(rgba(3, 11, 16, 0.45), rgba(6, 27, 36, 0.72)), url("${photo.src}")`,
         backgroundPosition: `center, center, ${photo.position ?? "center"}`,
       }}
     />

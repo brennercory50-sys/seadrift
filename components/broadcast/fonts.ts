@@ -1,4 +1,4 @@
-import { Saira, Saira_Condensed } from "next/font/google";
+import { Kaushan_Script, Saira, Saira_Condensed } from "next/font/google";
 
 /*
  * The Broadcast pages' two fonts, loaded once here and shared, as the
@@ -17,5 +17,12 @@ export const text = Saira({
   weight: ["400", "500", "600"],
 });
 
-/** Class names that define --font-display and --font-text. */
-export const fontVariables = `${display.variable} ${text.variable}`;
+/** Brush-script accent for one or two words per heading ("Game on."). */
+export const accent = Kaushan_Script({
+  variable: "--font-accent",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+/** Class names that define --font-display, --font-text and --font-accent. */
+export const fontVariables = `${display.variable} ${text.variable} ${accent.variable}`;

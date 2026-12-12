@@ -164,7 +164,7 @@
   background:
     radial-gradient(
       circle at 50% 40%,
-      rgba(0, 154, 166, 0.16),
+      rgba(0, 229, 223, 0.16),
       transparent 62%
     ),
     var(--ink-2);

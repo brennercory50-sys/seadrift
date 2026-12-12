@@ -2,8 +2,8 @@
 
 :root {
   /* Brand colours, taken from the Seadrift logo. */
-  --brand: #009aa6; /* logo teal */
-  --brand-hover: #00b5c2;
+  --brand: #00e5df; /* electric turquoise (V2) */
+  --brand-hover: #6ff3ee;
   /* Text and icons on teal are dark: white on this teal is only 3.4:1,
      dark ink is 5.7:1. */
   --on-brand: #0d0d0d;
@@ -216,7 +216,7 @@ img {
 .site-header.is-transparent.is-stuck {
   position: fixed;
   top: 0;
-  background: rgba(13, 13, 13, 0.96);
+  background: rgba(3, 11, 16, 0.94);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
   animation: drop 0.3s ease;
