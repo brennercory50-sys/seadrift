@@ -120,10 +120,14 @@
 .msec {
   padding: clamp(2.6rem, 5vw, 4rem) 0;
   border-bottom: 1px solid var(--line);
+  /* Shaded so the long lists stay easy to read over the page photo. */
+  background: rgba(13, 13, 13, 0.7);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
 }
 
 .msec:nth-of-type(even) {
-  background: var(--ink-2);
+  /* Every other band is shaded; the page photo shows through. */
+  background: rgba(13, 13, 13, 0.8);
 }
 
 .msecHead {

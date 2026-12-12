@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 /*
  * The photo behind each page. It stays still while the page scrolls
  * (a fixed element, which works on iPhones, unlike a fixed
- * background), darkened so the cards and text on top stay readable.
+ * background), with a teal glow from the logo and just enough shade
+ * that the cards and text on top stay readable.
  * Swap a page's photo here.
  */
 const PHOTOS: Record<string, { src: string; position?: string }> = {
@@ -31,8 +32,8 @@ export function PageBackdrop() {
       className="backdrop"
       aria-hidden="true"
       style={{
-        backgroundImage: `linear-gradient(rgba(7, 8, 8, 0.62), rgba(7, 8, 8, 0.86)), url("${photo.src}")`,
-        backgroundPosition: `center, ${photo.position ?? "center"}`,
+        backgroundImage: `radial-gradient(ellipse at 15% 0%, rgba(0, 154, 166, 0.28), transparent 55%), linear-gradient(rgba(7, 8, 8, 0.3), rgba(7, 8, 8, 0.58)), url("${photo.src}")`,
+        backgroundPosition: `center, center, ${photo.position ?? "center"}`,
       }}
     />
   );

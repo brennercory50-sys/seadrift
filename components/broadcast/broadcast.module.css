@@ -21,8 +21,10 @@
   --fd: var(--font-display), "Arial Narrow", sans-serif;
   --ft: var(--font-text), system-ui, sans-serif;
 
-  /* The page photo (PageBackdrop) shows through. */
+  /* The page photo (PageBackdrop) shows through; the shadow keeps
+     text that sits straight on the photo crisp. */
   background: transparent;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
   color: var(--paper);
   font-family: var(--ft);
 }
@@ -53,6 +55,7 @@
   white-space: nowrap;
   clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
   transition: background-color 0.15s ease;
+  text-shadow: none;
 }
 
 /* The slanted clip hides a normal outline, so focus is drawn inside. */
