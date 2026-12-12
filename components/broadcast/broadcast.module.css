@@ -1492,9 +1492,38 @@
   }
 
   .lineup,
-  .favorites,
   .facts {
     grid-template-columns: 1fr;
+  }
+
+  /* Four dishes stay two across on a phone so the homepage doesn't run long. */
+  .favorites {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .food {
+    min-height: 0;
+    gap: 8px;
+    padding: 16px 14px 0;
+  }
+
+  .food h3 {
+    font-size: 22px;
+  }
+
+  .food p {
+    font-size: 13px;
+  }
+
+  .rank {
+    font-size: 40px;
+  }
+
+  .price {
+    margin: 0 0 14px -14px;
+    padding: 8px 22px 8px 14px;
+    font-size: 20px;
   }
 
   .player {
