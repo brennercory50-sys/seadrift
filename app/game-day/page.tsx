@@ -147,7 +147,11 @@ export default async function GameDayPage() {
           ]}
         />
 
-        <section className={styles.section} id="games" aria-labelledby="games-title">
+        <section
+          className={`${styles.section} ${styles.photoSection}`}
+          id="games"
+          aria-labelledby="games-title"
+        >
           <div className="wrap">
             <SectionHead id="games-title" kick="On the screens" title="Today's" accent="games">
               <p>

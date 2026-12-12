@@ -160,7 +160,11 @@ export default async function Home() {
           <Crawl />
         </section>
 
-        <section className={styles.section} id="games" aria-labelledby="games-title">
+        <section
+          className={`${styles.section} ${styles.photoSection}`}
+          id="games"
+          aria-labelledby="games-title"
+        >
           <div className="wrap">
             <SectionHead id="games-title" kick="On the screens" title="Who's" accent="playing">
               <p>
@@ -313,7 +317,10 @@ export default async function Home() {
           </div>
         </section>
 
-        <section className={styles.section} aria-label="Location">
+        <section
+          className={`${styles.section} ${styles.photoSection} ${styles.photoShore}`}
+          aria-label="Location"
+        >
           <div className="wrap">
             <SectionHead kick="Location" title="Where to" accent="find us">
               <p>On Ocean Shore Blvd in Ormond Beach, open every day from 11AM to 2AM.</p>
