@@ -8,7 +8,6 @@ import { LiveBug } from "@/components/broadcast/LiveBug";
 import { LowerThird } from "@/components/broadcast/LowerThird";
 import { NextUp } from "@/components/broadcast/NextUp";
 import { PartyBand } from "@/components/broadcast/PartyBand";
-import { RunOfShow } from "@/components/broadcast/RunOfShow";
 import { SectionHead } from "@/components/broadcast/SectionHead";
 import { WeekGuide } from "@/components/broadcast/WeekGuide";
 import { fontVariables } from "@/components/broadcast/fonts";
@@ -24,14 +23,9 @@ import {
   webPageNode,
   websiteNode,
 } from "@/lib/seo";
-import { Lineup } from "@/components/broadcast/Lineup";
+import { HeroVideo } from "@/components/broadcast/HeroVideo";
 import { TonightBoard } from "@/components/broadcast/TonightBoard";
 import aerial from "@/public/photos/aerial.jpg";
-import bar from "@/public/photos/bar.jpg";
-import beach from "@/public/photos/beach.jpg";
-import mainRoom from "@/public/photos/main-room.jpg";
-import storefront from "@/public/seadrift-exterior.jpg";
-import pool from "@/public/photos/pool.jpg";
 
 const TITLE = "Seadrift Sports Bar & Grill | Sports Bar in Ormond Beach, FL";
 const DESCRIPTION =
@@ -53,60 +47,7 @@ function jsonLd() {
   ]);
 }
 
-const FEEDS = [
-  { photo: mainRoom, cam: "Cam 1 · Main room", title: "42 screens", note: "Every NFL & college game", position: "center 30%" },
-  { photo: bar, cam: "Cam 2 · Bar", title: "The bar", position: "center" },
-  { photo: pool, cam: "Cam 3 · Pool", title: "Pool & darts", position: "68% center" },
-  { photo: storefront, cam: "Cam 4 · Out front", title: "Out front", position: "center" },
-  { photo: beach, cam: "Cam 5 · Ormond Beach", title: "The beach", position: "40% 60%" },
-];
-
 const FAVORITE_IDS = ["touchdown-wings", "seadrift-sampler", "gator-bites", "swiss-burger"];
-
-const FACTS = [
-  {
-    label: "Happy hour",
-    title: "$5 drafts",
-    text: "Happy hour every day from 11AM to 7PM, and all day on Sunday.",
-    href: "/happy-hour",
-    cta: "Happy hour",
-  },
-  {
-    label: "Game day",
-    title: "42 screens",
-    text: "Every NFL and college football game. Home of the Ormond Beach Browns Backers.",
-    href: "/game-day",
-    cta: "Game day",
-  },
-  {
-    label: "Kitchen",
-    title: "Food till 1AM",
-    text: "The full menu runs 11AM to 1AM every day. From 1AM to 2AM it's fried food only.",
-    href: "/menu",
-    cta: "The menu",
-  },
-  {
-    label: "Game room",
-    title: "Pool & darts",
-    text: "3 pool tables, 4 dartboards, pinball, air hockey and arcade games. Free pool Monday and Thursday.",
-    href: "/events",
-    cta: "This week",
-  },
-  {
-    label: "Nights",
-    title: "Live music",
-    text: "Live entertainment Friday and Saturday on the light-up dance floor, with no cover. Karaoke Thursday and Sunday.",
-    href: "/events",
-    cta: "Events",
-  },
-  {
-    label: "Inside",
-    title: "Smoke-free",
-    text: "The only smoke-free bar in the area, with plenty of outdoor seating for smokers.",
-    href: "/about",
-    cta: "About Seadrift",
-  },
-];
 
 export default async function Home() {
   const { DIRECTIONS_URL, PHONE, TEL } = facts();
@@ -120,18 +61,7 @@ export default async function Home() {
 
       <main id="main" className={`${styles.home} ${fontVariables}`}>
         <section className={styles.hero} aria-labelledby="hero-title">
-          <div className={styles.heroMedia} aria-hidden="true">
-            <video
-              className={styles.heroVideo}
-              autoPlay
-              muted
-              loop
-              playsInline
-              poster="/hero-poster.jpg"
-            >
-              <source src="/hero.mp4" type="video/mp4" />
-            </video>
-          </div>
+          <HeroVideo />
 
           <div className={`wrap ${styles.heroTop}`}>
             <LiveBug />
@@ -183,64 +113,6 @@ export default async function Home() {
           </div>
         </section>
 
-        <section className={styles.section} id="tonight" aria-labelledby="tonight-title">
-          <div className="wrap">
-            <div className={styles.head}>
-              <div>
-                <span className={styles.kick}>Today</span>
-                <h2 id="tonight-title">
-                  Run of <em>show</em>
-                </h2>
-              </div>
-              <p>Everything happening at the bar today, from open to close.</p>
-            </div>
-            <RunOfShow />
-          </div>
-        </section>
-
-        <section className={styles.section} id="gallery" aria-label="Inside Seadrift">
-          <div className="wrap">
-            <SectionHead kick="Multiview" title="Inside" accent="Seadrift">
-              <p>The screens, the bar, the pool tables, the patio out front and the beach.</p>
-            </SectionHead>
-            <div className={styles.mv}>
-              {FEEDS.map((feed, index) => (
-                <figure className={styles.feed} key={feed.cam}>
-                  <Image
-                    src={feed.photo}
-                    alt=""
-                    fill
-                    placeholder="blur"
-                    sizes={
-                      index === 0
-                        ? "(max-width: 760px) 93vw, 620px"
-                        : "(max-width: 760px) 46vw, 310px"
-                    }
-                    style={{ objectPosition: feed.position }}
-                  />
-                  <span className={styles.cam}>
-                    <i aria-hidden="true" />
-                    {feed.cam}
-                  </span>
-                  <figcaption>
-                    {feed.title}
-                    {feed.note && <small>{feed.note}</small>}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className={styles.section} aria-label="Bartenders">
-          <div className="wrap">
-            <SectionHead kick="The crew" title="Starting" accent="lineup">
-              <p>The bartenders running the show at Seadrift.</p>
-            </SectionHead>
-            <Lineup />
-          </div>
-        </section>
-
         <section className={styles.section} id="events" aria-label="Weekly schedule">
           <div className="wrap">
             <SectionHead kick="Schedule" title="The week's" accent="programming">
@@ -282,34 +154,6 @@ export default async function Home() {
                 </li>
               ))}
             </ol>
-          </div>
-        </section>
-
-        <section className={styles.section} id="about" aria-label="Good to know">
-          <div className="wrap">
-            <SectionHead kick="Scouting report" title="Good to" accent="know">
-              <p>
-                Your local hangout for good food, cold drinks and games. Whether you&apos;re here
-                for the game, the music or just to hang with friends, you&apos;re always welcome.{" "}
-                <Link href="/sports-bar-ormond-beach">Everything at Seadrift</Link>.
-              </p>
-            </SectionHead>
-            <ul className={styles.facts}>
-              {FACTS.map((fact) => (
-                <li className={styles.fact} key={fact.title}>
-                  <span className={styles.factLabel}>{fact.label}</span>
-                  <h3>{fact.title}</h3>
-                  <p>{fact.text}</p>
-                  <Link className={styles.factLink} href={fact.href}>
-                    {fact.cta}
-                    <span className={styles.sr}>: {fact.title}</span>
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5 12h12m-5-6 6 6-6 6" />
-                    </svg>
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
 
