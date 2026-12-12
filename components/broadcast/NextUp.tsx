@@ -1,6 +1,7 @@
 "use client";
 
-import { countdownLabel, nextUp } from "@/lib/schedule";
+import { countdownLabel, nextUp, weeklyShow } from "@/lib/schedule";
+import { useBarConfig } from "@/components/SiteData";
 import { useBarMoment } from "@/lib/useBarMoment";
 import styles from "./broadcast.module.css";
 
@@ -11,18 +12,21 @@ import styles from "./broadcast.module.css";
  */
 export function NextUp() {
   const now = useBarMoment();
-  const next = now ? nextUp(now) : null;
+  const cfg = useBarConfig();
+  const next = now ? nextUp(now, cfg) : null;
 
   if (!next) {
+    const show = weeklyShow(cfg);
+    if (!show) return null;
     return (
-      <aside className={styles.next} aria-label="Karaoke nights">
+      <aside className={styles.next} aria-label={`${show.title} nights`}>
         <div className={styles.nextTop}>
           <span>Every week</span>
-          <span>9PM – 1AM</span>
+          <span>{show.time}</span>
         </div>
-        <b className={styles.nextTitle}>Karaoke</b>
+        <b className={styles.nextTitle}>{show.title}</b>
         <div className={styles.nextFoot}>
-          <strong data-size="word">Thu &amp; Sun</strong>
+          <strong data-size="word">{show.days}</strong>
         </div>
       </aside>
     );

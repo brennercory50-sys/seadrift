@@ -3,6 +3,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import styles from "@/components/broadcast/broadcast.module.css";
 import { Crawl } from "@/components/broadcast/Crawl";
+import { GamesBoard } from "@/components/broadcast/GamesBoard";
 import { LiveBug } from "@/components/broadcast/LiveBug";
 import { LowerThird } from "@/components/broadcast/LowerThird";
 import { NextUp } from "@/components/broadcast/NextUp";
@@ -11,8 +12,10 @@ import { RunOfShow } from "@/components/broadcast/RunOfShow";
 import { SectionHead } from "@/components/broadcast/SectionHead";
 import { WeekGuide } from "@/components/broadcast/WeekGuide";
 import { fontVariables } from "@/components/broadcast/fonts";
-import { DIRECTIONS_URL, PHONE, TEL } from "@/lib/business";
-import { formatPrice, getMenuItem, type MenuItem } from "@/lib/menu";
+import { facts } from "@/lib/server/facts";
+import { getGamesBoard } from "@/lib/games";
+import { formatPrice } from "@/lib/menu";
+import { featuredItems, getSports } from "@/lib/server/content";
 import {
   businessNode,
   eventNodes,
@@ -21,7 +24,8 @@ import {
   webPageNode,
   websiteNode,
 } from "@/lib/seo";
-import { BARTENDERS } from "@/lib/staff";
+import { Lineup } from "@/components/broadcast/Lineup";
+import { TonightBoard } from "@/components/broadcast/TonightBoard";
 import aerial from "@/public/photos/aerial.jpg";
 import bar from "@/public/photos/bar.jpg";
 import beach from "@/public/photos/beach.jpg";
@@ -40,12 +44,14 @@ export const metadata = pageMetadata({
   shareTitle: "Seadrift Sports Bar & Grill | Ormond Beach, FL",
 });
 
-const jsonLd = graph([
-  businessNode,
-  websiteNode,
-  webPageNode({ path: "/", name: TITLE, description: DESCRIPTION, image: "/hero-poster.jpg" }),
-  ...eventNodes,
-]);
+function jsonLd() {
+  return graph([
+    businessNode(),
+    websiteNode,
+    webPageNode({ path: "/", name: TITLE, description: DESCRIPTION, image: "/hero-poster.jpg" }),
+    ...eventNodes(),
+  ]);
+}
 
 const FEEDS = [
   { photo: mainRoom, cam: "Cam 1 · Main room", title: "42 screens", note: "Every NFL & college game", position: "center 30%" },
@@ -56,9 +62,6 @@ const FEEDS = [
 ];
 
 const FAVORITE_IDS = ["touchdown-wings", "seadrift-sampler", "gator-bites", "swiss-burger"];
-const FAVORITES = FAVORITE_IDS.map((id) => getMenuItem(id)).filter(
-  (item): item is MenuItem => item !== undefined,
-);
 
 const FACTS = [
   {
@@ -105,10 +108,15 @@ const FACTS = [
   },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const { DIRECTIONS_URL, PHONE, TEL } = facts();
+  const FAVORITES = featuredItems(FAVORITE_IDS);
+  const sports = getSports();
+  const games = await getGamesBoard(new Date(), sports.leagues);
+
   return (
     <>
-      <JsonLd data={jsonLd} />
+      <JsonLd data={jsonLd()} />
 
       <main id="main" className={`${styles.home} ${fontVariables}`}>
         <section className={styles.hero} aria-labelledby="hero-title">
@@ -138,8 +146,8 @@ export default function Home() {
                 <span className={`${styles.h1Line} ${styles.h1Accent}`}>on.</span>
               </h1>
               <p>
-                42 screens with every NFL and college game, pool and darts all day, and a
-                kitchen open till 1AM on Ocean Shore Blvd.
+                42 screens with every NFL and college game, pool and darts all day, and
+                the full menu till 1AM and fried food till 2AM on Ocean Shore Blvd.
               </p>
               <div className={styles.ctas}>
                 <Link className={`${styles.btn} ${styles.btnTeal}`} href="/menu">
@@ -154,6 +162,25 @@ export default function Home() {
           </div>
 
           <Crawl />
+        </section>
+
+        <TonightBoard />
+
+        <section
+          className={styles.section}
+          id="games"
+          aria-labelledby="games-title"
+        >
+          <div className="wrap">
+            <SectionHead id="games-title" kick="On the screens" title="Who's" accent="playing">
+              <p>
+                Today&apos;s games with start times, channels and live scores, updated all day.
+                Want yours on? Just ask the bar.
+              </p>
+            </SectionHead>
+            <GamesBoard initial={games} />
+            {sports.note && <p className={styles.gamesNote}>{sports.note}</p>}
+          </div>
         </section>
 
         <section className={styles.section} id="tonight" aria-labelledby="tonight-title">
@@ -210,18 +237,7 @@ export default function Home() {
             <SectionHead kick="The crew" title="Starting" accent="lineup">
               <p>The bartenders running the show at Seadrift.</p>
             </SectionHead>
-            <ul className={styles.lineup}>
-              {BARTENDERS.map((person) => (
-                <li className={styles.player} key={person.id}>
-                  <span className={styles.big} aria-hidden="true">
-                    {person.name.charAt(0)}
-                  </span>
-                  <span className={styles.pos}>Bartender</span>
-                  <h3>{person.name}</h3>
-                  <p>{person.role ?? "Behind the bar"}</p>
-                </li>
-              ))}
-            </ul>
+            <Lineup />
           </div>
         </section>
 
@@ -297,7 +313,10 @@ export default function Home() {
           </div>
         </section>
 
-        <section className={styles.section} aria-label="Location">
+        <section
+          className={styles.section}
+          aria-label="Location"
+        >
           <div className="wrap">
             <SectionHead kick="Location" title="Where to" accent="find us">
               <p>On Ocean Shore Blvd in Ormond Beach, open every day from 11AM to 2AM.</p>
@@ -338,7 +357,9 @@ export default function Home() {
                 <div className={styles.locHours}>
                   Open daily 11AM – 2AM
                   <br />
-                  Kitchen till 1AM
+                  Full menu till 1AM
+                  <br />
+                  Fried food till 2AM
                 </div>
               </div>
               <div className={styles.locbtns}>

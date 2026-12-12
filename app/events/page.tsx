@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import styles from "@/components/broadcast/broadcast.module.css";
@@ -9,7 +10,10 @@ import { PartyBand } from "@/components/broadcast/PartyBand";
 import { SectionHead } from "@/components/broadcast/SectionHead";
 import { WeekGuide } from "@/components/broadcast/WeekGuide";
 import { fontVariables } from "@/components/broadcast/fonts";
-import { DARTBOARDS, PHONE, POOL_TABLES, TEL } from "@/lib/business";
+import { DARTBOARDS, POOL_TABLES } from "@/lib/business";
+import { facts } from "@/lib/server/facts";
+import { upcomingEvents } from "@/lib/server/content";
+import { shortDateLabel, rangeLabel, timeLabel } from "@/lib/content/time";
 import {
   breadcrumbNode,
   businessNode,
@@ -22,6 +26,7 @@ import {
   type Faq as FaqItem,
 } from "@/lib/seo";
 import pool from "@/public/photos/pool.jpg";
+import tacos from "@/public/photos/tacos.jpg";
 
 const PATH = "/events";
 const TITLE = "Karaoke, Live Music & Free Pool in Ormond Beach | Seadrift";
@@ -89,16 +94,19 @@ const NIGHTS = [
     tone: "palm",
   },
   {
-    when: "Tuesday · all day",
+    when: "Every Tuesday · all day",
     title: "Taco Tuesday",
     text: "Tacos all day, every Tuesday.",
     tags: ["All day"],
+    photo: tacos,
+    photoAlt:
+      "Two tacos piled with shredded cheese, lettuce, tomato and onion, with sour cream and salsa, in a checkered basket at Seadrift",
   },
   {
-    when: "Friday",
-    title: "Fish n chips",
-    text: "Fried fish n chips for $12.95, every Friday. Then stay for the live music.",
-    tags: ["$12.95"],
+    when: "Every Friday",
+    title: "Fish Friday",
+    text: "Fish & chips for $13.95 every Friday: fried, grilled or blackened. Then stay for the live music.",
+    tags: ["$13.95"],
   },
   {
     when: "Every day · 11AM – 2AM",
@@ -109,24 +117,30 @@ const NIGHTS = [
   },
 ];
 
-const jsonLd = graph([
-  businessNode,
-  websiteNode,
-  webPageNode({
-    path: PATH,
-    name: TITLE,
-    description: DESCRIPTION,
-    faqs: FAQS,
-    image: "/photos/pool.jpg",
-  }),
-  breadcrumbNode(PATH, CRUMBS),
-  ...eventNodes,
-]);
+function jsonLd() {
+  return graph([
+    businessNode(),
+    websiteNode,
+    webPageNode({
+      path: PATH,
+      name: TITLE,
+      description: DESCRIPTION,
+      faqs: FAQS,
+      image: "/photos/pool.jpg",
+    }),
+    breadcrumbNode(PATH, CRUMBS),
+    ...eventNodes(),
+  ]);
+}
+
+const KIND = { music: "Live music", sports: "Watch party", party: "Party", other: "Event" };
 
 export default function EventsPage() {
+  const { PHONE, TEL } = facts();
+  const calendar = upcomingEvents().slice(0, 12);
   return (
     <>
-      <JsonLd data={jsonLd} />
+      <JsonLd data={jsonLd()} />
       <main id="main" className={`${styles.home} ${fontVariables}`}>
         <PageHero
           crumbs={CRUMBS}
@@ -159,6 +173,35 @@ export default function EventsPage() {
           ]}
         />
 
+        {calendar.length > 0 && (
+          <section className={styles.section} id="calendar" aria-labelledby="calendar-title">
+            <div className="wrap">
+              <SectionHead id="calendar-title" kick="Coming up" title="On the" accent="calendar">
+                <p>One-off nights on top of the weekly schedule.</p>
+              </SectionHead>
+              <ul className={pages.cards}>
+                {calendar.map((event) => (
+                  <li className={pages.card} key={event.id}>
+                    {event.photo && (
+                      // eslint-disable-next-line @next/next/no-img-element -- owner upload, already resized
+                      <img className={pages.cardPhoto} src={event.photo} alt="" loading="lazy" />
+                    )}
+                    <span className={pages.cardWhen}>
+                      {shortDateLabel(event.date)} · {event.end ? rangeLabel(event.start, event.end) : timeLabel(event.start)}
+                    </span>
+                    <h3>{event.title}</h3>
+                    {event.description && <p>{event.description}</p>}
+                    <ul className={pages.tags}>
+                      <li>{KIND[event.category]}</li>
+                      {event.channel && <li>{event.channel}</li>}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+
         <section className={styles.section} id="schedule" aria-labelledby="schedule-title">
           <div className="wrap">
             <SectionHead id="schedule-title" kick="Schedule" title="The week's" accent="programming">
@@ -177,6 +220,15 @@ export default function EventsPage() {
             <ul className={pages.cards}>
               {NIGHTS.map((night) => (
                 <li className={pages.card} key={night.title} data-tone={night.tone}>
+                  {night.photo && (
+                    <Image
+                      className={pages.cardPhoto}
+                      src={night.photo}
+                      alt={night.photoAlt}
+                      sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 400px"
+                      placeholder="blur"
+                    />
+                  )}
                   <span className={pages.cardWhen}>{night.when}</span>
                   <h3>{night.title}</h3>
                   <p>{night.text}</p>

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import styles from "@/components/broadcast/broadcast.module.css";
@@ -8,8 +9,9 @@ import { PageHero } from "@/components/broadcast/PageHero";
 import { PartyBand } from "@/components/broadcast/PartyBand";
 import { SectionHead } from "@/components/broadcast/SectionHead";
 import { fontVariables } from "@/components/broadcast/fonts";
-import { HAPPY_HOUR, HOURS, PHONE, TEL } from "@/lib/business";
-import { formatPrice, getMenuItem, type MenuItem } from "@/lib/menu";
+import { facts } from "@/lib/server/facts";
+import { formatPrice } from "@/lib/menu";
+import { featuredItems } from "@/lib/server/content";
 import {
   breadcrumbNode,
   businessNode,
@@ -21,6 +23,7 @@ import {
   type Faq as FaqItem,
 } from "@/lib/seo";
 import bar from "@/public/photos/bar.jpg";
+import tacos from "@/public/photos/tacos.jpg";
 
 const PATH = "/happy-hour";
 const TITLE = "Happy Hour in Ormond Beach | $5 Drafts 11AM–7PM | Seadrift";
@@ -58,7 +61,7 @@ const FAQS: FaqItem[] = [
   },
   {
     q: "Are there food specials during the week?",
-    a: "Yes: Taco Tuesday, with tacos all day, and fried fish n chips for $12.95 every Friday.",
+    a: "Yes. Every Tuesday is Taco Tuesday, with tacos all day, and every Friday is Fish Friday: fish & chips for $13.95, fried, grilled or blackened.",
   },
   {
     q: "Where is Seadrift?",
@@ -67,9 +70,6 @@ const FAQS: FaqItem[] = [
 ];
 
 const FOOD_IDS = ["touchdown-wings", "gator-bites", "cheese-wave-curds", "swiss-burger"];
-const FOOD = FOOD_IDS.map((id) => getMenuItem(id)).filter(
-  (item): item is MenuItem => item !== undefined,
-);
 
 const SPECIALS = [
   {
@@ -77,12 +77,15 @@ const SPECIALS = [
     title: "Taco Tuesday",
     text: "Tacos all day, every Tuesday. Pair them with a $5 draft before 7PM.",
     tags: ["All day"],
+    photo: tacos,
+    photoAlt:
+      "Two tacos piled with shredded cheese, lettuce, tomato and onion, with sour cream and salsa, in a checkered basket at Seadrift",
   },
   {
     when: "Every Friday",
-    title: "Fish n chips",
-    text: "Fried fish n chips for $12.95, every Friday.",
-    tags: ["$12.95"],
+    title: "Fish Friday",
+    text: "Fish & chips for $13.95 every Friday: fried, grilled or blackened.",
+    tags: ["$13.95"],
   },
   {
     when: "Every Sunday · open to close",
@@ -93,23 +96,27 @@ const SPECIALS = [
   },
 ];
 
-const jsonLd = graph([
-  businessNode,
-  websiteNode,
-  webPageNode({
-    path: PATH,
-    name: TITLE,
-    description: DESCRIPTION,
-    faqs: FAQS,
-    image: "/photos/bar.jpg",
-  }),
-  breadcrumbNode(PATH, CRUMBS),
-]);
+function jsonLd() {
+  return graph([
+    businessNode(),
+    websiteNode,
+    webPageNode({
+      path: PATH,
+      name: TITLE,
+      description: DESCRIPTION,
+      faqs: FAQS,
+      image: "/photos/bar.jpg",
+    }),
+    breadcrumbNode(PATH, CRUMBS),
+  ]);
+}
 
 export default function HappyHourPage() {
+  const { HAPPY_HOUR, HOURS, PHONE, TEL } = facts();
+  const FOOD = featuredItems(FOOD_IDS);
   return (
     <>
-      <JsonLd data={jsonLd} />
+      <JsonLd data={jsonLd()} />
       <main id="main" className={`${styles.home} ${fontVariables}`}>
         <PageHero
           crumbs={CRUMBS}
@@ -243,6 +250,15 @@ export default function HappyHourPage() {
             <ul className={pages.cards}>
               {SPECIALS.map((special) => (
                 <li className={pages.card} key={special.title} data-tone={special.tone}>
+                  {special.photo && (
+                    <Image
+                      className={pages.cardPhoto}
+                      src={special.photo}
+                      alt={special.photoAlt}
+                      sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 400px"
+                      placeholder="blur"
+                    />
+                  )}
                   <span className={pages.cardWhen}>{special.when}</span>
                   <h3>{special.title}</h3>
                   <p>{special.text}</p>

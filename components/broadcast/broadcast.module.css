@@ -1,27 +1,30 @@
 /* ==============================================================
    Homepage, "Broadcast" style: the bar presented like a live game
-   on TV. Colors come from the logo's teal and palm green, set on a
-   deep navy. The homepage and the inner pages built on it
+   on TV. Colors come from the logo's teal and palm green, set on
+   charcoal, with the beach photo behind a few key sections. The homepage and the inner pages built on it
    (pages.module.css) share this file.
    ============================================================== */
 
 .home {
-  --navy: #05121a;
-  --deep: #030c12;
-  --panel: #0a1f2b;
-  --track: #08202b;
+  --navy: #0c0d0e;
+  --deep: #070808;
+  --panel: #16181a;
+  --track: #101213;
   --teal: #009aa6;
   --teal-b: #13c6d2;
   --palm: #12a93e;
   --paper: #f4f8f9;
-  --muted: #8ca3ad;
-  --rule: #17394a;
+  --muted: #a3abb0;
+  --rule: #2b2f32;
   --on-teal: #03181c;
   --live: #d6372c;
   --fd: var(--font-display), "Arial Narrow", sans-serif;
   --ft: var(--font-text), system-ui, sans-serif;
 
-  background: var(--navy);
+  /* The page photo (PageBackdrop) shows through; the shadow keeps
+     text that sits straight on the photo crisp. */
+  background: transparent;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
   color: var(--paper);
   font-family: var(--ft);
 }
@@ -52,6 +55,7 @@
   white-space: nowrap;
   clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
   transition: background-color 0.15s ease;
+  text-shadow: none;
 }
 
 /* The slanted clip hides a normal outline, so focus is drawn inside. */
@@ -84,7 +88,7 @@
 }
 
 .btnInk:hover {
-  background: #0d2c3a;
+  background: #1f2326;
 }
 
 .btnInk:focus-visible {
@@ -233,7 +237,7 @@
   top: 0;
   right: 0;
   width: 260px;
-  background: rgba(3, 12, 18, 0.86);
+  background: rgba(7, 8, 8, 0.86);
   backdrop-filter: blur(6px);
   border-top: 3px solid var(--teal-b);
   filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.4));
@@ -381,7 +385,7 @@
 
 .l3Sub {
   padding: 11px 26px;
-  background: rgba(3, 12, 18, 0.92);
+  background: rgba(7, 8, 8, 0.92);
   color: #c3d4da;
   font: 600 15px/1.2 var(--ft);
 }
@@ -513,6 +517,7 @@
 .section {
   padding-top: 100px;
 }
+
 
 .head {
   display: flex;
@@ -688,7 +693,7 @@
 }
 
 .seg[data-tone="quiet"] {
-  background: #0e2a39;
+  background: #22272a;
   color: var(--muted);
 }
 
@@ -775,7 +780,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, rgba(3, 12, 18, 0.75), transparent 45%);
+  background: linear-gradient(0deg, rgba(7, 8, 8, 0.75), transparent 45%);
 }
 
 .cam {
@@ -787,7 +792,7 @@
   align-items: center;
   gap: 8px;
   padding: 6px 10px;
-  background: rgba(3, 12, 18, 0.82);
+  background: rgba(7, 8, 8, 0.82);
   font: 800 13px/1 var(--fd);
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -841,7 +846,7 @@
   min-height: 280px;
   padding: 30px 28px;
   overflow: hidden;
-  background: linear-gradient(155deg, #0f3446, #081a24 60%);
+  background: linear-gradient(155deg, #23282b, #121415 60%);
   border: 1px solid var(--rule);
 }
 
@@ -867,6 +872,20 @@
   position: relative;
 }
 
+/* A bartender's photo (dashboard → Bartenders), shaded so the name reads. */
+.playerPhoto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.player[data-photo]::before {
+  z-index: 0;
+  background: linear-gradient(0deg, rgba(7, 8, 8, 0.92) 0%, rgba(7, 8, 8, 0.45) 55%, rgba(7, 8, 8, 0.1) 100%);
+}
+
 .pos {
   font: 800 14px/1 var(--fd);
   letter-spacing: 0.2em;
@@ -885,7 +904,7 @@
 
 .player p {
   margin: 0;
-  color: #b9cbd1;
+  color: #c3c9cc;
   font-size: 15px;
 }
 
@@ -1082,7 +1101,7 @@
 
 .fact p {
   margin: 0;
-  color: #b9cbd1;
+  color: #c3c9cc;
   font-size: 15px;
 }
 
@@ -1204,7 +1223,10 @@
 /* ---------- party band ---------- */
 .party {
   margin-top: 100px;
-  background: var(--teal);
+  /* The beach shows faintly through the teal. */
+  background:
+    linear-gradient(rgba(0, 154, 166, 0.9), rgba(0, 154, 166, 0.84)),
+    url("/photos/beach.jpg") center 70% / cover no-repeat;
   color: var(--on-teal);
 }
 
@@ -1218,6 +1240,12 @@
 
 .party h2 {
   margin: 0;
+}
+
+.partyActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .party p {
@@ -1542,4 +1570,91 @@
   .hero {
     padding-top: 92px;
   }
+}
+
+/* The owner's line under the games board (dashboard → Sports board). */
+.gamesNote {
+  margin: 18px 0 0;
+  color: var(--teal-b);
+  font: 800 16px/1.3 var(--fd);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- tonight board (dashboard → Tonight, Specials, Events) ---------- */
+.tonightGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.tonightPanel {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--teal-b);
+  padding: 22px 24px;
+}
+
+.tonightPanel h3 {
+  margin: 0 0 12px;
+  font: 800 15px/1 var(--fd);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--teal-b);
+}
+
+.tonightPanel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tonightPanel li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.tonightPanel li:last-child {
+  border-bottom: 0;
+}
+
+.tonightPanel li span {
+  display: grid;
+  gap: 3px;
+}
+
+.tonightPanel b {
+  font: 800 21px/1.1 var(--fd);
+  text-transform: uppercase;
+}
+
+.tonightPanel small {
+  color: #c3c9cc;
+  font-size: 15px;
+}
+
+.tonightPanel em {
+  flex: none;
+  font: 800 20px/1 var(--fd);
+  font-style: normal;
+  color: var(--teal-b);
+  white-space: nowrap;
+}
+
+.tonightNotice {
+  margin: 0 0 18px;
+  padding: 16px 20px;
+  background: var(--teal);
+  color: var(--on-teal);
+  font: 700 18px/1.3 var(--ft);
+  text-shadow: none;
+}
+
+.tonightFoot {
+  margin: 16px 0 0;
+  color: #c3c9cc;
 }

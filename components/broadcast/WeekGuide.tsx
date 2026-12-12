@@ -1,10 +1,9 @@
 "use client";
 
-import { DAY_SHORT, WEEK, featuredDay, featuredWord, type Slot } from "@/lib/schedule";
+import { DAY_SHORT, featuredDay, featuredWord, type Slot } from "@/lib/schedule";
 import { useBarMoment } from "@/lib/useBarMoment";
+import { useBarConfig } from "@/components/SiteData";
 import styles from "./broadcast.module.css";
-
-const DAYS = WEEK.filter((entry) => entry.allDay || entry.night);
 
 function SlotCell({ slot, label }: { slot?: Slot; label: string }) {
   if (!slot) {
@@ -27,7 +26,9 @@ function SlotCell({ slot, label }: { slot?: Slot; label: string }) {
 /** The weekly schedule, styled as a TV guide, with today's row lit up. */
 export function WeekGuide() {
   const now = useBarMoment();
-  const today = now ? featuredDay(now) : null;
+  const cfg = useBarConfig();
+  const DAYS = cfg.week.filter((entry) => entry.allDay || entry.night);
+  const today = now ? featuredDay(now, cfg) : null;
 
   return (
     <div className={styles.guide}>
@@ -43,7 +44,7 @@ export function WeekGuide() {
             <li className={styles.guideRow} key={entry.day} data-today={isToday || undefined}>
               <span className={styles.guideDay}>
                 {DAY_SHORT[entry.day]}
-                {isToday && now && <em>{featuredWord(now)}</em>}
+                {isToday && now && <em>{featuredWord(now, cfg)}</em>}
               </span>
               <SlotCell slot={entry.allDay} label="All day" />
               <SlotCell slot={entry.night} label="At night" />

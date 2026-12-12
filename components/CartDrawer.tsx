@@ -5,9 +5,11 @@ import Link from "next/link";
 import { useCart } from "./CartProvider";
 import { formatPrice } from "@/lib/menu";
 import { getCatalogEntry } from "@/lib/catalog";
+import { useFoodCatalog } from "@/components/SiteData";
 import styles from "./cart.module.css";
 
 export function CartDrawer() {
+  const food = useFoodCatalog();
   const {
     lines,
     count,
@@ -83,7 +85,7 @@ export function CartDrawer() {
           <>
             <ul className={styles.lines}>
               {lines.map((line) => {
-                const item = getCatalogEntry(line.itemId);
+                const item = getCatalogEntry(line.itemId, food);
                 if (!item) return null;
                 return (
                   <li className={styles.line} key={line.lineId}>

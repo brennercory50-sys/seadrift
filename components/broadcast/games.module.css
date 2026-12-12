@@ -1,0 +1,318 @@
+/* ==============================================================
+   "Who's playing" board: today's games as scoreboard cards.
+   Colors and fonts come from the .home variables in
+   broadcast.module.css, which every page using this sits inside.
+   ============================================================== */
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.board {
+  --browns: #ff3c00;
+}
+
+/* ---------- top bar: date, count, filters ---------- */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 24px;
+  margin-bottom: 18px;
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 18px;
+  margin: 0;
+  font: 800 14px/1.2 var(--fd);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.summary b {
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  color: var(--paper);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 18px;
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--paper);
+  font: 800 14px/1 var(--fd);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.chip span {
+  color: var(--muted);
+}
+
+.chip:hover {
+  border-color: var(--teal);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--teal-b);
+  border-color: var(--teal-b);
+  color: var(--on-teal);
+}
+
+.chip[aria-pressed="true"] span {
+  color: var(--on-teal);
+}
+
+.chip:focus-visible,
+.more:focus-visible {
+  outline: 3px solid var(--teal-b);
+  outline-offset: 2px;
+}
+
+/* ---------- cards ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px 14px;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--rule);
+}
+
+.card[data-state="live"] {
+  border-top-color: var(--live);
+}
+
+.card[data-browns] {
+  border-top-color: var(--browns);
+}
+
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  font: 800 13px/1.2 var(--fd);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--paper);
+  text-align: right;
+}
+
+.card[data-state="live"] .status {
+  color: #ff6b5e;
+}
+
+.card[data-state="final"] .status {
+  color: var(--muted);
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--live);
+  animation: blink 1.4s ease-in-out infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.team {
+  display: grid;
+  grid-template-columns: 6px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.swatch {
+  align-self: stretch;
+  min-height: 26px;
+  background: var(--c);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
+}
+
+.name {
+  overflow: hidden;
+  font: 800 24px/1.1 var(--fd);
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.rank {
+  margin-right: 8px;
+  font: 800 15px/1 var(--fd);
+  color: var(--teal-b);
+}
+
+.score {
+  font: 900 28px/1 var(--fd);
+  font-variant-numeric: tabular-nums;
+}
+
+.team[data-lost] {
+  color: var(--muted);
+}
+
+.team[data-won] .score {
+  color: var(--teal-b);
+}
+
+.cardFoot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 14px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.team + .cardFoot {
+  margin-top: 10px;
+}
+
+.tv {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--paper);
+}
+
+.tvTag {
+  padding: 3px 6px;
+  background: var(--track);
+  border: 1px solid var(--rule);
+  font: 800 11px/1 var(--fd);
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.note {
+  color: var(--teal-b);
+}
+
+.browns {
+  color: #ff7a4d;
+  font-weight: 600;
+}
+
+/* ---------- empty state and "show all" ---------- */
+.empty {
+  margin: 0;
+  padding: 30px 28px;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.more {
+  display: block;
+  margin: 22px auto 0;
+  min-height: 48px;
+  padding: 0 28px;
+  background: transparent;
+  border: 1px solid var(--teal);
+  color: var(--paper);
+  font: 800 15px/1 var(--fd);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.more:hover {
+  background: var(--teal);
+  color: var(--on-teal);
+}
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* On a desktop every card on the first look fits; "Show all" is for phones. */
+@media (min-width: 681px) {
+  .more[data-phone-only] {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Matches FIRST_LOOK_PHONE in GamesBoard.tsx. */
+  .grid[data-collapsed] > li:nth-child(n + 5) {
+    display: none;
+  }
+
+  .summary b {
+    flex-basis: 100%;
+  }
+
+  .name {
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    animation: none;
+  }
+}

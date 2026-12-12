@@ -4,12 +4,16 @@ import styles from "@/components/broadcast/broadcast.module.css";
 import pages from "@/components/broadcast/pages.module.css";
 import { Explore } from "@/components/broadcast/Explore";
 import { Faq } from "@/components/broadcast/Faq";
+import { GamesBoard } from "@/components/broadcast/GamesBoard";
 import { PageHero } from "@/components/broadcast/PageHero";
 import { PartyBand } from "@/components/broadcast/PartyBand";
 import { SectionHead } from "@/components/broadcast/SectionHead";
 import { fontVariables } from "@/components/broadcast/fonts";
-import { HAPPY_HOUR, HOURS, PHONE, SCREENS, TEL } from "@/lib/business";
-import { formatPrice, getMenuItem, type MenuItem } from "@/lib/menu";
+import { SCREENS } from "@/lib/business";
+import { facts } from "@/lib/server/facts";
+import { getGamesBoard } from "@/lib/games";
+import { formatPrice } from "@/lib/menu";
+import { featuredItems, getSports } from "@/lib/server/content";
 import {
   breadcrumbNode,
   businessNode,
@@ -67,9 +71,6 @@ const FAQS: FaqItem[] = [
 ];
 
 const FOOD_IDS = ["touchdown-wings", "seadrift-sampler", "firecracker-shrimp", "meat-lovers-pizza"];
-const FOOD = FOOD_IDS.map((id) => getMenuItem(id)).filter(
-  (item): item is MenuItem => item !== undefined,
-);
 
 const EXTRAS = [
   {
@@ -94,23 +95,30 @@ const EXTRAS = [
   },
 ];
 
-const jsonLd = graph([
-  businessNode,
-  websiteNode,
-  webPageNode({
-    path: PATH,
-    name: TITLE,
-    description: DESCRIPTION,
-    faqs: FAQS,
-    image: "/photos/main-room.jpg",
-  }),
-  breadcrumbNode(PATH, CRUMBS),
-]);
+function jsonLd() {
+  return graph([
+    businessNode(),
+    websiteNode,
+    webPageNode({
+      path: PATH,
+      name: TITLE,
+      description: DESCRIPTION,
+      faqs: FAQS,
+      image: "/photos/main-room.jpg",
+    }),
+    breadcrumbNode(PATH, CRUMBS),
+  ]);
+}
 
-export default function GameDayPage() {
+export default async function GameDayPage() {
+  const { HAPPY_HOUR, HOURS, PHONE, TEL } = facts();
+  const FOOD = featuredItems(FOOD_IDS);
+  const sports = getSports();
+  const games = await getGamesBoard(new Date(), sports.leagues);
+
   return (
     <>
-      <JsonLd data={jsonLd} />
+      <JsonLd data={jsonLd()} />
       <main id="main" className={`${styles.home} ${fontVariables}`}>
         <PageHero
           crumbs={CRUMBS}
@@ -142,6 +150,23 @@ export default function GameDayPage() {
             { label: "Kitchen", value: "Till 1AM" },
           ]}
         />
+
+        <section
+          className={styles.section}
+          id="games"
+          aria-labelledby="games-title"
+        >
+          <div className="wrap">
+            <SectionHead id="games-title" kick="On the screens" title="Today's" accent="games">
+              <p>
+                Today&apos;s games with kickoff and tip-off times, channels and live scores.
+                Want yours on? Just ask the bar.
+              </p>
+            </SectionHead>
+            <GamesBoard initial={games} />
+            {sports.note && <p className={styles.gamesNote}>{sports.note}</p>}
+          </div>
+        </section>
 
         <section className={styles.section} aria-labelledby="watch-title">
           <div className="wrap">

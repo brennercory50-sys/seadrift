@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CartButton } from "./CartButton";
+import { useSiteData } from "./SiteData";
 import logo from "@/public/brand/seadrift-logo-on-dark.png";
 
 /* The logo links home, so there's no separate Home link. */
@@ -16,11 +17,12 @@ const NAV_LINKS = [
   { href: "/events", label: "Events" },
   { href: "/shop", label: "Merch" },
   { href: "/about", label: "About" },
-  { href: "#contact", label: "Contact" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const { settings } = useSiteData();
   const isHome = pathname === "/";
   const [menuOpen, setMenuOpen] = useState(false);
   const [stuck, setStuck] = useState(false);
@@ -44,20 +46,20 @@ export function SiteHeader() {
               <path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" />
             </svg>
             <span>
-              1368 Ocean Shore Blvd
-              <span className="pin-city">, Ormond Beach, FL 32176</span>
+              {settings.street}
+              <span className="pin-city">, {settings.cityLine}</span>
             </span>
           </span>
-          <a className="tel" href="tel:+13863339786">
+          <a className="tel" href={settings.tel}>
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z" />
             </svg>
-            (386) 333-9786
+            {settings.phone}
           </a>
           <span className="r">
             <a
               className="soc"
-              href="https://www.facebook.com/seadriftsportsbarandgrill/"
+              href={settings.facebookUrl}
               aria-label="Facebook"
             >
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -66,7 +68,7 @@ export function SiteHeader() {
             </a>
             <a
               className="soc"
-              href="https://www.instagram.com/seadrift_obs/"
+              href={settings.instagramUrl}
               aria-label="Instagram"
             >
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -105,9 +107,15 @@ export function SiteHeader() {
               </Link>
             ))}
           </nav>
-          <Link className="btn btn-brand btn-sm" href="/menu">
-            Order Online
-          </Link>
+          {settings.orderOnlineUrl ? (
+            <a className="btn btn-brand btn-sm" href={settings.orderOnlineUrl} rel="noopener">
+              Order Online
+            </a>
+          ) : (
+            <Link className="btn btn-brand btn-sm" href="/menu">
+              Order Online
+            </Link>
+          )}
           <CartButton />
           <button
             className="burger"

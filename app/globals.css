@@ -44,6 +44,7 @@ html {
 body {
   margin: 0;
   background: var(--ink);
+  isolation: isolate;
   color: var(--white);
   font-family: var(--font-body);
   font-size: 16px;
@@ -581,4 +582,37 @@ footer a:hover {
    list was always the intent; this restores it. */
 #mnav .wrap {
   display: block;
+}
+
+/* ---------- page photo ---------- */
+/* Each page's photo sits behind everything; see PageBackdrop. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--ink);
+  background-size: cover;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+/* ---------- announcement bar ---------- */
+/* The owner's notice across the top of every page (dashboard → Settings). */
+.announce {
+  position: relative;
+  z-index: 121;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+  padding: 0.55rem 0;
+}
+
+.announce a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }

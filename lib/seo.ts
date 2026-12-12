@@ -4,18 +4,10 @@
  * each page says into one picture of Seadrift.
  */
 import type { Metadata } from "next";
-import {
-  ADDRESS,
-  DARTBOARDS,
-  EMAIL,
-  FACEBOOK_URL,
-  INSTAGRAM_URL,
-  MAP_URL,
-  NAME,
-  POOL_TABLES,
-  SCREENS,
-  SITE_URL,
-} from "./business";
+import { NAME, SITE_URL } from "./business";
+import { facts } from "./server/facts";
+import { getWeek, upcomingEvents } from "./server/content";
+import { wallTimeIso } from "./content/time";
 
 type Node = Record<string, unknown>;
 
@@ -33,67 +25,77 @@ function feature(name: string, value: boolean | number = true): Node {
   return { "@type": "LocationFeatureSpecification", name, value };
 }
 
-export const businessNode: Node = {
-  "@type": ["BarOrPub", "Restaurant"],
-  "@id": BUSINESS_ID,
-  name: NAME,
-  alternateName: ["SeaDrift Sports Bar & Grill", "Sea Drift Sports Bar & Grill"],
-  description:
-    "Smoke-free sports bar and grill on Ocean Shore Blvd (A1A) in Ormond Beach, Florida, with 42 TVs showing every NFL and college football game, happy hour 11AM to 7PM daily, karaoke, live music, pool, darts and a kitchen open till 1AM.",
-  url: `${SITE_URL}/`,
-  logo: `${SITE_URL}/brand/seadrift-logo.png`,
-  image: [`${SITE_URL}/seadrift-exterior.jpg`, `${SITE_URL}/brand/seadrift-logo.png`],
-  telephone: "+1-386-333-9786",
-  email: EMAIL,
-  servesCuisine: ["American", "Bar Food", "Seafood"],
-  hasMenu: `${SITE_URL}/menu`,
-  priceRange: "$",
-  smokingAllowed: false,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: ADDRESS.street,
-    addressLocality: ADDRESS.city,
-    addressRegion: ADDRESS.region,
-    postalCode: ADDRESS.postalCode,
-    addressCountry: "US",
-  },
-  hasMap: MAP_URL,
-  areaServed: ["Ormond Beach", "Ormond-by-the-Sea", "Holly Hill", "Daytona Beach"].map(
-    (name) => ({ "@type": "City", name }),
-  ),
-  openingHoursSpecification: [
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday",
-      ],
-      opens: "11:00",
-      closes: "02:00",
+const EVERY_DAY = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+/** The business, from the owner's current settings and hours. */
+export function businessNode(): Node {
+  const f = facts();
+  return {
+    "@type": ["BarOrPub", "Restaurant"],
+    "@id": BUSINESS_ID,
+    name: NAME,
+    alternateName: ["SeaDrift Sports Bar & Grill", "Sea Drift Sports Bar & Grill"],
+    description: `Smoke-free sports bar and grill on Ocean Shore Blvd (A1A) in Ormond Beach, Florida, with ${f.SCREENS} TVs showing every NFL and college football game, happy hour ${f.HAPPY_HOUR.daily} daily, karaoke, live music, pool, darts and a kitchen open till ${f.HOURS.kitchen.split(" – ")[1] ?? ""}.`,
+    url: `${SITE_URL}/`,
+    logo: `${SITE_URL}/brand/seadrift-logo.png`,
+    image: [`${SITE_URL}/seadrift-exterior.jpg`, `${SITE_URL}/brand/seadrift-logo.png`],
+    telephone: f.PHONE_INTL,
+    email: f.EMAIL,
+    servesCuisine: ["American", "Bar Food", "Seafood"],
+    hasMenu: `${SITE_URL}/menu`,
+    priceRange: "$",
+    smokingAllowed: false,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: f.ADDRESS.street,
+      addressLocality: f.ADDRESS.city,
+      addressRegion: f.ADDRESS.region,
+      postalCode: f.ADDRESS.postalCode,
+      addressCountry: "US",
     },
-  ],
-  amenityFeature: [
-    feature("TVs", SCREENS),
-    feature("Pool tables", POOL_TABLES),
-    feature("Dartboards", DARTBOARDS),
-    feature("Pinball"),
-    feature("Air hockey"),
-    feature("Arcade games"),
-    feature("Karaoke"),
-    feature("Live music"),
-    feature("Light-up dance floor"),
-    feature("Happy hour"),
-    feature("Late-night food"),
-    feature("Smoke-free indoors"),
-    feature("Outdoor seating"),
-  ],
-  sameAs: [FACEBOOK_URL, INSTAGRAM_URL],
-};
+    hasMap: f.MAP_URL,
+    areaServed: ["Ormond Beach", "Ormond-by-the-Sea", "Holly Hill", "Daytona Beach"].map(
+      (name) => ({ "@type": "City", name }),
+    ),
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: EVERY_DAY,
+        opens: f.HOURS.opens,
+        closes: f.HOURS.closes,
+      },
+    ],
+    // Holidays and special hours the owner has set, so Google shows them.
+    ...(f.CLOSURES.length
+      ? {
+          specialOpeningHoursSpecification: f.CLOSURES.map((closure) => ({
+            "@type": "OpeningHoursSpecification",
+            validFrom: closure.date,
+            validThrough: closure.date,
+            opens: closure.closed ? "00:00" : f.HOURS.opens,
+            closes: closure.closed ? "00:00" : f.HOURS.closes,
+          })),
+        }
+      : {}),
+    amenityFeature: [
+      feature("TVs", f.SCREENS),
+      feature("Pool tables", f.POOL_TABLES),
+      feature("Dartboards", f.DARTBOARDS),
+      feature("Pinball"),
+      feature("Air hockey"),
+      feature("Arcade games"),
+      feature("Karaoke"),
+      feature("Live music"),
+      feature("Light-up dance floor"),
+      feature("Happy hour"),
+      feature("Late-night food"),
+      feature("Smoke-free indoors"),
+      feature("Outdoor seating"),
+    ],
+    sameAs: [f.FACEBOOK_URL, f.INSTAGRAM_URL].filter(Boolean),
+  };
+}
 
 export const websiteNode: Node = {
   "@type": "WebSite",
@@ -104,13 +106,21 @@ export const websiteNode: Node = {
   inLanguage: "en-US",
 };
 
+function slugify(text: string): string {
+  return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+function list(days: string[]): string {
+  return days.length < 2 ? days.join("") : `${days.slice(0, -1).join(", ")} and ${days.at(-1)}`;
+}
+
 function weeklyEvent(
   slug: string,
   name: string,
   description: string,
   days: string[],
-  startTime: string,
-  endTime: string,
+  startTime?: string,
+  endTime?: string,
 ): Node {
   return {
     "@type": "Event",
@@ -121,8 +131,8 @@ function weeklyEvent(
     eventSchedule: {
       "@type": "Schedule",
       byDay: days.map((day) => `https://schema.org/${day}`),
-      startTime,
-      endTime,
+      ...(startTime ? { startTime } : {}),
+      ...(endTime ? { endTime } : {}),
       repeatFrequency: "P1W",
       scheduleTimezone: "America/New_York",
     },
@@ -134,33 +144,75 @@ function weeklyEvent(
   };
 }
 
-/** The weekly events, on /events and the homepage. */
-export const eventNodes: Node[] = [
-  weeklyEvent(
-    "karaoke",
-    "Karaoke Night at Seadrift",
-    "Karaoke every Thursday and Sunday from 9PM to 1AM at Seadrift Sports Bar & Grill in Ormond Beach.",
-    ["Thursday", "Sunday"],
-    "21:00",
-    "01:00",
-  ),
-  weeklyEvent(
-    "live-entertainment",
-    "Live Entertainment at Seadrift",
-    "Live entertainment Friday and Saturday nights on the light-up dance floor. No cover.",
-    ["Friday", "Saturday"],
-    "21:00",
-    "01:00",
-  ),
-  weeklyEvent(
-    "free-pool",
-    "Free Pool at Seadrift",
-    "Free pool all day every Monday and Thursday on Seadrift's three pool tables.",
-    ["Monday", "Thursday"],
-    "11:00",
-    "02:00",
-  ),
-];
+/**
+ * The weekly nights from the owner's schedule, plus dated events
+ * coming up. On /events and the homepage.
+ */
+export function eventNodes(): Node[] {
+  const f = facts();
+  const week = getWeek();
+  const nodes: Node[] = [];
+
+  const nights = new Map<string, { days: string[]; start?: string; end?: string; detail?: string }>();
+  for (const plan of week) {
+    const night = plan.night;
+    if (!night?.title) continue;
+    const entry = nights.get(night.title) ?? { days: [], start: night.timesTba ? undefined : night.start, end: night.timesTba ? undefined : night.end, detail: night.detail };
+    entry.days.push(DAY_NAMES[plan.day]);
+    nights.set(night.title, entry);
+  }
+  for (const [title, entry] of nights) {
+    const when = entry.start ? ` from ${entry.start} to ${entry.end ?? "late"}`.replace(/(\d\d):(\d\d)/g, (_, h, m) => {
+      const hour = Number(h);
+      const h12 = hour % 12 === 0 ? 12 : hour % 12;
+      return `${h12}${m === "00" ? "" : `:${m}`}${hour < 12 ? "AM" : "PM"}`;
+    }) : " night";
+    nodes.push(
+      weeklyEvent(
+        slugify(title),
+        `${title} at Seadrift`,
+        `${title} every ${list(entry.days)}${when} at Seadrift Sports Bar & Grill in Ormond Beach.`,
+        entry.days,
+        entry.start,
+        entry.end,
+      ),
+    );
+  }
+
+  const poolDays = week.filter((plan) => plan.freePool).map((plan) => DAY_NAMES[plan.day]);
+  if (poolDays.length) {
+    nodes.push(
+      weeklyEvent(
+        "free-pool",
+        "Free Pool at Seadrift",
+        `Free pool all day every ${list(poolDays)} on Seadrift's ${f.POOL_TABLES} pool tables.`,
+        poolDays,
+        f.HOURS.opens,
+        f.HOURS.closes,
+      ),
+    );
+  }
+
+  for (const event of upcomingEvents().slice(0, 20)) {
+    const end = event.end ?? undefined;
+    nodes.push({
+      "@type": "Event",
+      "@id": `${SITE_URL}/events#${event.id}`,
+      name: event.title,
+      description: event.description || `${event.title} at Seadrift Sports Bar & Grill in Ormond Beach.`,
+      url: `${SITE_URL}/events`,
+      startDate: wallTimeIso(event.date, event.start),
+      // Times before 5 AM land on the next calendar day (see wallTimeIso).
+      ...(end ? { endDate: wallTimeIso(event.date, end) } : {}),
+      ...(event.photo ? { image: `${SITE_URL}${event.photo}` } : {}),
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      eventStatus: "https://schema.org/EventScheduled",
+      location: { "@id": BUSINESS_ID },
+      organizer: { "@id": BUSINESS_ID },
+    });
+  }
+  return nodes;
+}
 
 export function breadcrumbNode(path: string, crumbs: Crumb[]): Node {
   return {

@@ -2,17 +2,19 @@
 
 import type { CSSProperties } from "react";
 import {
-  CLOSES,
   DAY_NAMES,
-  KITCHEN_CLOSES,
-  OPENS,
+  barTimeLabel,
+  closureFor,
+  featuredDate,
   featuredDay,
   happyHourFor,
   isOpen,
   programFor,
+  type BarConfig,
   type Block,
   type Weekday,
 } from "@/lib/schedule";
+import { useBarConfig } from "@/components/SiteData";
 import { useBarMoment } from "@/lib/useBarMoment";
 import styles from "./broadcast.module.css";
 
@@ -20,26 +22,32 @@ type Tone = "bar" | "happy" | "kitchen" | "late" | "special" | "pool" | "quiet" 
 type Segment = Block & { tone: Tone };
 type Lane = { name: string; segments: Segment[]; empty: string };
 
-const SPAN = CLOSES - OPENS;
-const TICKS = ["11AM", "2PM", "5PM", "8PM", "11PM", "2AM"];
+/** Hour marks every three hours from open, ending at close. */
+function ticksFor(cfg: BarConfig): string[] {
+  const ticks: string[] = [];
+  for (let at = cfg.opens; at < cfg.closes; at += 180) ticks.push(barTimeLabel(at));
+  ticks.push(barTimeLabel(cfg.closes));
+  return ticks;
+}
 
-function lanesFor(day: Weekday): Lane[] {
-  const program = programFor(day);
+function lanesFor(day: Weekday, cfg: BarConfig): Lane[] {
+  const { opens: OPENS, closes: CLOSES, kitchenCloses: KITCHEN_CLOSES, labels } = cfg;
+  const program = programFor(day, cfg);
   return [
     {
       name: "Bar",
-      segments: [{ label: "Open 11AM – 2AM", from: OPENS, to: CLOSES, tone: "bar" }],
+      segments: [{ label: `Open ${labels.hours}`, from: OPENS, to: CLOSES, tone: "bar" }],
       empty: "",
     },
     {
       name: "Happy hour",
-      segments: [{ ...happyHourFor(day), tone: "happy" }],
+      segments: [{ ...happyHourFor(day, cfg), tone: "happy" }],
       empty: "",
     },
     {
       name: "Kitchen",
       segments: [
-        { label: "Full menu till 1AM", from: OPENS, to: KITCHEN_CLOSES, tone: "kitchen" },
+        { label: `Full menu till ${labels.kitchenCloses}`, from: OPENS, to: KITCHEN_CLOSES, tone: "kitchen" },
         { label: "Fried only", from: KITCHEN_CLOSES, to: CLOSES, tone: "late" },
       ],
       empty: "",
@@ -68,10 +76,13 @@ function lanesFor(day: Weekday): Lane[] {
 
 const LANE_NAMES = ["Bar", "Happy hour", "Kitchen", "Special", "Pool", "Stage"];
 
-function place(from: number, to: number): CSSProperties {
+function place(from: number, to: number, cfg: BarConfig): CSSProperties {
+  const span = cfg.closes - cfg.opens;
+  const start = Math.max(from, cfg.opens);
+  const end = Math.min(to, cfg.closes);
   return {
-    left: `${((from - OPENS) / SPAN) * 100}%`,
-    width: `${((to - from) / SPAN) * 100}%`,
+    left: `${((start - cfg.opens) / span) * 100}%`,
+    width: `${(Math.max(0, end - start) / span) * 100}%`,
   };
 }
 
@@ -82,27 +93,31 @@ function place(from: number, to: number): CSSProperties {
  */
 export function RunOfShow() {
   const now = useBarMoment();
-  const day = now ? featuredDay(now) : null;
-  const lanes = day === null ? null : lanesFor(day);
-  const live = now !== null && isOpen(now.minute);
+  const cfg = useBarConfig();
+  const SPAN = cfg.closes - cfg.opens;
+  const day = now ? featuredDay(now, cfg) : null;
+  const closure = now ? closureFor(featuredDate(now, cfg), cfg) : undefined;
+  const lanes = day === null || closure?.closed ? null : lanesFor(day, cfg);
+  const live = now !== null && isOpen(now, cfg);
   const timeOnly = now?.clock.replace(/^\w+\s/, "");
 
   let right = "";
-  if (now && live) right = `Live · ${timeOnly}`;
-  else if (now) right = "Closed now · opens 11AM";
+  if (closure?.closed) right = `Closed · ${closure.label}`;
+  else if (now && live) right = `Live · ${timeOnly}`;
+  else if (now) right = `Closed now · opens ${cfg.labels.opens}`;
 
   return (
     <div className={styles.tl}>
       <div className={styles.tlTop}>
         <span>
-          <b>{day === null ? "Today" : DAY_NAMES[day]}</b> · 11AM – 2AM
+          <b>{day === null ? "Today" : DAY_NAMES[day]}</b> · {cfg.labels.hours}
         </span>
         <span>{right}</span>
       </div>
 
       <div
         className={styles.lanesWrap}
-        style={live && now ? ({ "--at": now.minute / SPAN } as CSSProperties) : undefined}
+        style={live && now ? ({ "--at": (now.minute - cfg.opens) / SPAN } as CSSProperties) : undefined}
       >
       <dl className={styles.lanes}>
         {(lanes ?? LANE_NAMES.map((name) => ({ name, segments: [], empty: "" }))).map((lane) => (
@@ -118,8 +133,8 @@ export function RunOfShow() {
                   className={styles.seg}
                   data-tone={segment.tone}
                   data-approx={segment.approximate || undefined}
-                  data-late={(index === 0 && (segment.from - OPENS) / SPAN >= 0.4) || undefined}
-                  style={place(segment.from, segment.to)}
+                  data-late={(index === 0 && (segment.from - cfg.opens) / SPAN >= 0.4) || undefined}
+                  style={place(segment.from, segment.to, cfg)}
                   title={segment.label}
                 >
                   <span>{segment.label}</span>
@@ -139,7 +154,7 @@ export function RunOfShow() {
       <div className={styles.ticks} aria-hidden="true">
         <span />
         <div>
-          {TICKS.map((tick) => (
+          {ticksFor(cfg).map((tick) => (
             <span key={tick}>{tick}</span>
           ))}
         </div>

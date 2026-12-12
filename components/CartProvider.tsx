@@ -10,6 +10,7 @@ import {
 } from "react";
 import { TAX_RATE } from "@/lib/menu";
 import { availableStock, getCatalogEntry, makeLineId } from "@/lib/catalog";
+import { useFoodCatalog } from "@/components/SiteData";
 
 export type CartLine = {
   /** Unique per item + variant, so a shirt in M and L are separate lines. */
@@ -56,7 +57,8 @@ function readStoredLines(): CartLine[] {
     const restored = parsed.flatMap((entry): CartLine[] => {
       if (typeof entry !== "object" || entry === null) return [];
       const { itemId, variant, qty, note } = entry as Record<string, unknown>;
-      if (typeof itemId !== "string" || !getCatalogEntry(itemId)) return [];
+      // Prices are checked against the live menu when the cart renders.
+      if (typeof itemId !== "string" || itemId.length > 80) return [];
       if (typeof qty !== "number" || !Number.isFinite(qty)) return [];
       const size = typeof variant === "string" ? variant : undefined;
       // Stock may have changed since this cart was saved.
@@ -130,6 +132,7 @@ type CartContextValue = {
 const CartContext = createContext<CartContextValue | null>(null);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
+  const food = useFoodCatalog();
   const currentLines = useSyncExternalStore(
     subscribe,
     getSnapshot,
@@ -141,7 +144,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const closeDrawer = useCallback(() => setDrawerOpen(false), []);
 
   const add = useCallback((itemId: string, variant?: string) => {
-    if (!getCatalogEntry(itemId)) return;
+    if (!getCatalogEntry(itemId, food)) return;
     const ceiling = qtyCeiling(itemId, variant);
     if (ceiling < 1) return;
 
@@ -157,7 +160,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         : [...lines, { lineId, itemId, variant, qty: 1, note: "" }]
     );
     setDrawerOpen(true);
-  }, []);
+  }, [food]);
 
   const setQty = useCallback((lineId: string, qty: number) => {
     const target = lines.find((line) => line.lineId === lineId);
@@ -189,7 +192,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const value = useMemo<CartContextValue>(() => {
     const count = currentLines.reduce((sum, line) => sum + line.qty, 0);
     const subtotalCents = currentLines.reduce((sum, line) => {
-      const entry = getCatalogEntry(line.itemId);
+      const entry = getCatalogEntry(line.itemId, food);
       return entry ? sum + entry.priceCents * line.qty : sum;
     }, 0);
     const taxCents = Math.round(subtotalCents * TAX_RATE);
@@ -215,6 +218,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     };
   }, [
     currentLines,
+    food,
     drawerOpen,
     add,
     setQty,

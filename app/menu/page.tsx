@@ -2,7 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "./page.module.css";
 import { AddToCart } from "@/components/AddToCart";
-import { MENU, formatItemPrice, formatPrice, type MenuItem } from "@/lib/menu";
+import { formatItemPrice, formatPrice } from "@/lib/menu";
+import type { MenuItemDoc, MenuSectionDoc } from "@/lib/content/types";
+import { getBarConfig, getMenu, publicSections } from "@/lib/server/content";
+import { facts } from "@/lib/server/facts";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -13,7 +16,8 @@ export const metadata = pageMetadata({
   shareTitle: "The Seadrift menu: wings, burgers and bar food till 1AM",
 });
 
-const jsonLd = {
+function jsonLd(MENU: MenuSectionDoc[]) {
+  return {
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -53,7 +57,8 @@ const jsonLd = {
       },
     },
   ],
-};
+  };
+}
 
 const WING_FLAVORS = [
   "Mild",
@@ -67,9 +72,11 @@ const WING_FLAVORS = [
   "Garlic Parm",
 ];
 
-function MenuItemRow({ item }: { item: MenuItem }) {
+function MenuItemRow({ item }: { item: MenuItemDoc }) {
   return (
-    <div className={`${styles.item}${item.hot ? ` ${styles.itemHot}` : ""}`}>
+    <div
+      className={`${styles.item}${item.hot && !item.soldOut ? ` ${styles.itemHot}` : ""}${item.soldOut ? ` ${styles.itemOut}` : ""}`}
+    >
       <div className={styles.top}>
         <h3>{item.name}</h3>
         <span className={styles.dots} />
@@ -82,19 +89,29 @@ function MenuItemRow({ item }: { item: MenuItem }) {
         </span>
       )}
       <div>
-        <AddToCart itemId={item.id} name={item.name} />
+        {item.soldOut ? (
+          <span className={styles.outTag}>Sold out today</span>
+        ) : (
+          <AddToCart itemId={item.id} name={item.name} />
+        )}
       </div>
     </div>
   );
 }
 
+const DAY_PLURAL = ["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"];
+
 export default function MenuPage() {
+  const MENU = publicSections(getMenu());
+  const { PHONE, TEL, HOURS } = facts();
+  const cfg = getBarConfig();
+  const foodDays = cfg.week.filter((entry) => entry.special && entry.allDay && cfg.kitchenCloses === entry.special.to);
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          __html: JSON.stringify(jsonLd(MENU)).replace(/</g, "\\u003c"),
         }}
       />
 
@@ -123,16 +140,18 @@ export default function MenuPage() {
         <div className={styles.servedbar}>
           <div className="wrap">
             <span>
-              <b>Full Menu</b> 11AM – 1AM Daily
+              <b>Full Menu</b> {HOURS.kitchen} Daily
             </span>
             <span>
-              <b>Fried Only</b> 1AM – 2AM
+              <b>Fried Only</b> {HOURS.lateKitchen}
             </span>
+            {foodDays.map((entry) => (
+              <span key={entry.day}>
+                <b>{DAY_PLURAL[entry.day]}</b> {entry.allDay?.title}
+              </span>
+            ))}
             <span>
-              <b>Fridays</b> Fish N Chips $12.95
-            </span>
-            <span>
-              <b>Tuesdays</b> Taco Tuesday
+              <b>Soup of the Day</b> $7.95 · add grilled cheese $2
             </span>
           </div>
         </div>
@@ -179,12 +198,13 @@ export default function MenuPage() {
           <div className="wrap">
             <h2>Kitchen&apos;s On Till 1AM</h2>
             <p>
-              Call ahead for pickup, or just come sit down. We&apos;re on A1A
+              Call ahead for pickup, or just come sit down. Full menu till 1AM and
+              fried food till 2AM. We&apos;re on A1A
               in Ormond by the Sea, open every day from 11AM to 2AM.
             </p>
             <div className={styles.acts}>
-              <a className="btn btn-brand" href="tel:+13863339786">
-                Call 386-333-9786
+              <a className="btn btn-brand" href={TEL}>
+                Call {PHONE}
               </a>
               <Link className={`btn btn-ghost ${styles.ctaGhost}`} href="/events">
                 See What&apos;s On

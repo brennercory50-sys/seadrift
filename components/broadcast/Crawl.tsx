@@ -1,17 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import { DAY_SHORT, WEEK } from "@/lib/schedule";
+import { DAY_SHORT, type BarConfig } from "@/lib/schedule";
+import { useBarConfig } from "@/components/SiteData";
 import styles from "./broadcast.module.css";
 
-const ITEMS = [
-  { tag: "DAILY", text: "Happy hour 11AM – 7PM · $5 drafts" },
-  ...WEEK.flatMap((entry) =>
-    entry.ticker ? [{ tag: DAY_SHORT[entry.day], text: entry.ticker }] : [],
-  ),
-];
+function itemsFor(cfg: BarConfig) {
+  const deal = cfg.happyHourDeal ? ` · ${cfg.happyHourDeal}` : "";
+  return [
+    { tag: "DAILY", text: `Happy hour ${cfg.labels.happyHour}${deal}` },
+    ...cfg.week.flatMap((entry) =>
+      entry.ticker ? [{ tag: DAY_SHORT[entry.day], text: entry.ticker }] : [],
+    ),
+  ];
+}
 
 function Items({ hidden }: { hidden?: boolean }) {
+  const ITEMS = itemsFor(useBarConfig());
   return (
     <ul className={styles.crawlList} aria-hidden={hidden || undefined}>
       {/* Twice per list, so one list is always wider than the screen. */}

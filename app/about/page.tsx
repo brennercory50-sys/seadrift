@@ -8,18 +8,8 @@ import { PageHero } from "@/components/broadcast/PageHero";
 import { PartyBand } from "@/components/broadcast/PartyBand";
 import { SectionHead } from "@/components/broadcast/SectionHead";
 import { fontVariables } from "@/components/broadcast/fonts";
-import {
-  ADDRESS,
-  DIRECTIONS_URL,
-  EMAIL,
-  FACEBOOK_URL,
-  HAPPY_HOUR,
-  HOURS,
-  INSTAGRAM_URL,
-  PHONE,
-  SCREENS,
-  TEL,
-} from "@/lib/business";
+import { SCREENS } from "@/lib/business";
+import { facts } from "@/lib/server/facts";
 import {
   breadcrumbNode,
   businessNode,
@@ -29,7 +19,7 @@ import {
   websiteNode,
   type Crumb,
 } from "@/lib/seo";
-import { BARTENDERS } from "@/lib/staff";
+import { Lineup } from "@/components/broadcast/Lineup";
 import beach from "@/public/photos/beach.jpg";
 import storefront from "@/public/seadrift-exterior.jpg";
 
@@ -73,23 +63,26 @@ const VALUES = [
   },
 ];
 
-const jsonLd = graph([
-  businessNode,
-  websiteNode,
-  webPageNode({
-    path: PATH,
-    name: TITLE,
-    description: DESCRIPTION,
-    type: "AboutPage",
-    image: "/seadrift-exterior.jpg",
-  }),
-  breadcrumbNode(PATH, CRUMBS),
-]);
+function jsonLd() {
+  return graph([
+    businessNode(),
+    websiteNode,
+    webPageNode({
+      path: PATH,
+      name: TITLE,
+      description: DESCRIPTION,
+      type: "AboutPage",
+      image: "/seadrift-exterior.jpg",
+    }),
+    breadcrumbNode(PATH, CRUMBS),
+  ]);
+}
 
 export default function AboutPage() {
+  const { ADDRESS, DIRECTIONS_URL, EMAIL, FACEBOOK_URL, HAPPY_HOUR, HOURS, INSTAGRAM_URL, PHONE, TEL } = facts();
   return (
     <>
-      <JsonLd data={jsonLd} />
+      <JsonLd data={jsonLd()} />
       <main id="main" className={`${styles.home} ${fontVariables}`}>
         <PageHero
           crumbs={CRUMBS}
@@ -182,18 +175,7 @@ export default function AboutPage() {
             <SectionHead id="crew-title" kick="The crew" title="Behind the" accent="bar">
               <p>The bartenders who keep Seadrift running.</p>
             </SectionHead>
-            <ul className={styles.lineup}>
-              {BARTENDERS.map((person) => (
-                <li className={styles.player} key={person.id}>
-                  <span className={styles.big} aria-hidden="true">
-                    {person.name.charAt(0)}
-                  </span>
-                  <span className={styles.pos}>Bartender</span>
-                  <h3>{person.name}</h3>
-                  <p>{person.role ?? "Behind the bar"}</p>
-                </li>
-              ))}
-            </ul>
+            <Lineup />
           </div>
         </section>
 
