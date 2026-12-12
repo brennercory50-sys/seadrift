@@ -2271,3 +2271,142 @@
     rotate: none;
   }
 }
+
+/* ==============================================================
+   Mockup match: drop the TV-broadcast shapes for the coastal look
+   ============================================================== */
+
+/* Buttons: rounded, glowing, with an arrow; white ones are outlined. */
+.btn {
+  clip-path: none;
+  border-radius: 6px;
+}
+
+.btn::after {
+  content: "›";
+  font-size: 1.3em;
+  line-height: 0;
+  translate: 0 -0.04em;
+  transition: translate 0.2s ease;
+}
+
+.btn:hover::after {
+  translate: 4px -0.04em;
+}
+
+.btnTeal {
+  box-shadow: 0 0 24px rgba(0, 229, 223, 0.35);
+}
+
+.btnWhite {
+  background: rgba(3, 11, 16, 0.35);
+  color: var(--paper);
+  box-shadow: inset 0 0 0 1.5px var(--paper);
+}
+
+.btnWhite:hover {
+  background: rgba(248, 250, 252, 0.12);
+}
+
+/* Section labels: spaced text between thin lines, not a teal tab. */
+.kick {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0;
+  background: none;
+  color: var(--teal);
+  clip-path: none;
+  letter-spacing: 0.32em;
+}
+
+.kick::before {
+  content: "";
+  width: 40px;
+  height: 1px;
+  background: var(--teal);
+}
+
+.head h2,
+.party h2 {
+  transform: none;
+  font-style: italic;
+}
+
+.head h2 em {
+  font-style: italic;
+  text-shadow: 0 0 26px rgba(0, 229, 223, 0.35);
+}
+
+/* Sections sit on the ocean, each opening with a soft wave line and a
+   turquoise glow, instead of flat black slabs. */
+.section {
+  position: relative;
+  padding-top: 110px;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(0, 229, 223, 0.1), transparent 70%),
+    linear-gradient(180deg, rgba(3, 11, 16, 0.55), rgba(6, 27, 36, 0.35));
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 22 C 180 2 360 2 540 20 S 900 40 1080 20 S 1360 4 1440 18' fill='none' stroke='%2300e5df' stroke-opacity='.45' stroke-width='1.5'/%3E%3Cpath d='M0 30 C 200 12 380 14 560 28 S 920 42 1100 28 S 1370 14 1440 26' fill='none' stroke='%2300e5df' stroke-opacity='.18' stroke-width='1'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+/* Hero fades into the ocean below instead of ending in a hard edge. */
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 140px;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent, rgba(3, 11, 16, 0.95));
+  pointer-events: none;
+}
+
+/* Closing banner: sunset beach photo, script title, like "Join us at Seadrift". */
+.party {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(3, 11, 16, 0.9), rgba(3, 11, 16, 0.45) 50%, rgba(3, 11, 16, 0.85)),
+    url("/photos/beach.jpg") center 60% / cover no-repeat;
+  color: var(--paper);
+  border-top: 1px solid var(--rule);
+}
+
+.party h2 {
+  font: 400 clamp(44px, 6vw, 80px)/1.05 var(--fa);
+  text-transform: none;
+  color: var(--paper);
+  text-shadow: 0 0 30px rgba(0, 229, 223, 0.35), 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.party p {
+  color: #d8e6ea;
+}
+
+/* Fan favorites and other panels get the same rounded, glowing frame as the photo cards. */
+.food,
+.dayCard {
+  border-radius: 10px;
+}
+
+.food {
+  border: 1px solid var(--rule);
+  background: linear-gradient(180deg, rgba(10, 39, 49, 0.92), rgba(3, 11, 16, 0.92));
+  transition: transform 0.25s ease, border-color 0.2s ease, box-shadow 0.25s ease;
+}
+
+.food:hover {
+  transform: translateY(-5px);
+  border-color: var(--teal);
+  box-shadow: 0 0 26px rgba(0, 229, 223, 0.25);
+}
