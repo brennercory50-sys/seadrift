@@ -72,8 +72,22 @@ export type GamesBoard = {
   failed: LeagueKey[];
 };
 
-/** SCOREBOARD_FEED_URL points this at a test feed; leave it unset in production. */
-const FEED = process.env.SCOREBOARD_FEED_URL ?? "https://site.api.espn.com/apis/site/v2/sports";
+/**
+ * Feed addresses, tried in order. SCOREBOARD_FEED_URL (one address, or
+ * several separated by commas) points this at a test feed; leave it unset in
+ * production. ESPN serves the same scoreboard from
+ * two hosts, and one can refuse a server that the other still answers.
+ */
+const FEEDS: readonly string[] = process.env.SCOREBOARD_FEED_URL
+  ? process.env.SCOREBOARD_FEED_URL.split(",").map((url) => url.trim())
+  : [
+      "https://site.api.espn.com/apis/site/v2/sports",
+      "https://site.web.api.espn.com/apis/site/v2/sports",
+    ];
+/** No custom User-Agent: ESPN refuses ones that look like a bot or carry a web address. */
+const HEADERS = { Accept: "application/json" };
+/** The feed that answered last time goes first next time. */
+let preferred = 0;
 const ZONE = "America/New_York";
 /** Before 5AM it's still last night at the bar (open till 2AM). */
 const DAY_ROLLOVER_HOUR = 5;
@@ -232,17 +246,35 @@ function readGame(raw: unknown, league: League): Game | undefined {
 }
 
 async function fetchLeague(league: League, day: string): Promise<Game[]> {
-  const url = `${FEED}/${league.path}/scoreboard?dates=${day.replaceAll("-", "")}`;
-  const response = await fetch(url, {
-    next: { revalidate: 60 },
-    signal: AbortSignal.timeout(TIMEOUT_MS),
-  });
-  if (!response.ok) throw new Error(`${league.key} scoreboard answered ${response.status}`);
+  const problems: string[] = [];
+  // Read once: other leagues update `preferred` while this one is still trying.
+  const first = preferred;
+  for (let step = 0; step < FEEDS.length; step++) {
+    const index = (first + step) % FEEDS.length;
+    const base = FEEDS[index];
+    try {
+      const response = await fetch(`${base}/${league.path}/scoreboard?dates=${day.replaceAll("-", "")}`, {
+        headers: HEADERS,
+        next: { revalidate: 60 },
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      });
+      if (!response.ok) throw new Error(`answered ${response.status}`);
+      const body = asObj(await response.json());
+      preferred = index;
+      return asArr(body?.events)
+        .map((event) => readGame(event, league))
+        .filter((game): game is Game => game !== undefined);
+    } catch (error) {
+      const host = base.replace(/^https?:\/\//, "").split("/")[0];
+      problems.push(`${host} ${error instanceof Error ? error.message : "failed"}`);
+    }
+  }
+  throw new Error(problems.join("; "));
+}
 
-  const body = asObj(await response.json());
-  return asArr(body?.events)
-    .map((event) => readGame(event, league))
-    .filter((game): game is Game => game !== undefined);
+/** True when nothing came back and at least one league failed, so there is nothing honest to show. */
+export function feedIsDown(board: GamesBoard): boolean {
+  return board.games.length === 0 && board.failed.length > 0;
 }
 
 /* ---------- order ---------- */
@@ -271,13 +303,16 @@ export async function getGamesBoard(now: Date = new Date(), only?: readonly Leag
 
   const games: Game[] = [];
   const failed: LeagueKey[] = [];
+  let why = "";
   results.forEach((result, index) => {
     if (result.status === "fulfilled") games.push(...result.value);
     else {
       failed.push(leagues[index].key);
-      console.error(`[games] ${result.reason instanceof Error ? result.reason.message : result.reason}`);
+      why ||= result.reason instanceof Error ? result.reason.message : String(result.reason);
     }
   });
+  // One line per refresh, not one per league.
+  if (failed.length > 0) console.error(`[games] no answer for ${failed.join(", ")}: ${why}`);
 
   return { day, updatedAt: now.toISOString(), games: games.sort(compareGames), failed };
 }
