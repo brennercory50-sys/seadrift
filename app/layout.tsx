@@ -7,6 +7,57 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { MobileDock } from "@/components/MobileDock";
 import { CartProvider } from "@/components/CartProvider";
 import { CartDrawer } from "@/components/CartDrawer";
+import { AnnouncementBar } from "@/components/AnnouncementBar";
+import { PublicOnly } from "@/components/PublicOnly";
+import { SiteDataProvider, type SiteData } from "@/components/SiteData";
+import type { FoodCatalog } from "@/lib/catalog";
+import {
+  activeAnnouncement,
+  getBarConfig,
+  getMenu,
+  getSettings,
+  getStaff,
+  publicSections,
+  tonightOn,
+} from "@/lib/server/content";
+import { facts } from "@/lib/server/facts";
+
+/*
+ * Every page reads the owner's content, and the content can change at
+ * any time from the dashboard. Pages are rebuilt within a minute, or
+ * straight away when the owner saves (see refreshSite).
+ */
+export const revalidate = 60;
+
+function siteData(): SiteData {
+  const settings = getSettings();
+  const f = facts();
+  const food: FoodCatalog = {};
+  for (const section of publicSections(getMenu())) {
+    for (const item of section.items) {
+      if (item.soldOut) continue;
+      food[item.id] = { name: item.name, priceCents: item.priceCents, variablePrice: item.variablePrice };
+    }
+  }
+  return {
+    config: getBarConfig(),
+    settings: {
+      phone: f.PHONE,
+      tel: f.TEL,
+      street: f.ADDRESS.street,
+      cityLine: `${f.ADDRESS.city}, ${f.ADDRESS.region} ${f.ADDRESS.postalCode}`,
+      directionsUrl: f.DIRECTIONS_URL,
+      facebookUrl: f.FACEBOOK_URL,
+      instagramUrl: f.INSTAGRAM_URL,
+      orderOnlineUrl: settings.orderOnlineUrl,
+      showBartendersTonight: settings.showBartendersTonight,
+    },
+    announcement: activeAnnouncement(settings),
+    tonight: tonightOn(),
+    staffNames: Object.fromEntries(getStaff().map((member) => [member.id, member.name])),
+    food,
+  };
+}
 
 const barlow = Barlow({
   variable: "--font-barlow",
@@ -51,17 +102,24 @@ export default function RootLayout({
       className={`${barlow.variable} ${oswald.variable} ${permanentMarker.variable}`}
     >
       <body>
-        <CartProvider>
-          <a className="skip" href="#main">
-            Skip to main content
-          </a>
-          <PageBackdrop />
-          <SiteHeader />
-          {children}
-          <SiteFooter />
-          <MobileDock />
-          <CartDrawer />
-        </CartProvider>
+        <SiteDataProvider value={siteData()}>
+          <CartProvider>
+            <a className="skip" href="#main">
+              Skip to main content
+            </a>
+            <PublicOnly>
+              <PageBackdrop />
+              <AnnouncementBar />
+              <SiteHeader />
+            </PublicOnly>
+            {children}
+            <PublicOnly>
+              <SiteFooter />
+              <MobileDock />
+              <CartDrawer />
+            </PublicOnly>
+          </CartProvider>
+        </SiteDataProvider>
       </body>
     </html>
   );

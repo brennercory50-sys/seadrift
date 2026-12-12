@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCart } from "@/components/CartProvider";
 import { formatPrice } from "@/lib/menu";
 import { getCatalogEntry } from "@/lib/catalog";
+import { useFoodCatalog } from "@/components/SiteData";
 import styles from "./page.module.css";
 
 const PICKUP_TIMES = [
@@ -16,6 +17,7 @@ const PICKUP_TIMES = [
 ];
 
 export function OrderClient() {
+  const food = useFoodCatalog();
   const { lines, count, subtotalCents, taxCents, totalCents, setQty, remove } =
     useCart();
 
@@ -49,7 +51,7 @@ export function OrderClient() {
               </h2>
               <ul>
                 {lines.map((line) => {
-                  const item = getCatalogEntry(line.itemId);
+                  const item = getCatalogEntry(line.itemId, food);
                   if (!item) return null;
                   return (
                     <li className={styles.line} key={line.lineId}>

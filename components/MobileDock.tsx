@@ -2,20 +2,21 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { DIRECTIONS_URL } from "@/lib/business";
+import { useSiteData } from "./SiteData";
 
 export function MobileDock() {
   const pathname = usePathname();
   const isMenu = pathname === "/menu";
+  const { settings } = useSiteData();
 
   return (
     <div className="dock">
       {isMenu ? (
         <>
-          <a className="btn btn-brand btn-sm" href="tel:+13863339786">
+          <a className="btn btn-brand btn-sm" href={settings.tel}>
             Call To Order
           </a>
-          <a className="btn btn-ghost btn-sm" href={DIRECTIONS_URL}>
+          <a className="btn btn-ghost btn-sm" href={settings.directionsUrl}>
             Directions
           </a>
         </>
@@ -24,7 +25,7 @@ export function MobileDock() {
           <Link className="btn btn-brand btn-sm" href="/menu">
             View Menu
           </Link>
-          <a className="btn btn-ghost btn-sm" href="tel:+13863339786">
+          <a className="btn btn-ghost btn-sm" href={settings.tel}>
             Call
           </a>
         </>

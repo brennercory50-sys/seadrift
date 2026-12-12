@@ -9,9 +9,11 @@ import { PageHero } from "@/components/broadcast/PageHero";
 import { PartyBand } from "@/components/broadcast/PartyBand";
 import { SectionHead } from "@/components/broadcast/SectionHead";
 import { fontVariables } from "@/components/broadcast/fonts";
-import { HAPPY_HOUR, HOURS, PHONE, SCREENS, TEL } from "@/lib/business";
+import { SCREENS } from "@/lib/business";
+import { facts } from "@/lib/server/facts";
 import { getGamesBoard } from "@/lib/games";
-import { formatPrice, getMenuItem, type MenuItem } from "@/lib/menu";
+import { formatPrice } from "@/lib/menu";
+import { featuredItems } from "@/lib/server/content";
 import {
   breadcrumbNode,
   businessNode,
@@ -69,9 +71,6 @@ const FAQS: FaqItem[] = [
 ];
 
 const FOOD_IDS = ["touchdown-wings", "seadrift-sampler", "firecracker-shrimp", "meat-lovers-pizza"];
-const FOOD = FOOD_IDS.map((id) => getMenuItem(id)).filter(
-  (item): item is MenuItem => item !== undefined,
-);
 
 const EXTRAS = [
   {
@@ -96,25 +95,29 @@ const EXTRAS = [
   },
 ];
 
-const jsonLd = graph([
-  businessNode,
-  websiteNode,
-  webPageNode({
-    path: PATH,
-    name: TITLE,
-    description: DESCRIPTION,
-    faqs: FAQS,
-    image: "/photos/main-room.jpg",
-  }),
-  breadcrumbNode(PATH, CRUMBS),
-]);
+function jsonLd() {
+  return graph([
+    businessNode(),
+    websiteNode,
+    webPageNode({
+      path: PATH,
+      name: TITLE,
+      description: DESCRIPTION,
+      faqs: FAQS,
+      image: "/photos/main-room.jpg",
+    }),
+    breadcrumbNode(PATH, CRUMBS),
+  ]);
+}
 
 export default async function GameDayPage() {
+  const { HAPPY_HOUR, HOURS, PHONE, TEL } = facts();
+  const FOOD = featuredItems(FOOD_IDS);
   const games = await getGamesBoard();
 
   return (
     <>
-      <JsonLd data={jsonLd} />
+      <JsonLd data={jsonLd()} />
       <main id="main" className={`${styles.home} ${fontVariables}`}>
         <PageHero
           crumbs={CRUMBS}

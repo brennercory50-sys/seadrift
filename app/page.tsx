@@ -12,9 +12,10 @@ import { RunOfShow } from "@/components/broadcast/RunOfShow";
 import { SectionHead } from "@/components/broadcast/SectionHead";
 import { WeekGuide } from "@/components/broadcast/WeekGuide";
 import { fontVariables } from "@/components/broadcast/fonts";
-import { DIRECTIONS_URL, PHONE, TEL } from "@/lib/business";
+import { facts } from "@/lib/server/facts";
 import { getGamesBoard } from "@/lib/games";
-import { formatPrice, getMenuItem, type MenuItem } from "@/lib/menu";
+import { formatPrice } from "@/lib/menu";
+import { featuredItems } from "@/lib/server/content";
 import {
   businessNode,
   eventNodes,
@@ -23,7 +24,7 @@ import {
   webPageNode,
   websiteNode,
 } from "@/lib/seo";
-import { BARTENDERS } from "@/lib/staff";
+import { Lineup } from "@/components/broadcast/Lineup";
 import aerial from "@/public/photos/aerial.jpg";
 import bar from "@/public/photos/bar.jpg";
 import beach from "@/public/photos/beach.jpg";
@@ -42,12 +43,14 @@ export const metadata = pageMetadata({
   shareTitle: "Seadrift Sports Bar & Grill | Ormond Beach, FL",
 });
 
-const jsonLd = graph([
-  businessNode,
-  websiteNode,
-  webPageNode({ path: "/", name: TITLE, description: DESCRIPTION, image: "/hero-poster.jpg" }),
-  ...eventNodes,
-]);
+function jsonLd() {
+  return graph([
+    businessNode(),
+    websiteNode,
+    webPageNode({ path: "/", name: TITLE, description: DESCRIPTION, image: "/hero-poster.jpg" }),
+    ...eventNodes(),
+  ]);
+}
 
 const FEEDS = [
   { photo: mainRoom, cam: "Cam 1 · Main room", title: "42 screens", note: "Every NFL & college game", position: "center 30%" },
@@ -58,9 +61,6 @@ const FEEDS = [
 ];
 
 const FAVORITE_IDS = ["touchdown-wings", "seadrift-sampler", "gator-bites", "swiss-burger"];
-const FAVORITES = FAVORITE_IDS.map((id) => getMenuItem(id)).filter(
-  (item): item is MenuItem => item !== undefined,
-);
 
 const FACTS = [
   {
@@ -108,11 +108,13 @@ const FACTS = [
 ];
 
 export default async function Home() {
+  const { DIRECTIONS_URL, PHONE, TEL } = facts();
+  const FAVORITES = featuredItems(FAVORITE_IDS);
   const games = await getGamesBoard();
 
   return (
     <>
-      <JsonLd data={jsonLd} />
+      <JsonLd data={jsonLd()} />
 
       <main id="main" className={`${styles.home} ${fontVariables}`}>
         <section className={styles.hero} aria-labelledby="hero-title">
@@ -230,18 +232,7 @@ export default async function Home() {
             <SectionHead kick="The crew" title="Starting" accent="lineup">
               <p>The bartenders running the show at Seadrift.</p>
             </SectionHead>
-            <ul className={styles.lineup}>
-              {BARTENDERS.map((person) => (
-                <li className={styles.player} key={person.id}>
-                  <span className={styles.big} aria-hidden="true">
-                    {person.name.charAt(0)}
-                  </span>
-                  <span className={styles.pos}>Bartender</span>
-                  <h3>{person.name}</h3>
-                  <p>{person.role ?? "Behind the bar"}</p>
-                </li>
-              ))}
-            </ul>
+            <Lineup />
           </div>
         </section>
 

@@ -872,6 +872,20 @@
   position: relative;
 }
 
+/* A bartender's photo (dashboard → Bartenders), shaded so the name reads. */
+.playerPhoto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.player[data-photo]::before {
+  z-index: 0;
+  background: linear-gradient(0deg, rgba(7, 8, 8, 0.92) 0%, rgba(7, 8, 8, 0.45) 55%, rgba(7, 8, 8, 0.1) 100%);
+}
+
 .pos {
   font: 800 14px/1 var(--fd);
   letter-spacing: 0.2em;
@@ -1226,6 +1240,12 @@
 
 .party h2 {
   margin: 0;
+}
+
+.partyActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .party p {

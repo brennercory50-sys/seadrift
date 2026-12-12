@@ -1,7 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./page.module.css";
-import { DRINKS, formatDrinkPrice } from "@/lib/drinks";
+import { formatDrinkPrice } from "@/lib/drinks";
+import type { MenuSectionDoc } from "@/lib/content/types";
+import { getBarConfig, getDrinks, publicSections } from "@/lib/server/content";
+import { facts } from "@/lib/server/facts";
+import { weeklyShow } from "@/lib/schedule";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -12,7 +16,8 @@ export const metadata = pageMetadata({
   shareTitle: "Drinks at Seadrift: draft beer, cocktails and shots",
 });
 
-const jsonLd = {
+function jsonLd(DRINKS: MenuSectionDoc[]) {
+  return {
   "@context": "https://schema.org",
   "@type": "Menu",
   "@id": "https://www.seadriftobs.com/drinks#drinks",
@@ -33,15 +38,23 @@ const jsonLd = {
       },
     })),
   })),
-};
+  };
+}
+
+const DAY_PLURAL = ["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"];
 
 export default function DrinksPage() {
+  const DRINKS = publicSections(getDrinks());
+  const { PHONE, TEL, HOURS } = facts();
+  const cfg = getBarConfig();
+  const poolDays = cfg.week.filter((entry) => entry.freePool).map((entry) => DAY_PLURAL[entry.day]);
+  const show = weeklyShow(cfg);
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          __html: JSON.stringify(jsonLd(DRINKS)).replace(/</g, "\\u003c"),
         }}
       />
 
@@ -70,16 +83,18 @@ export default function DrinksPage() {
         <div className={styles.servedbar}>
           <div className="wrap">
             <span>
-              <b>Open Daily</b> 11AM – 2AM
+              <b>Open Daily</b> {HOURS.open}
             </span>
-            <span>
-              <b>Free Pool</b>{" "}
-              Mondays &amp; Thursdays
-            </span>
-            <span>
-              <b>Karaoke</b>{" "}
-              Sundays &amp; Thursdays 9PM
-            </span>
+            {poolDays.length > 0 && (
+              <span>
+                <b>Free Pool</b> {poolDays.join(" & ")}
+              </span>
+            )}
+            {show && (
+              <span>
+                <b>{show.title}</b> {show.days} {show.time.split(" – ")[0]}
+              </span>
+            )}
           </div>
         </div>
 
@@ -103,7 +118,7 @@ export default function DrinksPage() {
               <div className={styles.items}>
                 {section.items.map((item) => (
                   <div
-                    className={`${styles.item}${item.hot ? ` ${styles.itemHot}` : ""}`}
+                    className={`${styles.item}${item.hot && !item.soldOut ? ` ${styles.itemHot}` : ""}${item.soldOut ? ` ${styles.itemOut}` : ""}`}
                     key={item.id}
                   >
                     <div className={styles.top}>
@@ -114,6 +129,7 @@ export default function DrinksPage() {
                       </span>
                     </div>
                     {item.desc && <p>{item.desc}</p>}
+                    {item.soldOut && <span className={styles.outTag}>Out right now</span>}
                   </div>
                 ))}
               </div>
@@ -133,8 +149,8 @@ export default function DrinksPage() {
               <Link className="btn btn-brand" href="/menu">
                 Food Menu
               </Link>
-              <a className={`btn btn-ghost ${styles.ctaGhost}`} href="tel:+13863339786">
-                Call 386-333-9786
+              <a className={`btn btn-ghost ${styles.ctaGhost}`} href={TEL}>
+                Call {PHONE}
               </a>
             </div>
           </div>

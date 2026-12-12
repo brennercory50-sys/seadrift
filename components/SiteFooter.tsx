@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { STUDIO_URL } from "@/lib/links";
+import { facts } from "@/lib/server/facts";
 import logo from "@/public/brand/seadrift-logo-on-dark.png";
 
 export function SiteFooter() {
+  const f = facts();
   return (
     <footer id="contact">
       <div className="wrap">
@@ -57,6 +59,9 @@ export function SiteFooter() {
               <li>
                 <Link href="/sports-bar-ormond-beach">Sports Bar in Ormond Beach</Link>
               </li>
+              <li>
+                <Link href="/contact">Contact &amp; Parties</Link>
+              </li>
             </ul>
           </div>
 
@@ -68,22 +73,22 @@ export function SiteFooter() {
                   <path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" />
                 </svg>
                 <span>
-                  1368 Ocean Shore Blvd
+                  {f.ADDRESS.street}
                   <br />
-                  Ormond Beach, FL 32176
+                  {f.ADDRESS.city}, {f.ADDRESS.region} {f.ADDRESS.postalCode}
                 </span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z" />
                 </svg>
-                <a href="tel:+13863339786">(386) 333-9786</a>
+                <a href={f.TEL}>{f.PHONE}</a>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
                 </svg>
-                <a href="mailto:seadriftobs@gmail.com">seadriftobs@gmail.com</a>
+                <a href={`mailto:${f.EMAIL}`}>{f.EMAIL}</a>
               </li>
             </ul>
           </div>
@@ -93,7 +98,7 @@ export function SiteFooter() {
             <div style={{ display: "flex", gap: ".6rem" }}>
               <a
                 className="soc"
-                href="https://www.facebook.com/seadriftsportsbarandgrill/"
+                href={f.FACEBOOK_URL}
                 aria-label="Facebook"
               >
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -102,7 +107,7 @@ export function SiteFooter() {
               </a>
               <a
                 className="soc"
-                href="https://www.instagram.com/seadrift_obs/"
+                href={f.INSTAGRAM_URL}
                 aria-label="Instagram"
               >
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -115,7 +120,7 @@ export function SiteFooter() {
           <iframe
             className="fmap"
             title="Map to Seadrift Sports Bar and Grill"
-            src="https://www.google.com/maps?q=1368+Ocean+Shore+Blvd,+Ormond+Beach,+FL+32176&output=embed"
+            src={f.MAP_EMBED_URL}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
           />

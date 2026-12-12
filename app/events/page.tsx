@@ -10,7 +10,8 @@ import { PartyBand } from "@/components/broadcast/PartyBand";
 import { SectionHead } from "@/components/broadcast/SectionHead";
 import { WeekGuide } from "@/components/broadcast/WeekGuide";
 import { fontVariables } from "@/components/broadcast/fonts";
-import { DARTBOARDS, PHONE, POOL_TABLES, TEL } from "@/lib/business";
+import { DARTBOARDS, POOL_TABLES } from "@/lib/business";
+import { facts } from "@/lib/server/facts";
 import {
   breadcrumbNode,
   businessNode,
@@ -114,24 +115,27 @@ const NIGHTS = [
   },
 ];
 
-const jsonLd = graph([
-  businessNode,
-  websiteNode,
-  webPageNode({
-    path: PATH,
-    name: TITLE,
-    description: DESCRIPTION,
-    faqs: FAQS,
-    image: "/photos/pool.jpg",
-  }),
-  breadcrumbNode(PATH, CRUMBS),
-  ...eventNodes,
-]);
+function jsonLd() {
+  return graph([
+    businessNode(),
+    websiteNode,
+    webPageNode({
+      path: PATH,
+      name: TITLE,
+      description: DESCRIPTION,
+      faqs: FAQS,
+      image: "/photos/pool.jpg",
+    }),
+    breadcrumbNode(PATH, CRUMBS),
+    ...eventNodes(),
+  ]);
+}
 
 export default function EventsPage() {
+  const { PHONE, TEL } = facts();
   return (
     <>
-      <JsonLd data={jsonLd} />
+      <JsonLd data={jsonLd()} />
       <main id="main" className={`${styles.home} ${fontVariables}`}>
         <PageHero
           crumbs={CRUMBS}

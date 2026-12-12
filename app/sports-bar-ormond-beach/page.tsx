@@ -8,17 +8,8 @@ import { PageHero } from "@/components/broadcast/PageHero";
 import { PartyBand } from "@/components/broadcast/PartyBand";
 import { SectionHead } from "@/components/broadcast/SectionHead";
 import { fontVariables } from "@/components/broadcast/fonts";
-import {
-  ADDRESS,
-  DARTBOARDS,
-  DIRECTIONS_URL,
-  HAPPY_HOUR,
-  HOURS,
-  PHONE,
-  POOL_TABLES,
-  SCREENS,
-  TEL,
-} from "@/lib/business";
+import { DARTBOARDS, POOL_TABLES, SCREENS } from "@/lib/business";
+import { facts, type Facts } from "@/lib/server/facts";
 import {
   breadcrumbNode,
   businessNode,
@@ -79,34 +70,40 @@ const FAQS: FaqItem[] = [
   },
 ];
 
-const GLANCE = [
-  { label: "Address", value: ADDRESS.street },
-  { label: "Open daily", value: HOURS.open },
-  { label: "Full menu", value: HOURS.kitchen },
-  { label: "Happy hour", value: HAPPY_HOUR.daily },
-  { label: "TVs", value: String(SCREENS) },
-  { label: "Pool tables", value: String(POOL_TABLES) },
-  { label: "Dartboards", value: String(DARTBOARDS) },
-  { label: "Inside", value: "Smoke-free" },
-];
+function glance(f: Facts) {
+  const { ADDRESS, HOURS, HAPPY_HOUR } = f;
+  return [
+    { label: "Address", value: ADDRESS.street },
+    { label: "Open daily", value: HOURS.open },
+    { label: "Full menu", value: HOURS.kitchen },
+    { label: "Happy hour", value: HAPPY_HOUR.daily },
+    { label: "TVs", value: String(SCREENS) },
+    { label: "Pool tables", value: String(POOL_TABLES) },
+    { label: "Dartboards", value: String(DARTBOARDS) },
+    { label: "Inside", value: "Smoke-free" },
+  ];
+}
 
-const jsonLd = graph([
-  businessNode,
-  websiteNode,
-  webPageNode({
-    path: PATH,
-    name: TITLE,
-    description: DESCRIPTION,
-    faqs: FAQS,
-    image: "/photos/aerial.jpg",
-  }),
-  breadcrumbNode(PATH, CRUMBS),
-]);
+function jsonLd() {
+  return graph([
+    businessNode(),
+    websiteNode,
+    webPageNode({
+      path: PATH,
+      name: TITLE,
+      description: DESCRIPTION,
+      faqs: FAQS,
+      image: "/photos/aerial.jpg",
+    }),
+    breadcrumbNode(PATH, CRUMBS),
+  ]);
+}
 
 export default function SportsBarPage() {
+  const { ADDRESS, DIRECTIONS_URL, HAPPY_HOUR, HOURS, PHONE, TEL } = facts();
   return (
     <>
-      <JsonLd data={jsonLd} />
+      <JsonLd data={jsonLd()} />
       <main id="main" className={`${styles.home} ${fontVariables}`}>
         <PageHero
           crumbs={CRUMBS}
@@ -194,7 +191,7 @@ export default function SportsBarPage() {
                   <span>Seadrift</span>
                 </div>
                 <dl className={pages.boardRows}>
-                  {GLANCE.map((row) => (
+                  {glance(facts()).map((row) => (
                     <div className={pages.boardRow} key={row.label}>
                       <dt>{row.label}</dt>
                       <dd>{row.value}</dd>

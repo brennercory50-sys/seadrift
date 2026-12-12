@@ -11,8 +11,24 @@ export type CatalogEntry = {
   variablePrice?: boolean;
 };
 
-export function getCatalogEntry(id: string): CatalogEntry | undefined {
-  const item = getMenuItem(id);
+/**
+ * The menu's current prices, from the owner's dashboard. Passed in by
+ * the page so a price change reaches the cart without a redeploy.
+ * Sold-out and hidden items are left out, so they can't be ordered.
+ */
+export type FoodCatalog = Record<
+  string,
+  { name: string; priceCents: number; variablePrice?: boolean }
+>;
+
+export function getCatalogEntry(id: string, food?: FoodCatalog): CatalogEntry | undefined {
+  const fromOwner = food?.[id];
+  if (fromOwner) {
+    return { id, name: fromOwner.name, priceCents: fromOwner.priceCents, kind: "food", variablePrice: fromOwner.variablePrice };
+  }
+  // Before the owner's menu loads (or for an item they've removed),
+  // fall back to the built-in menu only when no catalog was given.
+  const item = food && Object.keys(food).length ? undefined : getMenuItem(id);
   if (item) {
     return {
       id: item.id,

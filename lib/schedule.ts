@@ -1,27 +1,21 @@
 /**
- * Seadrift's hours and weekly program, and the clock maths the homepage
- * runs on. Everything time-based on the homepage reads from here, so a
- * change to the week only has to be made once.
+ * Seadrift's clock maths. The hours and weekly program come from the
+ * owner's dashboard as a BarConfig (lib/content/program.ts); every
+ * function here takes one, so a change in the dashboard reaches the
+ * homepage's banners, timeline and countdown without a code change.
  *
  * Times are "bar minutes": minutes after 11:00 AM on a bar day. A bar
  * day runs from 5:00 AM to 4:59 AM the next morning, so 12–2 AM counts
  * as part of the night before, the way staff and regulars think of it.
  */
 
-export const TIME_ZONE = "America/New_York";
+import { BAR_DAY_START, TIME_ZONE, addDays } from "./content/time";
+import type { BarConfig, Block, DayProgram } from "./content/program";
+import type { Closure, Weekday } from "./content/types";
 
-export type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6; // 0 = Sunday
-
-/** 11:00 AM. */
-export const OPENS = 0;
-/** 1:00 AM: full menu ends, fried food only until close. */
-export const KITCHEN_CLOSES = 840;
-/** 2:00 AM. */
-export const CLOSES = 900;
-/** 7:00 PM: happy hour ends, except on Sunday, when it runs all day. */
-export const HAPPY_HOUR_ENDS = 480;
-/** 5:00 AM: where one bar day hands over to the next. */
-const BAR_DAY_START = -360;
+export { TIME_ZONE };
+export type { BarConfig, Block, DayProgram, Weekday };
+export type { Slot } from "./content/program";
 
 export const DAY_NAMES = [
   "Sunday",
@@ -35,105 +29,21 @@ export const DAY_NAMES = [
 
 export const DAY_SHORT = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"] as const;
 
-export type Slot = { title: string; detail: string };
-
-/** A block on the "run of show" timeline, in bar minutes. */
-export type Block = {
-  label: string;
-  from: number;
-  to: number;
-  /**
-   * The night is known but not the exact set times, so the block is
-   * drawn as an outline and labelled without times.
-   */
-  approximate?: boolean;
-};
-
-export type DayProgram = {
-  day: Weekday;
-  /** The hero's "Tonight at Seadrift" banner: the headline and a second line. */
-  banner: { main: string; side: string };
-  allDay?: Slot;
-  night?: Slot;
-  freePool?: boolean;
-  special?: Block;
-  stage?: Block;
-  /** Short line for the scrolling "This week" ticker. */
-  ticker?: string;
-};
-
-const KARAOKE: Block = { label: "Karaoke 9PM – 1AM", from: 600, to: 840 };
-const LIVE_ENTERTAINMENT: Block = {
-  label: "Live entertainment tonight",
-  from: 600,
-  to: 840,
-  approximate: true,
-};
-
-/** Monday first, the way the week is printed on the schedule. */
-export const WEEK: DayProgram[] = [
-  {
-    day: 1,
-    banner: { main: "Free pool all day", side: "Kitchen till 1AM" },
-    allDay: { title: "Free pool", detail: "All day long" },
-    freePool: true,
-    ticker: "Free pool all day",
-  },
-  {
-    day: 2,
-    banner: { main: "Taco Tuesday", side: "Tacos all day" },
-    allDay: { title: "Taco Tuesday", detail: "Tacos all day" },
-    special: { label: "Taco Tuesday · tacos all day", from: OPENS, to: KITCHEN_CLOSES },
-    ticker: "Taco Tuesday",
-  },
-  { day: 3, banner: { main: "Open 11AM – 2AM", side: "Kitchen till 1AM" } },
-  {
-    day: 4,
-    banner: { main: "Karaoke 9PM – 1AM", side: "Free pool all day" },
-    allDay: { title: "Free pool", detail: "All day long" },
-    night: { title: "Karaoke", detail: "9PM – 1AM" },
-    freePool: true,
-    stage: KARAOKE,
-    ticker: "Karaoke + free pool",
-  },
-  {
-    day: 5,
-    banner: { main: "Live entertainment", side: "Fish Friday $13.95" },
-    allDay: { title: "Fish Friday $13.95", detail: "Fried, grilled or blackened" },
-    night: { title: "Live entertainment", detail: "Dance floor" },
-    special: { label: "Fish Friday · fish & chips $13.95", from: OPENS, to: KITCHEN_CLOSES },
-    stage: LIVE_ENTERTAINMENT,
-    ticker: "Fish Friday $13.95 · live entertainment",
-  },
-  {
-    day: 6,
-    banner: { main: "Live entertainment", side: "Light-up dance floor" },
-    night: { title: "Live entertainment", detail: "Light-up dance floor" },
-    stage: LIVE_ENTERTAINMENT,
-    ticker: "Live entertainment · light-up dance floor",
-  },
-  {
-    day: 0,
-    banner: { main: "Karaoke 9PM – 1AM", side: "Every NFL & college game" },
-    allDay: { title: "NFL & college football", detail: "Happy hour all day" },
-    night: { title: "Karaoke", detail: "9PM – 1AM" },
-    special: { label: "Every NFL & college game", from: OPENS, to: CLOSES },
-    stage: KARAOKE,
-    ticker: "Football · happy hour all day · karaoke",
-  },
-];
-
-/** Happy hour: 11AM – 7PM every day, all day on Sunday. $5 drafts. */
-export function happyHourFor(day: Weekday): Block {
-  return day === 0
-    ? { label: "Happy hour all day · $5 drafts", from: OPENS, to: CLOSES }
-    : { label: "Happy hour till 7PM · $5 drafts", from: OPENS, to: HAPPY_HOUR_ENDS };
+/** Happy hour on a given day, as a timeline block. */
+export function happyHourFor(day: Weekday, cfg: BarConfig): Block {
+  const deal = cfg.happyHourDeal ? ` · ${cfg.happyHourDeal}` : "";
+  return day === 0 && cfg.happyHourAllDaySunday
+    ? { label: `Happy hour all day${deal}`, from: cfg.opens, to: cfg.closes }
+    : { label: `Happy hour till ${cfg.labels.happyHour.split(" – ")[1] ?? ""}${deal}`, from: cfg.opens, to: cfg.happyHourEnds };
 }
 
-export function programFor(day: Weekday): DayProgram {
-  const program = WEEK.find((entry) => entry.day === day);
-  if (!program) throw new Error(`No program for day ${day}`);
-  return program;
+export function programFor(day: Weekday, cfg: BarConfig): DayProgram {
+  return cfg.week.find((entry) => entry.day === day) ?? { day, banner: { main: "", side: "" } };
+}
+
+/** A closure or special-hours note for a bar date, if the owner set one. */
+export function closureFor(date: string, cfg: BarConfig): Closure | undefined {
+  return cfg.closures.find((closure) => closure.date === date);
 }
 
 /** Where the bar's clock is right now. */
@@ -144,6 +54,8 @@ export type BarMoment = {
   minute: number;
   /** Local wall clock, e.g. "Thu 7:14 PM". */
   clock: string;
+  /** The bar day as "YYYY-MM-DD". */
+  date: string;
 };
 
 const SHORT_TO_INDEX: Record<string, Weekday> = {
@@ -158,15 +70,18 @@ const SHORT_TO_INDEX: Record<string, Weekday> = {
 
 const partsFormat = new Intl.DateTimeFormat("en-US", {
   timeZone: TIME_ZONE,
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
   weekday: "short",
   hour: "numeric",
   minute: "2-digit",
   hourCycle: "h23",
 });
 
-export function barMoment(date: Date): BarMoment {
+export function barMoment(at: Date): BarMoment {
   const parts = Object.fromEntries(
-    partsFormat.formatToParts(date).map((part) => [part.type, part.value]),
+    partsFormat.formatToParts(at).map((part) => [part.type, part.value]),
   );
   const calendarDay = SHORT_TO_INDEX[parts.weekday] ?? 0;
   const hour = Number(parts.hour) % 24;
@@ -174,9 +89,11 @@ export function barMoment(date: Date): BarMoment {
 
   let minute = hour * 60 + minuteOfHour - 11 * 60;
   let day = calendarDay;
+  let date = `${parts.year}-${parts.month}-${parts.day}`;
   if (minute < BAR_DAY_START) {
     minute += 24 * 60;
     day = ((calendarDay + 6) % 7) as Weekday;
+    date = addDays(date, -1);
   }
 
   const hour12 = hour % 12 === 0 ? 12 : hour % 12;
@@ -184,24 +101,31 @@ export function barMoment(date: Date): BarMoment {
     hour < 12 ? "AM" : "PM"
   }`;
 
-  return { day, minute, clock };
+  return { day, minute, clock, date };
 }
 
 /**
  * The bar day the page should talk about: today's, or once the bar has
  * closed for the night, the one that opens next.
  */
-export function featuredDay({ day, minute }: BarMoment): Weekday {
-  return minute >= CLOSES ? (((day + 1) % 7) as Weekday) : day;
+export function featuredDay({ day, minute }: BarMoment, cfg: BarConfig): Weekday {
+  return minute >= cfg.closes ? (((day + 1) % 7) as Weekday) : day;
+}
+
+/** The bar date the page should talk about, matching featuredDay. */
+export function featuredDate({ date, minute }: BarMoment, cfg: BarConfig): string {
+  return minute >= cfg.closes ? addDays(date, 1) : date;
 }
 
 /** "Tonight" once the evening is close; "Today" in the morning and after close. */
-export function featuredWord({ minute }: BarMoment): "Today" | "Tonight" {
-  return minute >= 360 && minute < CLOSES ? "Tonight" : "Today";
+export function featuredWord({ minute }: BarMoment, cfg: BarConfig): "Today" | "Tonight" {
+  return minute >= 360 && minute < cfg.closes ? "Tonight" : "Today";
 }
 
-export function isOpen(minute: number): boolean {
-  return minute >= OPENS && minute < CLOSES;
+/** Open right now, allowing for a holiday closure the owner has set. */
+export function isOpen(moment: Pick<BarMoment, "minute" | "date">, cfg: BarConfig): boolean {
+  if (closureFor(moment.date, cfg)?.closed) return false;
+  return moment.minute >= cfg.opens && moment.minute < cfg.closes;
 }
 
 /** "9PM", "1AM", "11:30PM": the wall-clock label for a bar minute. */
@@ -226,8 +150,8 @@ export type NextUp =
   | { kind: "later"; title: string; time: string; inMinutes: number }
   | { kind: "upcoming"; title: string; day: string; time: string };
 
-function timedShow(day: Weekday): Block | undefined {
-  const stage = programFor(day).stage;
+function timedShow(day: Weekday, cfg: BarConfig): Block | undefined {
+  const stage = programFor(day, cfg).stage;
   return stage && !stage.approximate ? stage : undefined;
 }
 
@@ -236,20 +160,21 @@ function showTitle(block: Block): string {
 }
 
 /** The next thing worth counting down to: doors, or the next timed show. */
-export function nextUp({ day, minute }: BarMoment): NextUp | null {
-  if (minute < OPENS) {
-    return { kind: "opening", title: "Doors open", time: "11AM", inMinutes: OPENS - minute };
+export function nextUp({ day, minute, date }: BarMoment, cfg: BarConfig): NextUp | null {
+  const doors = cfg.labels.opens;
+  if (minute < cfg.opens && !closureFor(date, cfg)?.closed) {
+    return { kind: "opening", title: "Doors open", time: doors, inMinutes: cfg.opens - minute };
   }
-  if (minute >= CLOSES) {
+  if (minute >= cfg.closes && !closureFor(addDays(date, 1), cfg)?.closed) {
     return {
       kind: "opening",
       title: "Doors open",
-      time: "11AM",
-      inMinutes: 24 * 60 + OPENS - minute,
+      time: doors,
+      inMinutes: 24 * 60 + cfg.opens - minute,
     };
   }
 
-  const today = timedShow(day);
+  const today = closureFor(date, cfg)?.closed ? undefined : timedShow(day, cfg);
   if (today && minute >= today.from && minute < today.to) {
     return { kind: "live", title: showTitle(today), until: barTimeLabel(today.to) };
   }
@@ -264,7 +189,7 @@ export function nextUp({ day, minute }: BarMoment): NextUp | null {
 
   for (let ahead = 1; ahead <= 7; ahead += 1) {
     const nextDay = ((day + ahead) % 7) as Weekday;
-    const show = timedShow(nextDay);
+    const show = timedShow(nextDay, cfg);
     if (show) {
       return {
         kind: "upcoming",
@@ -275,4 +200,21 @@ export function nextUp({ day, minute }: BarMoment): NextUp | null {
     }
   }
   return null;
+}
+
+/**
+ * The recurring timed show for the "Next up" box before the visitor's
+ * clock is known, e.g. karaoke on Thursday and Sunday, 9PM – 1AM.
+ */
+export function weeklyShow(cfg: BarConfig): { title: string; days: string; time: string } | null {
+  const shows = cfg.week.filter((entry) => entry.stage && !entry.stage.approximate && entry.night);
+  const first = shows[0];
+  if (!first?.night || !first.stage) return null;
+  const same = shows.filter((entry) => entry.night?.title === first.night?.title);
+  const days = same.map((entry) => DAY_NAMES[entry.day].slice(0, 3)).join(" & ");
+  return {
+    title: first.night.title,
+    days,
+    time: `${barTimeLabel(first.stage.from)} – ${barTimeLabel(first.stage.to)}`,
+  };
 }
