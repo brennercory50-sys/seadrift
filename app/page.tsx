@@ -161,7 +161,7 @@ export default async function Home() {
         </section>
 
         <section
-          className={`${styles.section} ${styles.photoSection}`}
+          className={styles.section}
           id="games"
           aria-labelledby="games-title"
         >
@@ -318,7 +318,7 @@ export default async function Home() {
         </section>
 
         <section
-          className={`${styles.section} ${styles.photoSection} ${styles.photoShore}`}
+          className={styles.section}
           aria-label="Location"
         >
           <div className="wrap">

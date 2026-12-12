@@ -148,7 +148,7 @@ export default async function GameDayPage() {
         />
 
         <section
-          className={`${styles.section} ${styles.photoSection}`}
+          className={styles.section}
           id="games"
           aria-labelledby="games-title"
         >

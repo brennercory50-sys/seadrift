@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow, Oswald, Permanent_Marker } from "next/font/google";
 import "./globals.css";
+import { PageBackdrop } from "@/components/PageBackdrop";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { MobileDock } from "@/components/MobileDock";
@@ -54,6 +55,7 @@ export default function RootLayout({
           <a className="skip" href="#main">
             Skip to main content
           </a>
+          <PageBackdrop />
           <SiteHeader />
           {children}
           <SiteFooter />

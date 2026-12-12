@@ -44,6 +44,7 @@ html {
 body {
   margin: 0;
   background: var(--ink);
+  isolation: isolate;
   color: var(--white);
   font-family: var(--font-body);
   font-size: 16px;
@@ -581,4 +582,16 @@ footer a:hover {
    list was always the intent; this restores it. */
 #mnav .wrap {
   display: block;
+}
+
+/* ---------- page photo ---------- */
+/* Each page's photo sits behind everything; see PageBackdrop. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--ink);
+  background-size: cover;
+  background-repeat: no-repeat;
+  pointer-events: none;
 }

@@ -21,7 +21,8 @@
   --fd: var(--font-display), "Arial Narrow", sans-serif;
   --ft: var(--font-text), system-ui, sans-serif;
 
-  background: var(--navy);
+  /* The page photo (PageBackdrop) shows through. */
+  background: transparent;
   color: var(--paper);
   font-family: var(--ft);
 }
@@ -514,24 +515,6 @@
   padding-top: 100px;
 }
 
-/*
- * A section with the beach photo behind it, darkened so the solid
- * cards and small text on top stay easy to read. The photo scrolls
- * with the page (a fixed background doesn't work on iPhones).
- */
-.photoSection {
-  padding-bottom: 100px;
-  background:
-    linear-gradient(rgba(7, 8, 8, 0.55), rgba(7, 8, 8, 0.84)),
-    url("/photos/beach.jpg") center 60% / cover no-repeat;
-}
-
-/* Lower on the photo: more shoreline, less sky. */
-.photoShore {
-  background-position:
-    center,
-    center 35%;
-}
 
 .head {
   display: flex;
