@@ -13,14 +13,13 @@ export function PartyBand({
   const { PHONE, TEL } = facts();
   return (
     <section className={styles.party} aria-labelledby="party-title">
-      <div className={styles.stripe} aria-hidden="true" />
       <div className={`wrap ${styles.partyInner}`}>
         <div>
           <h2 id="party-title">{title}</h2>
           <p>{text}</p>
         </div>
         <div className={styles.partyActions}>
-          <a className={`${styles.btn} ${styles.btnInk}`} href={TEL}>
+          <a className={`${styles.btn} ${styles.btnTeal}`} href={TEL}>
             Call {PHONE}
           </a>
           <Link className={`${styles.btn} ${styles.btnWhite}`} href="/contact#party">
@@ -28,7 +27,6 @@ export function PartyBand({
           </Link>
         </div>
       </div>
-      <div className={styles.stripe} aria-hidden="true" />
     </section>
   );
 }

@@ -2,11 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import styles from "@/components/broadcast/broadcast.module.css";
-import { Crawl } from "@/components/broadcast/Crawl";
 import { GamesBoard } from "@/components/broadcast/GamesBoard";
 import { LiveBug } from "@/components/broadcast/LiveBug";
-import { LowerThird } from "@/components/broadcast/LowerThird";
-import { NextUp } from "@/components/broadcast/NextUp";
 import { PartyBand } from "@/components/broadcast/PartyBand";
 import { SectionHead } from "@/components/broadcast/SectionHead";
 import { fontVariables } from "@/components/broadcast/fonts";
@@ -88,7 +85,6 @@ export default async function Home() {
 
           <div className={`wrap ${styles.heroTop}`}>
             <LiveBug />
-            <NextUp />
           </div>
 
           <div className={`wrap ${styles.heroBody}`}>
@@ -111,10 +107,8 @@ export default async function Home() {
                 </a>
               </div>
             </div>
-            <LowerThird />
           </div>
 
-          <Crawl />
         </section>
 
         <section className={styles.stats} aria-label="Seadrift at a glance">
