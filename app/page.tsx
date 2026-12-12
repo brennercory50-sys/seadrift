@@ -146,7 +146,7 @@ export default async function Home() {
                 <span className={`${styles.h1Line} ${styles.h1Accent}`}>on.</span>
               </h1>
               <p>
-                42 screens with every NFL and college game, pool and darts all day, and a
+                42 screens with every NFL and college game, pool and darts all day, and
                 the full menu till 1AM and fried food till 2AM on Ocean Shore Blvd.
               </p>
               <div className={styles.ctas}>
