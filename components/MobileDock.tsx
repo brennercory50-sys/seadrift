@@ -21,7 +21,7 @@ export function MobileDock() {
         </Link>
       )}
       <Link className="btn btn-ghost btn-sm" href="/#games">
-        View Games
+        Today&apos;s Games
       </Link>
       <a className="btn btn-ghost btn-sm" href={settings.directionsUrl}>
         Directions
