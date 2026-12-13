@@ -978,3 +978,28 @@
   color: #c3c9cc;
   font-size: 15px;
 }
+
+/* Phones: a wide photo stretched to fill a tall header gets blown up
+   about 3x and turns blurry. Show it whole as a banner across the top
+   instead (sharp at that size), fading into the dark page, with the
+   headline starting just below it. */
+@media (max-width: 760px) {
+  .hero {
+    min-height: 0;
+  }
+  .heroMedia {
+    inset: 0 0 auto 0;
+    aspect-ratio: 16 / 9;
+  }
+  .heroMedia::after {
+    background: linear-gradient(
+      180deg,
+      rgba(7, 8, 8, 0.35) 0%,
+      rgba(7, 8, 8, 0.15) 45%,
+      var(--deep) 100%
+    );
+  }
+  .heroBody {
+    padding-top: calc(56.25vw - 70px);
+  }
+}
