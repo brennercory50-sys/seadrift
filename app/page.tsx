@@ -32,14 +32,14 @@ import mainRoom from "@/public/photos/main-room.jpg";
 import poolPhoto from "@/public/photos/pool.jpg";
 import tacos from "@/public/photos/tacos.jpg";
 import storefront from "@/public/seadrift-exterior.jpg";
+import coast from "./home-reference.module.css";
 
-/* The five photo cards under "The Seadrift experience". */
+/* The four photo cards under "The Seadrift experience". */
 const EXPERIENCE = [
   { title: "Live sports", text: "Every NFL and college game on 42 screens.", href: "/game-day", photo: mainRoom, alt: "TVs over the main room" },
   { title: "Pool & darts", text: "3 pool tables and 4 dartboards. Free pool Mon & Thu.", href: "/events", photo: poolPhoto, alt: "Pool tables at Seadrift" },
   { title: "Entertainment", text: "Karaoke, live music and the light-up dance floor.", href: "/events", photo: storefront, alt: "The Seadrift storefront at dusk" },
-  { title: "Food", text: "Full menu till 1AM, fried food till 2AM.", href: "/menu", photo: tacos, alt: "Tacos in a checkered basket" },
-  { title: "Drinks", text: "Cold drafts, cocktails and happy hour every day.", href: "/drinks", photo: barPhoto, alt: "The bar at Seadrift" },
+  { title: "Food & drinks", text: "Full menu till 1AM, fried food till 2AM. Cold drinks daily.", href: "/menu", photo: tacos, alt: "Tacos in a checkered basket" },
 ];
 
 const TITLE = "Seadrift Sports Bar & Grill | Sports Bar in Ormond Beach, FL";
@@ -57,7 +57,7 @@ function jsonLd() {
   return graph([
     businessNode(),
     websiteNode,
-    webPageNode({ path: "/", name: TITLE, description: DESCRIPTION, image: "/hero-poster.jpg" }),
+    webPageNode({ path: "/", name: TITLE, description: DESCRIPTION, image: "/photos/main-room.jpg" }),
     ...eventNodes(),
   ]);
 }
@@ -80,9 +80,9 @@ export default async function Home() {
     <>
       <JsonLd data={jsonLd()} />
 
-      <main id="main" className={`${styles.home} ${fontVariables}`}>
+      <main id="main" className={`${styles.home} ${fontVariables} ${coast.home}`}>
         <section className={styles.hero} aria-labelledby="hero-title">
-          <HeroVideo />
+          <HeroVideo poster="/photos/main-room.jpg" startPaused />
 
           <div className={`wrap ${styles.heroTop}`}>
             <LiveBug />
@@ -91,18 +91,14 @@ export default async function Home() {
           <div className={`wrap ${styles.heroBody}`}>
             <div className={styles.copy}>
               <h1 id="hero-title">
-                <span className={styles.eyebrow}>Seadrift Sports Bar &amp; Grill · Ormond Beach</span>
+                <span className={styles.eyebrow}>Ormond Beach, Florida</span>
                 <span className={styles.h1Line}>Eat. Drink.</span>
                 <span className={styles.h1Script}>Game on.</span>
               </h1>
-              <p>
-                42 screens with every NFL and college game, pool and darts all day, and
-                the full menu till 1AM and fried food till 2AM on Ocean Shore Blvd.
-              </p>
+              <p className={coast.tagline}>Sports · Pool · Karaoke · Great food</p>
               <div className={styles.ctas}>
-                <Link className={`${styles.btn} ${styles.btnTeal}`} href="/menu">
-                  View the menu
-                </Link>
+                <a className={`${styles.btn} ${styles.btnTeal}`} href="#experience">Explore SeaDrift ›</a>
+                <Link className={coast.heroMenu} href="/menu">View menu ›</Link>
                 {feedIsDown(games) ? (
                   <a className={`${styles.btn} ${styles.btnWhite}`} href={TEL}>
                     Call {PHONE}
@@ -118,15 +114,67 @@ export default async function Home() {
 
         </section>
 
-        <section className={styles.stats} aria-label="Seadrift at a glance">
+        <section className={`${styles.stats} ${coast.stats}`} aria-label="Seadrift at a glance">
           <ul className="wrap">
-            <li><CountUp to={42} /><span>TV screens</span></li>
-            <li><CountUp to={3} /><span>Pool tables</span></li>
-            <li><CountUp to={4} /><span>Dartboards</span></li>
-            {show && <li><b>{show.title}</b><span>{show.days}</span></li>}
-            {liveDays && <li><b>Live music</b><span>{liveDays}</span></li>}
-            <li><b>{cfg.labels.closes}</b><span>Open till</span></li>
+            <li><span className={coast.statIcon} aria-hidden="true">▣</span><div><CountUp to={42} /><span>TV screens</span></div></li>
+            <li><span className={coast.statIcon} aria-hidden="true">△</span><div><CountUp to={3} /><span>Pool tables</span></div></li>
+            <li><span className={coast.statIcon} aria-hidden="true">◎</span><div><CountUp to={4} /><span>Dartboards</span></div></li>
+            {show && <li><span className={coast.statIcon} aria-hidden="true">♫</span><div><b>{show.title}</b><span>{show.days}</span></div></li>}
+            {liveDays && <li><span className={coast.statIcon} aria-hidden="true">♬</span><div><b>Live entertainment</b><span>{liveDays}</span></div></li>}
+
           </ul>
+        </section>
+
+        <section className={`${styles.section} ${coast.experience}`} id="experience" aria-labelledby="exp-title">
+          <div className="wrap">
+            <p className={styles.kicker}>Your night. Your way.</p>
+            <h2 id="exp-title" className={styles.bigTitle}>The Seadrift experience</h2>
+            <ul className={styles.expGrid}>
+              {EXPERIENCE.map((card) => (
+                <li key={card.title}>
+                  <Link className={styles.expCard} href={card.href}>
+                    <Image src={card.photo} alt={card.alt} fill quality={90} sizes="(max-width: 760px) 48vw, (max-width: 1240px) 25vw, 310px" />
+                    <span className={styles.expText}>
+                      <b>{card.title}</b>
+                      <small>{card.text}</small><span className={coast.arrow} aria-hidden="true">›</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className={`${styles.section} ${coast.lineup}`} id="events" aria-label="Weekly schedule">
+          <div className="wrap">
+            <SectionHead kick="The weekly lineup" title="Something" accent="every night">
+              <div className={styles.ctas}>
+                <Link className={`${styles.btn} ${styles.btnWhite} ${styles.btnSm}`} href="/events">
+                  All events
+                </Link>
+                <a className={`${styles.btn} ${styles.btnTeal} ${styles.btnSm}`} href={TEL}>
+                  Book a party
+                </a>
+              </div>
+            </SectionHead>
+            <DayStrip photographic />
+            <a className={styles.jukebox} href={TOUCHTUNES_URL} target="_blank" rel="noopener">
+              <span aria-hidden="true">♫</span>
+              <span>
+                <b>Pick the next song</b>
+                <small>Play the jukebox from your phone with the TouchTunes app</small>
+              </span>
+              <i aria-hidden="true">›</i>
+            </a>
+          </div>
+        </section>
+
+        <section className={coast.visit} aria-labelledby="visit-title">
+          <div className="wrap">
+            <h2 id="visit-title">Join us at SeaDrift</h2>
+            <p>Great food. Cold drinks. Good company.</p>
+            <a className={`${styles.btn} ${styles.btnTeal}`} href={DIRECTIONS_URL}>Plan your visit ›</a>
+          </div>
         </section>
 
         {/* If the scoreboard feed is down, show nothing instead of an error. */}
@@ -150,7 +198,7 @@ export default async function Home() {
         )}
 
         <section className={styles.happy} aria-labelledby="happy-title">
-          <Image src={barPhoto} alt="" fill placeholder="blur" sizes="100vw" className={styles.happyImg} />
+          <Image src={barPhoto} alt="" fill quality={90} sizes="100vw" className={styles.happyImg} />
           <div className={`wrap ${styles.happyBody}`}>
             <h2 id="happy-title" className={styles.happyScript}>Happy hour</h2>
             {cfg.happyHourDeal && <p className={styles.happyDeal}>{cfg.happyHourDeal}</p>}
@@ -162,50 +210,6 @@ export default async function Home() {
         </section>
 
         <TonightBoard />
-
-        <section className={styles.section} aria-labelledby="exp-title">
-          <div className="wrap">
-            <p className={styles.kicker}>Your night. Your way.</p>
-            <h2 id="exp-title" className={styles.bigTitle}>The Seadrift experience</h2>
-            <ul className={styles.expGrid}>
-              {EXPERIENCE.map((card) => (
-                <li key={card.title}>
-                  <Link className={styles.expCard} href={card.href}>
-                    <Image src={card.photo} alt={card.alt} fill placeholder="blur" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 240px" />
-                    <span className={styles.expText}>
-                      <b>{card.title}</b>
-                      <small>{card.text}</small>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section className={styles.section} id="events" aria-label="Weekly schedule">
-          <div className="wrap">
-            <SectionHead kick="The weekly lineup" title="Something" accent="every night">
-              <div className={styles.ctas}>
-                <Link className={`${styles.btn} ${styles.btnWhite} ${styles.btnSm}`} href="/events">
-                  All events
-                </Link>
-                <a className={`${styles.btn} ${styles.btnTeal} ${styles.btnSm}`} href={TEL}>
-                  Book a party
-                </a>
-              </div>
-            </SectionHead>
-            <DayStrip />
-            <a className={styles.jukebox} href={TOUCHTUNES_URL} target="_blank" rel="noopener">
-              <span aria-hidden="true">♫</span>
-              <span>
-                <b>Pick the next song</b>
-                <small>Play the jukebox from your phone with the TouchTunes app</small>
-              </span>
-              <i aria-hidden="true">›</i>
-            </a>
-          </div>
-        </section>
 
         <section className={styles.section} aria-label="Fan favorites">
           <div className="wrap">
