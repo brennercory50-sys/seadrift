@@ -1,6 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useCart } from "./CartProvider";
+import { formatPrice } from "@/lib/menu";
 import { useSiteData } from "./SiteData";
 
 /* Phone bottom bar: the three things people reach for most. "Order Food"
@@ -8,6 +11,18 @@ import { useSiteData } from "./SiteData";
    same as the header's Order Online button; otherwise it opens the menu. */
 export function MobileDock() {
   const { settings } = useSiteData();
+  const pathname = usePathname();
+  const { count, subtotalCents, openDrawer } = useCart();
+
+  if (pathname === "/menu" && count > 0) {
+    return (
+      <div className="dock" style={{ paddingBottom: "max(.65rem, env(safe-area-inset-bottom))" }}>
+        <button type="button" className="btn btn-brand" onClick={openDrawer} aria-label={`View order, ${count} items, subtotal ${formatPrice(subtotalCents)}`} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: ".5rem", minHeight: 48 }}>
+          <span>View order ({count})</span><span>{formatPrice(subtotalCents)} ›</span>
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div className="dock">
