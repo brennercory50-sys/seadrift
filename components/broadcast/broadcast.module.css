@@ -141,14 +141,14 @@
 
 .heroMedia::before {
   background:
-    linear-gradient(90deg, rgba(5, 18, 26, 0.88) 0%, rgba(5, 18, 26, 0.48) 44%, rgba(5, 18, 26, 0) 78%),
+    linear-gradient(90deg, rgba(5, 18, 26, 0.85) 0%, rgba(5, 18, 26, 0.60) 38%, rgba(5, 18, 26, 0.04) 78%),
     linear-gradient(0deg, rgba(5, 18, 26, 0.8), transparent 30%),
     linear-gradient(180deg, rgba(5, 18, 26, 0.55), transparent 20%);
 }
 
 /* Faint scan lines, like a TV picture. */
 .heroMedia::after {
-  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px);
+  background: none;
 }
 
 .heroVideo {
@@ -1810,7 +1810,7 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(90deg, rgba(3, 11, 16, 0.94) 0%, rgba(3, 11, 16, 0.78) 55%, rgba(3, 11, 16, 0.4) 100%);
+  background: linear-gradient(90deg, rgba(3, 11, 16, 0.90) 0%, rgba(3, 11, 16, 0.66) 55%, rgba(3, 11, 16, 0.26) 100%);
 }
 
 .happyBody {
@@ -2102,7 +2102,7 @@
 
 .expCard:hover img,
 .expCard:focus-visible img {
-  transform: scale(1.12);
+  transform: scale(1.04);
 }
 
 .expText b::after {
@@ -2231,18 +2231,18 @@
 @keyframes drift {
   to {
     translate: 0 8vh;
-    scale: 1.2;
+    scale: 1.04;
   }
 }
 
 @keyframes pan {
   from {
     translate: 0 -8%;
-    scale: 1.15;
+    scale: 1.02;
   }
   to {
     translate: 0 8%;
-    scale: 1.15;
+    scale: 1.02;
   }
 }
 
@@ -2409,4 +2409,35 @@
   transform: translateY(-5px);
   border-color: var(--teal);
   box-shadow: 0 0 26px rgba(0, 229, 223, 0.25);
+}
+
+
+/* Photo clarity: keep the wide video in a proportionate top panel on
+   phones, with copy over the solid continuation of the hero. */
+@media (max-width: 760px) {
+  .hero {
+    --mobile-hero-media: clamp(250px, 72vw, 490px);
+  }
+  .heroMedia {
+    inset: 0 0 auto;
+    height: var(--mobile-hero-media);
+    animation: none;
+  }
+  .heroMedia::before {
+    background: linear-gradient(180deg, rgba(5, 18, 26, 0.42), transparent 36%, rgba(5, 18, 26, 0.10) 58%, var(--deep) 100%);
+  }
+  .heroTop {
+    min-height: 38px;
+  }
+  .heroBody {
+    padding-top: max(20px, calc(var(--mobile-hero-media) - 155px));
+  }
+  .heroToggle {
+    top: calc(var(--mobile-hero-media) - 64px);
+    bottom: auto;
+  }
+  .happyImg { animation: none; }
+}
+@media (hover: none) {
+  .expCard:hover img { transform: none; }
 }
