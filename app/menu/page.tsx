@@ -97,7 +97,7 @@ export default function MenuPage() {
             <p>Bar favorites · Game-day eats · Late-night bites</p>
             <div className={styles.heroActions}>
               <a href="#full-menu" className="btn btn-brand">Explore the menu</a>
-              {showSpecials && <a href="#menu-specials" className="btn btn-ghost">Today's specials</a>}
+              {showSpecials && <a href="#menu-specials" className="btn btn-ghost">Today&apos;s specials</a>}
             </div>
           </div>
         </section>
@@ -110,7 +110,7 @@ export default function MenuPage() {
         {showSpecials && (
           <section className={styles.specials} id="menu-specials" aria-labelledby="specials-title">
             <div className="wrap">
-              <p className={styles.eyebrow}>What's cooking today</p>
+              <p className={styles.eyebrow}>What&apos;s cooking today</p>
               <h2 id="specials-title">SeaDrift <em>specials.</em></h2>
               <div className={styles.specialGrid}>
                 {foodSpecials.map((special, index) => (
@@ -130,7 +130,7 @@ export default function MenuPage() {
             <p>Full menu {HOURS.kitchen} · Fried food only {HOURS.lateKitchen}.</p>
             <div className={styles.acts}>
               <a className="btn btn-brand" href={TEL}>Call {PHONE}</a>
-              <Link className="btn btn-ghost" href="/events">See what's on</Link>
+              <Link className="btn btn-ghost" href="/events">See what&apos;s on</Link>
             </div>
           </div>
         </section>
