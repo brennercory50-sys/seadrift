@@ -73,7 +73,7 @@ export default function MenuPage() {
     ...(tonightOn(day)?.foodSpecials ?? []),
     ...specialsOn(day).filter((special) => special.kind === "food").map((special) => ({ name: special.title, detail: special.detail, price: special.price })),
   ];
-  if (weekly?.allDay?.lane === "kitchen") {
+  if (weekly?.allDay && weekly.special && weekly.special.to === cfg.kitchenCloses) {
     foodSpecials.push({ name: weekly.allDay.title, detail: weekly.allDay.detail });
   }
   const showSpecials = !closure?.closed && foodSpecials.length > 0;
