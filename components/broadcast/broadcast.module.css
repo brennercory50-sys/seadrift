@@ -2410,3 +2410,19 @@
   border-color: var(--teal);
   box-shadow: 0 0 26px rgba(0, 229, 223, 0.25);
 }
+
+/* Jump links (like "Today's games") land below the sticky header. */
+.section {
+  /* The page already keeps 140px clear for the header; pull the jump
+     back so the section's label, not its padding, lands under it. */
+  scroll-margin-top: -60px;
+}
+
+/* Phones: the video's play/pause button moves up beside the "Open now"
+   badge so it no longer sits on the "View the menu" button. */
+@media (max-width: 760px) {
+  .heroToggle {
+    top: 128px;
+    bottom: auto;
+  }
+}
