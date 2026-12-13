@@ -16,17 +16,18 @@ function showTime(entry: { stage?: { from: number; to: number; approximate?: boo
   return stage && !stage.approximate ? `${barTimeLabel(stage.from)} – ${barTimeLabel(stage.to)}` : undefined;
 }
 
-export function DayStrip() {
+export function DayStrip({ photographic = false }: { photographic?: boolean } = {}) {
   const now = useBarMoment();
   const cfg = useBarConfig();
-  const days = cfg.week.filter((entry) => entry.allDay || entry.night);
+  const days = photographic ? cfg.week : cfg.week.filter((entry) => entry.allDay || entry.night);
   const today = now ? featuredDay(now, cfg) : null;
 
   return (
     <ul className={styles.dayStrip}>
       {days.map((entry) => (
-        <li className={styles.dayCard} key={entry.day} data-today={entry.day === today || undefined}>
+        <li className={`${styles.dayCard}${photographic ? ` ${styles.referenceDay}` : ""}`} key={entry.day} data-day={entry.day} data-scene={/taco/i.test(entry.allDay?.title ?? "") ? "food" : entry.freePool ? "pool" : entry.night ? "bar" : "room"} data-today={entry.day === today || undefined}>
           <span className={styles.dayName}>{DAY_SHORT[entry.day]}</span>
+          {photographic && !entry.allDay && !entry.night && <span className={styles.dayItem}><b>{entry.freePool ? "Free pool" : "At SeaDrift"}</b><small>Sports, food &amp; good company</small></span>}
           {entry.allDay && (
             <span className={styles.dayItem}>
               <b>{entry.allDay.title}</b>
