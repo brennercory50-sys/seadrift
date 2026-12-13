@@ -1,6 +1,6 @@
 "use client";
 
-import { DAY_SHORT, featuredDay } from "@/lib/schedule";
+import { DAY_SHORT, barTimeLabel, featuredDay } from "@/lib/schedule";
 import { useBarMoment } from "@/lib/useBarMoment";
 import { useBarConfig } from "@/components/SiteData";
 import styles from "./broadcast.module.css";
@@ -10,6 +10,12 @@ import styles from "./broadcast.module.css";
  * every night"), read from the owner's weekly schedule. Today is lit.
  * Days with nothing scheduled are left out, as in the TV guide.
  */
+/** A night show's time, e.g. "9PM – 1AM", when the owner has set one. */
+function showTime(entry: { stage?: { from: number; to: number; approximate?: boolean } }) {
+  const stage = entry.stage;
+  return stage && !stage.approximate ? `${barTimeLabel(stage.from)} – ${barTimeLabel(stage.to)}` : undefined;
+}
+
 export function DayStrip() {
   const now = useBarMoment();
   const cfg = useBarConfig();
@@ -30,7 +36,16 @@ export function DayStrip() {
           {entry.night && (
             <span className={styles.dayItem}>
               <b>{entry.night.title}</b>
-              {entry.night.detail && <small>{entry.night.detail}</small>}
+              <time className={styles.dayTime}>
+                {showTime(entry) ?? "Times TBA"}
+              </time>
+              {entry.night.detail && entry.night.detail !== showTime(entry) && <small>{entry.night.detail}</small>}
+            </span>
+          )}
+          {!/happy hour/i.test(`${entry.allDay?.detail ?? ""} ${entry.night?.detail ?? ""}`) && (
+            <span className={styles.dayHappy}>
+              Happy hour
+              <b>{entry.day === 0 && cfg.happyHourAllDaySunday ? "All day" : cfg.labels.happyHour}</b>
             </span>
           )}
         </li>

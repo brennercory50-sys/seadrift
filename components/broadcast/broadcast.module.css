@@ -2426,3 +2426,29 @@
     bottom: auto;
   }
 }
+
+/* Times on the weekly lineup cards. */
+.dayTime {
+  font: 700 15px/1.2 var(--fd);
+  letter-spacing: 0.04em;
+  color: var(--teal);
+}
+
+.dayHappy {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.dayHappy b {
+  font: 700 15px/1.2 var(--fd);
+  letter-spacing: 0.04em;
+  color: var(--amber);
+  white-space: nowrap;
+}
