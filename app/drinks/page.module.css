@@ -5,7 +5,12 @@
   border-bottom: 1px solid var(--line);
 }
 
-.phead img {
+.pheadMedia {
+  position: absolute;
+  inset: 0;
+}
+
+.pheadMedia img {
   object-fit: cover;
 }
 
@@ -15,9 +20,9 @@
   inset: 0;
   background: linear-gradient(
     to right,
-    rgba(13, 13, 13, 0.95),
-    rgba(13, 13, 13, 0.7) 55%,
-    rgba(13, 13, 13, 0.85)
+    rgba(3, 11, 16, 0.92),
+    rgba(3, 11, 16, 0.76) 42%,
+    rgba(3, 11, 16, 0.12) 85%
   );
 }
 
@@ -283,4 +288,24 @@
   color: #ffb4a8;
   border: 1px solid rgba(255, 180, 168, 0.5);
   padding: 0.2rem 0.5rem;
+}
+
+/* Mobile photography: a clear landscape panel, fading into the text. */
+@media (max-width: 760px) {
+  .phead {
+    --menu-photo-height: clamp(190px, 56.25vw, 428px);
+    background: #030b10;
+  }
+  .pheadMedia {
+    inset: 0 0 auto;
+    height: var(--menu-photo-height);
+  }
+  .phead::after {
+    bottom: auto;
+    height: var(--menu-photo-height);
+    background: linear-gradient(180deg, transparent 50%, #030b10 100%);
+  }
+  .phead :global(.wrap) {
+    padding: calc(var(--menu-photo-height) - 24px) 0 28px;
+  }
 }
