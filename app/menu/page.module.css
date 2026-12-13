@@ -37,7 +37,9 @@
 .search input::placeholder { color: #b0c9cc; }
 .search button, .empty button { border: 1px solid var(--menu-line); border-radius: 5px; background: #0b3942; color: #eafafb; padding: .6rem; min-height: 44px; cursor: pointer; }
 .results { color: #d0e6e8; font-size: .9rem; margin-top: 1rem; }
-.favorites { padding-block: 2rem 2.4rem; position: relative; }
+.favorites { padding-block: 2rem 2.4rem; position: relative; isolation: isolate; }
+.favorites::before { content: ""; position: absolute; inset: 0 0 8px; z-index: -1; background: linear-gradient(90deg,#041820ed,#041820b0 52%,#041820e6),url("/photos/beach.jpg") center 70% / cover; border-radius: 12px; pointer-events: none; }
+.favorites::after { content: ""; display: block; position: absolute; inset: auto 0 -6px; height: 54px; z-index: -1; background: var(--menu-wave) center / 100% 100% no-repeat; pointer-events: none; }
 .sectionHeading { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1.2rem; }
 .sectionHeading h2, .specials h2, .cta h2 { font-size: clamp(2.35rem,5vw,4rem); margin: 0; }
 .sectionHeading a { color: var(--foam); text-decoration: underline; text-underline-offset: 4px; font-weight: 700; white-space: nowrap; font-size: .9rem; }
