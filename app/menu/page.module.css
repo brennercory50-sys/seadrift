@@ -93,7 +93,7 @@
   .heroCopy h1 { max-width: none; font-size: clamp(3.4rem,14vw,5rem); }
   .heroCopy h1 em { display: inline; }
   .heroCopy > p:not(.eyebrow) { margin: .65rem 0 1rem; font-size: .98rem; max-width: none; }
-  .heroActions .btn { flex: 1 1 auto; text-align: center; min-height: 44px; }
+  .heroActions :global(.btn) { flex: 1 1 auto; text-align: center; min-height: 44px; }
   .servedbar :global(.wrap) { font-size: .82rem; justify-content: flex-start; }
   .jump { top: 0; }
   .categoryRail { gap: .4rem; padding-block: .65rem; }
