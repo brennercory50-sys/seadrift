@@ -41,8 +41,8 @@ export function PageHero({
           alt=""
           fill
           preload
-          placeholder="blur"
-          sizes="100vw"
+          quality={90}
+          sizes="(max-width: 760px) 100vw, (max-width: 1100px) 1100px, 100vw"
           style={{ objectPosition: photoPosition }}
         />
       </div>
