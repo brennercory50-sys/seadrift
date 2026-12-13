@@ -33,10 +33,10 @@
   background:
     linear-gradient(
       90deg,
-      rgba(7, 8, 8, 0.97) 0%,
-      rgba(7, 8, 8, 0.88) 36%,
-      rgba(7, 8, 8, 0.45) 70%,
-      rgba(7, 8, 8, 0.25) 100%
+      rgba(3, 11, 16, 0.9) 0%,
+      rgba(3, 11, 16, 0.8) 35%,
+      rgba(3, 11, 16, 0.28) 65%,
+      rgba(3, 11, 16, 0.06) 100%
     ),
     linear-gradient(0deg, rgba(7, 8, 8, 0.9) 0%, rgba(7, 8, 8, 0) 42%);
 }
@@ -694,17 +694,23 @@
 
 @media (max-width: 760px) {
   .hero {
+    --mobile-photo-height: clamp(190px, 56.25vw, 428px);
     min-height: 0;
   }
 
+  /* Preserve the landscape composition rather than stretching the photo
+     over the entire tall mobile text and CTA stack. */
+  .heroMedia {
+    inset: 0 0 auto;
+    height: var(--mobile-photo-height);
+  }
+
   .heroMedia::after {
-    background:
-      linear-gradient(90deg, rgba(7, 8, 8, 0.95) 0%, rgba(7, 8, 8, 0.7) 100%),
-      linear-gradient(0deg, rgba(7, 8, 8, 0.9) 0%, rgba(7, 8, 8, 0) 50%);
+    background: linear-gradient(180deg, transparent 50%, var(--deep) 100%);
   }
 
   .heroBody {
-    padding: 34px 0 36px;
+    padding: calc(var(--mobile-photo-height) - 24px) 0 28px;
   }
 
   .crumbs ol {
