@@ -16,6 +16,9 @@ export function MobileDock() {
           <a className="btn btn-brand btn-sm" href={settings.tel}>
             Call To Order
           </a>
+          <Link className="btn btn-ghost btn-sm" href="/#games">
+            Games
+          </Link>
           <a className="btn btn-ghost btn-sm" href={settings.directionsUrl}>
             Directions
           </a>
@@ -23,7 +26,10 @@ export function MobileDock() {
       ) : (
         <>
           <Link className="btn btn-brand btn-sm" href="/menu">
-            View Menu
+            Menu
+          </Link>
+          <Link className="btn btn-ghost btn-sm" href="/#games">
+            Games
           </Link>
           <a className="btn btn-ghost btn-sm" href={settings.tel}>
             Call

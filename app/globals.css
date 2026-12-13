@@ -603,6 +603,9 @@ footer a:hover {
 
 .dock .btn {
   flex: 1;
+  min-width: 0;
+  padding-inline: 0.4rem;
+  white-space: nowrap;
 }
 
 @media (max-width: 760px) {
