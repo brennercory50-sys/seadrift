@@ -32,7 +32,6 @@ import mainRoom from "@/public/photos/main-room.jpg";
 import poolPhoto from "@/public/photos/pool.jpg";
 import tacos from "@/public/photos/tacos.jpg";
 import storefront from "@/public/seadrift-exterior.jpg";
-import coast from "./home-reference.module.css";
 
 /* The four photo cards under "The Seadrift experience". */
 const EXPERIENCE = [
@@ -80,7 +79,7 @@ export default async function Home() {
     <>
       <JsonLd data={jsonLd()} />
 
-      <main id="main" className={`${styles.home} ${fontVariables} ${coast.home}`}>
+      <main id="main" className={`${styles.home} ${fontVariables} ${styles.referenceHome}`}>
         <section className={styles.hero} aria-labelledby="hero-title">
           <HeroVideo />
 
@@ -118,18 +117,18 @@ export default async function Home() {
 
         </section>
 
-        <section className={`${styles.stats} ${coast.stats}`} aria-label="Seadrift at a glance">
+        <section className={`${styles.stats} ${styles.referenceStats}`} aria-label="Seadrift at a glance">
           <ul className="wrap">
-            <li><span className={coast.statIcon} aria-hidden="true">▣</span><div><CountUp to={42} /><span>TV screens</span></div></li>
-            <li><span className={coast.statIcon} aria-hidden="true">△</span><div><CountUp to={3} /><span>Pool tables</span></div></li>
-            <li><span className={coast.statIcon} aria-hidden="true">◎</span><div><CountUp to={4} /><span>Dartboards</span></div></li>
-            {show && <li><span className={coast.statIcon} aria-hidden="true">♫</span><div><b>{show.title}</b><span>{show.days}</span></div></li>}
-            {liveDays && <li><span className={coast.statIcon} aria-hidden="true">♬</span><div><b>Live entertainment</b><span>{liveDays}</span></div></li>}
+            <li><span className={styles.referenceStatIcon} aria-hidden="true">▣</span><div><CountUp to={42} /><span>TV screens</span></div></li>
+            <li><span className={styles.referenceStatIcon} aria-hidden="true">△</span><div><CountUp to={3} /><span>Pool tables</span></div></li>
+            <li><span className={styles.referenceStatIcon} aria-hidden="true">◎</span><div><CountUp to={4} /><span>Dartboards</span></div></li>
+            {show && <li><span className={styles.referenceStatIcon} aria-hidden="true">♫</span><div><b>{show.title}</b><span>{show.days}</span></div></li>}
+            {liveDays && <li><span className={styles.referenceStatIcon} aria-hidden="true">♬</span><div><b>Live entertainment</b><span>{liveDays}</span></div></li>}
 
           </ul>
         </section>
 
-        <section className={`${styles.section} ${coast.experience}`} id="experience" aria-labelledby="exp-title">
+        <section className={`${styles.section} ${styles.referenceExperience}`} id="experience" aria-labelledby="exp-title">
           <div className="wrap">
             <p className={styles.kicker}>Your night. Your way.</p>
             <h2 id="exp-title" className={styles.bigTitle}>The Seadrift experience</h2>
@@ -140,7 +139,7 @@ export default async function Home() {
                     <Image src={card.photo} alt={card.alt} fill quality={90} sizes="(max-width: 760px) 48vw, (max-width: 1240px) 25vw, 310px" />
                     <span className={styles.expText}>
                       <b>{card.title}</b>
-                      <small>{card.text}</small><span className={coast.arrow} aria-hidden="true">›</span>
+                      <small>{card.text}</small><span className={styles.referenceArrow} aria-hidden="true">›</span>
                     </span>
                   </Link>
                 </li>
@@ -149,7 +148,7 @@ export default async function Home() {
           </div>
         </section>
 
-        <section className={`${styles.section} ${coast.lineup}`} id="events" aria-label="Weekly schedule">
+        <section className={`${styles.section} ${styles.referenceLineup}`} id="events" aria-label="Weekly schedule">
           <div className="wrap">
             <SectionHead kick="The weekly lineup" title="Something" accent="every night">
               <div className={styles.ctas}>
@@ -173,7 +172,7 @@ export default async function Home() {
           </div>
         </section>
 
-        <section className={coast.visit} aria-labelledby="visit-title">
+        <section className={styles.referenceVisit} aria-labelledby="visit-title">
           <div className="wrap">
             <h2 id="visit-title">Join us at SeaDrift</h2>
             <p>Great food. Cold drinks. Good company.</p>
