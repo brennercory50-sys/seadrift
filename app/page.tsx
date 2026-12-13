@@ -57,7 +57,7 @@ function jsonLd() {
   return graph([
     businessNode(),
     websiteNode,
-    webPageNode({ path: "/", name: TITLE, description: DESCRIPTION, image: "/photos/main-room.jpg" }),
+    webPageNode({ path: "/", name: TITLE, description: DESCRIPTION, image: "/hero-poster.jpg" }),
     ...eventNodes(),
   ]);
 }
@@ -82,7 +82,7 @@ export default async function Home() {
 
       <main id="main" className={`${styles.home} ${fontVariables} ${coast.home}`}>
         <section className={styles.hero} aria-labelledby="hero-title">
-          <HeroVideo poster="/photos/main-room.jpg" startPaused />
+          <HeroVideo />
 
           <div className={`wrap ${styles.heroTop}`}>
             <LiveBug />
@@ -91,14 +91,18 @@ export default async function Home() {
           <div className={`wrap ${styles.heroBody}`}>
             <div className={styles.copy}>
               <h1 id="hero-title">
-                <span className={styles.eyebrow}>Ormond Beach, Florida</span>
+                <span className={styles.eyebrow}>Seadrift Sports Bar &amp; Grill · Ormond Beach</span>
                 <span className={styles.h1Line}>Eat. Drink.</span>
                 <span className={styles.h1Script}>Game on.</span>
               </h1>
-              <p className={coast.tagline}>Sports · Pool · Karaoke · Great food</p>
+              <p>
+                42 screens with every NFL and college game, pool and darts all day, and
+                the full menu till 1AM and fried food till 2AM on Ocean Shore Blvd.
+              </p>
               <div className={styles.ctas}>
-                <a className={`${styles.btn} ${styles.btnTeal}`} href="#experience">Explore SeaDrift ›</a>
-                <Link className={coast.heroMenu} href="/menu">View menu ›</Link>
+                <Link className={`${styles.btn} ${styles.btnTeal}`} href="/menu">
+                  View the menu
+                </Link>
                 {feedIsDown(games) ? (
                   <a className={`${styles.btn} ${styles.btnWhite}`} href={TEL}>
                     Call {PHONE}
