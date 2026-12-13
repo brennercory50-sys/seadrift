@@ -2522,3 +2522,106 @@
     }
   }
 }
+
+/* Reference composition: homepage-only. The existing hero is deliberately unchanged. */
+.referenceHome {
+  --coast-photo: linear-gradient(155deg, rgba(2,26,36,.8), rgba(1,50,63,.62) 46%, rgba(3,17,25,.92)), url("/photos/beach.jpg");
+}
+.referenceHome .section {
+  padding: clamp(32px,4vw,58px) 0;
+  scroll-margin-top: 90px;
+  animation: none;
+}
+.referenceHome .section::before { height: 22px; opacity: .65; }
+.referenceHome .head { margin-bottom: 24px; }
+.referenceHome .head h2 { font-size: clamp(36px,5vw,60px); animation: none; }
+.referenceHome .referenceStats {
+  background: linear-gradient(90deg,rgba(1,27,40,.72),rgba(4,57,72,.65)),url("/photos/beach.jpg") center 92% / cover;
+  border-block: 1px solid rgba(108,237,243,.48);
+}
+.referenceHome .referenceStats ul { grid-template-columns: repeat(auto-fit,minmax(120px,1fr)); }
+.referenceHome .referenceStats li {
+  flex-direction: row; align-items:center; justify-content:center; gap:12px;
+  padding:15px 12px; animation:none; min-width:0;
+}
+.referenceHome .referenceStats li div {display:flex;flex-direction:column;gap:4px;min-width:0;}
+.referenceHome .referenceStats li b { font-size: clamp(18px,2vw,28px); color:#fff; }
+.referenceHome .referenceStats li b[data-count] { font-size:clamp(30px,3.5vw,46px); color:#fff; text-shadow:none; }
+.referenceHome .referenceStats li span { font-size:11px; color:#e5f8fb; letter-spacing:.05em; }
+.referenceHome .referenceStats .referenceStatIcon {font: 400 30px/1 system-ui,sans-serif;color:#e4fcff;}
+.referenceHome .referenceExperience,.referenceHome .referenceLineup {
+  background: var(--coast-photo) center 83% / cover no-repeat;
+  padding-top: clamp(28px,3.8vw,52px);
+  padding-bottom: clamp(25px,3.4vw,48px);
+}
+.referenceHome .referenceLineup {
+  background: linear-gradient(180deg,rgba(3,35,48,.75),rgba(3,22,31,.86)),url("/photos/beach.jpg") center 95% / cover;
+}
+.referenceHome .referenceExperience .kicker,.referenceHome .referenceLineup .kick { color:#c7f7f9; }
+.referenceHome .referenceExperience .bigTitle { font-size:clamp(34px,5vw,64px); margin:0 0 22px; line-height:1; text-align:center; }
+.referenceHome .expGrid { grid-template-columns:repeat(4,minmax(0,1fr));gap:12px; }
+.referenceHome .expGrid li { grid-column:auto;min-width:0;animation:none; }
+.referenceHome .expCard,.referenceHome .expGrid li:last-child .expCard {
+  aspect-ratio: 4 / 4.6;
+  border:1px solid rgba(102,237,244,.65);
+  box-shadow: 0 3px 15px rgba(0,229,223,.13),inset 0 0 1px rgba(255,255,255,.25);
+  border-radius:12px; background:#061c25;
+}
+.referenceHome .expCard img {filter:contrast(1.04) saturate(1.14); }
+.referenceHome .expCard::before {background:linear-gradient(0deg,#03131cf7 0%,#03131ce5 22%,#03131c72 47%,transparent 78%);}
+.referenceHome .expText {position:relative;width:100%;padding:16px 42px 16px 15px;gap:6px;}
+.referenceHome .expText b {font-size:clamp(21px,2.3vw,32px);font-style:normal;}
+.referenceHome .expText b::after {display:none;}
+.referenceHome .expText small {font-size:clamp(11px,1.1vw,14px);line-height:1.35;color:#eff9fb;}
+.referenceArrow {display:grid;place-items:center;border:1px solid var(--teal);border-radius:50%;width:26px;height:26px;font:700 22px/1 var(--fd);color:var(--teal);position:absolute;right:10px;bottom:16px;}
+.referenceHome .referenceLineup .head {align-items:center;flex-direction:column;text-align:center;gap:14px;margin-bottom:20px;}
+.referenceHome .referenceLineup .head h2 {transform:none;}
+.referenceHome .referenceLineup .head h2 em {color:#f8fafc;text-shadow:none;}
+.referenceHome .dayStrip {grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;}
+.referenceHome .referenceDay {
+  position:relative;isolation:isolate;overflow:hidden;min-width:0;min-height:228px;padding:12px 9px 66px;
+  text-align:center;gap:7px;border:1px solid #438b97;background:#061f2b;
+  box-shadow:0 2px 14px #00e5df16;animation:none;
+}
+.referenceDay::before {content:"";position:absolute;inset:auto 0 0;height:94px;z-index:-1;background:linear-gradient(180deg,#061f2b,transparent 80%),url("/photos/main-room.jpg") center / cover;}
+.referenceDay[data-scene="pool"]::before {background-image:linear-gradient(180deg,#061f2b,transparent 80%),url("/photos/pool.jpg");}
+.referenceDay[data-scene="food"]::before {background-image:linear-gradient(180deg,#061f2b,transparent 80%),url("/photos/tacos.jpg");}
+.referenceDay[data-scene="bar"]::before {background-image:linear-gradient(180deg,#061f2b,transparent 80%),url("/photos/bar.jpg");}
+.referenceHome .referenceDay .dayName {font-style:normal;font-size:26px;}
+.referenceHome .referenceDay .dayItem b {font-size:17px;overflow-wrap:anywhere;}
+.referenceHome .referenceDay .dayItem small {font-size:12px;color:#e0eef1;}
+.referenceHome .referenceDay .dayTime {font-size:12px;}
+.referenceHome .referenceDay .dayHappy {font-size:10px;color:#c5e0e6;}
+.referenceHome .referenceDay .dayHappy b {font-size:12px;white-space:normal;}
+.referenceHome .referenceLineup .jukebox {margin-top:14px;background:#061c28c9;}
+.referenceVisit {
+  position:relative; text-align:center; padding:clamp(38px,5vw,68px) 0;
+  background:linear-gradient(180deg,rgba(3,25,35,.58),rgba(3,18,28,.32) 50%,rgba(3,18,28,.68)),url("/photos/beach.jpg") center 47% / cover no-repeat;
+  border-block:1px solid rgba(92,222,232,.5);
+}
+.referenceVisit h2 {font:400 clamp(38px,6.5vw,84px)/1.1 var(--fa);color:#fff;margin:0;text-transform:none;text-shadow:0 2px 12px #0008;}
+.referenceVisit p {font:800 clamp(12px,1.6vw,18px)/1.4 var(--fd);text-transform:uppercase;letter-spacing:.14em;margin:12px 0 20px;}
+.referenceVisit .btn {clip-path:none;border-radius:8px;}
+@media(max-width:1000px) {
+  .referenceHome .dayStrip {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);grid-template-columns:none;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:10px;}
+  .referenceHome .referenceDay {scroll-snap-align:start;}
+}
+@media(max-width:760px) {
+  .referenceHome .referenceStats ul {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .referenceHome .referenceStats li {border-top:1px solid var(--rule);padding:11px 6px;gap:8px;}
+  .referenceHome .referenceStats li:nth-child(odd) {border-left:0;}
+  .referenceHome .referenceStats li:last-child:nth-child(odd) {grid-column:1/-1;}
+  .referenceHome .referenceStats .referenceStatIcon {font-size:24px;}
+  .referenceHome .expGrid {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+  .referenceHome .expCard,.referenceHome .expGrid li:last-child .expCard {aspect-ratio:auto;min-height:215px;}
+  .referenceHome .expText {padding:13px 10px 35px;}
+  .referenceHome .expText b {font-size:23px;}
+  .referenceArrow {bottom:7px;right:8px;width:23px;height:23px;}
+  .referenceHome .referenceExperience .bigTitle {font-size:clamp(30px,9vw,44px);}
+  .referenceHome .referenceLineup .head h2 {font-size:clamp(32px,8vw,48px);}
+  .referenceHome .dayStrip {grid-auto-columns:minmax(145px,43%);}
+}
+@media(hover:none) {
+  .referenceHome .expCard:hover,.referenceHome .referenceDay:hover {transform:none;}
+  .referenceHome .expCard:hover img {transform:none;}
+}
