@@ -287,19 +287,35 @@
 
 /* On a desktop every card on the first look fits; "Show all" is for phones. */
 @media (min-width: 681px) {
-  .more[data-phone-only] {
+  /* Matches FIRST_LOOK in GamesBoard.tsx. */
+  .grid[data-collapsed] > li:nth-child(n + 10) {
     display: none;
   }
 }
 
 @media (max-width: 680px) {
+  /* Phones: one swipeable row of games instead of a long column. */
   .grid {
-    grid-template-columns: minmax(0, 1fr);
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: -16px;
+    padding: 4px 16px 12px;
+    scrollbar-width: none;
   }
-
-  /* Matches FIRST_LOOK_PHONE in GamesBoard.tsx. */
-  .grid[data-collapsed] > li:nth-child(n + 5) {
+  .grid::-webkit-scrollbar {
     display: none;
+  }
+  .grid > li {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+  }
+  .more {
+    display: none;
+  }
+  .swipeHint {
+    display: block;
   }
 
   .summary b {
@@ -315,4 +331,13 @@
   .dot {
     animation: none;
   }
+}
+
+.swipeHint {
+  display: none;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
