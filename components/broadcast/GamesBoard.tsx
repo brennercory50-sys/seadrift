@@ -8,7 +8,6 @@ import styles from "./games.module.css";
 const ZONE = "America/New_York";
 /** Cards shown before "Show all": three rows on a desktop, fewer on a phone (CSS). */
 const FIRST_LOOK = 9;
-const FIRST_LOOK_PHONE = 4;
 const LIVE_REFRESH_MS = 60_000;
 const IDLE_REFRESH_MS = 180_000;
 
@@ -180,8 +179,13 @@ export function GamesBoard({ initial }: { initial: Board }) {
 
   // A league picked earlier may have no games left after a refresh.
   const active = league !== "all" && leagues.some((entry) => entry.key === league) ? league : "all";
-  const games = active === "all" ? board.games : board.games.filter((game) => game.league === active);
-  const visible = showAll ? games : games.slice(0, FIRST_LOOK);
+  // Live games first, then what's coming up, finals last.
+  const ORDER = { live: 0, pre: 1, post: 2 } as Record<string, number>;
+  const games = (active === "all" ? board.games : board.games.filter((game) => game.league === active))
+    .slice()
+    .sort((a, b) => (ORDER[a.state] ?? 1) - (ORDER[b.state] ?? 1));
+  // Every game is rendered; on desktop the extras stay hidden until "Show all".
+  const visible = games;
   const liveCount = board.games.filter((game) => game.state === "live").length;
   const feedDown = board.games.length === 0 && board.failed.length > 0;
 
@@ -236,11 +240,12 @@ export function GamesBoard({ initial }: { initial: Board }) {
         </ul>
       )}
 
-      {games.length > FIRST_LOOK_PHONE && (
+      {games.length > 1 && <p className={styles.swipeHint}>Swipe for more games ›</p>}
+
+      {games.length > FIRST_LOOK && (
         <button
           type="button"
           className={styles.more}
-          data-phone-only={games.length <= FIRST_LOOK ? "" : undefined}
           onClick={() => setShowAll((open) => !open)}
         >
           {showAll ? "Show fewer" : `Show all ${games.length} games`}
