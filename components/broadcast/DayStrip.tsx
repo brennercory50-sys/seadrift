@@ -25,7 +25,7 @@ export function DayStrip({ photographic = false }: { photographic?: boolean } = 
   return (
     <ul className={styles.dayStrip}>
       {days.map((entry) => (
-        <li className={`${styles.dayCard}${photographic ? ` ${styles.referenceDay}` : ""}`} key={entry.day} data-day={entry.day} data-today={entry.day === today || undefined}>
+        <li className={`${styles.dayCard}${photographic ? ` ${styles.referenceDay}` : ""}`} key={entry.day} data-day={entry.day} data-scene={/taco/i.test(entry.allDay?.title ?? "") ? "food" : entry.freePool ? "pool" : entry.night ? "bar" : "room"} data-today={entry.day === today || undefined}>
           <span className={styles.dayName}>{DAY_SHORT[entry.day]}</span>
           {photographic && !entry.allDay && !entry.night && <span className={styles.dayItem}><b>{entry.freePool ? "Free pool" : "At SeaDrift"}</b><small>Sports, food &amp; good company</small></span>}
           {entry.allDay && (
