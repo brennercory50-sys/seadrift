@@ -144,7 +144,7 @@ export default async function Home() {
               {EXPERIENCE.map((card) => (
                 <li key={card.title}>
                   <Link className={styles.expCard} href={card.href}>
-                    <Image src={card.photo} alt={card.alt} fill quality={90} sizes={card.title === "Drinks" ? "(max-width: 1100px) 100vw, 600px" : "(max-width: 560px) 100vw, (max-width: 1100px) 100vw, 600px"} />
+                    <Image src={card.photo} alt={card.alt} fill quality={90} sizes="(max-width: 1100px) 100vw, 600px" />
                     <span className={styles.expText}>
                       <b>{card.title}</b>
                       <small>{card.text}</small>
