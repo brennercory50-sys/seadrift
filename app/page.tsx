@@ -21,6 +21,7 @@ import {
 } from "@/lib/seo";
 import { HeroVideo } from "@/components/broadcast/HeroVideo";
 import { TonightBoard } from "@/components/broadcast/TonightBoard";
+import { TOUCHTUNES_URL } from "@/lib/links";
 import { CountUp } from "@/components/broadcast/CountUp";
 import { DayStrip } from "@/components/broadcast/DayStrip";
 import { DAY_NAMES, weeklyShow } from "@/lib/schedule";
@@ -195,6 +196,14 @@ export default async function Home() {
               </div>
             </SectionHead>
             <DayStrip />
+            <a className={styles.jukebox} href={TOUCHTUNES_URL} target="_blank" rel="noopener">
+              <span aria-hidden="true">♫</span>
+              <span>
+                <b>Pick the next song</b>
+                <small>Play the jukebox from your phone with the TouchTunes app</small>
+              </span>
+              <i aria-hidden="true">›</i>
+            </a>
           </div>
         </section>
 
