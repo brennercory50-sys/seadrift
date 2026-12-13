@@ -117,13 +117,16 @@ export default function MenuPage() {
 
       <main id="main">
         <section className={styles.phead}>
-          <Image
-            src="/seadrift-exterior.jpg"
-            alt=""
-            aria-hidden="true"
-            fill
-            sizes="100vw"
-          />
+          <div className={styles.pheadMedia} aria-hidden="true">
+            <Image
+              src="/photos/tacos.jpg"
+              alt=""
+              fill
+              preload
+              quality={90}
+              sizes="100vw"
+            />
+          </div>
           <div className="wrap">
             <h1>
               The Menu
