@@ -123,7 +123,7 @@ export default async function Home() {
         </section>
 
         <section className={styles.happy} aria-labelledby="happy-title">
-          <Image src={barPhoto} alt="" fill placeholder="blur" sizes="100vw" className={styles.happyImg} />
+          <Image src={barPhoto} alt="" fill quality={90} sizes="100vw" className={styles.happyImg} />
           <div className={`wrap ${styles.happyBody}`}>
             <h2 id="happy-title" className={styles.happyScript}>Happy hour</h2>
             {cfg.happyHourDeal && <p className={styles.happyDeal}>{cfg.happyHourDeal}</p>}
@@ -144,7 +144,7 @@ export default async function Home() {
               {EXPERIENCE.map((card) => (
                 <li key={card.title}>
                   <Link className={styles.expCard} href={card.href}>
-                    <Image src={card.photo} alt={card.alt} fill placeholder="blur" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 240px" />
+                    <Image src={card.photo} alt={card.alt} fill quality={90} sizes={card.title === "Drinks" ? "(max-width: 1100px) 100vw, 600px" : "(max-width: 560px) 100vw, (max-width: 1100px) 100vw, 600px"} />
                     <span className={styles.expText}>
                       <b>{card.title}</b>
                       <small>{card.text}</small>
@@ -234,8 +234,8 @@ export default async function Home() {
                 src={aerial}
                 alt="Aerial view of the Seadrift building on Ocean Shore Blvd with the ocean behind it"
                 fill
-                placeholder="blur"
-                sizes="(max-width: 1240px) 93vw, 1240px"
+                quality={90}
+                sizes="(max-width: 760px) 125vw, (max-width: 1240px) 93vw, 1240px"
               />
               <svg
                 className={styles.tele}
