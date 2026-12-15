@@ -19,6 +19,7 @@ import {
   webPageNode,
   websiteNode,
 } from "@/lib/seo";
+import { ImmersivePreview } from "@/components/broadcast/ImmersivePreview";
 import { HeroVideo } from "@/components/broadcast/HeroVideo";
 import { TonightBoard } from "@/components/broadcast/TonightBoard";
 import { TOUCHTUNES_URL } from "@/lib/links";
@@ -162,6 +163,7 @@ export default async function Home() {
         </section>
 
         <TonightBoard />
+        {process.env.SEADRIFT_IMMERSIVE_DEMO === "1" && <ImmersivePreview />}
 
         <section className={styles.section} aria-labelledby="exp-title">
           <div className="wrap">
