@@ -88,10 +88,10 @@
 .acts { justify-content: center; }
 @media(max-width: 1000px) { .favoriteGrid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media(max-width: 760px) {
-  .phead { min-height: 0; align-items: end; }
-  .heroPhoto { inset: 0 0 auto; height: clamp(180px,52vw,350px); }
-  .phead::before { background: linear-gradient(0deg,#041820 0%,#041820 30%,#041820b5 51%,transparent 86%); }
-  .heroCopy { padding-top: clamp(125px,35vw,260px); padding-bottom: 45px; }
+  .phead { --menu-photo-height: clamp(190px,56.25vw,428px); min-height: 0; align-items: end; }
+  .heroPhoto { inset: 0 0 auto; height: var(--menu-photo-height); }
+  .phead::before { inset: 0 0 auto; height: var(--menu-photo-height); background: linear-gradient(180deg,transparent 55%,#041820 100%); }
+  .heroCopy { padding-top: calc(var(--menu-photo-height) + 12px); padding-bottom: 45px; }
   .heroCopy h1 { max-width: none; font-size: clamp(3.4rem,14vw,5rem); }
   .heroCopy h1 em { display: inline; }
   .heroCopy > p:not(.eyebrow) { margin: .65rem 0 1rem; font-size: .98rem; max-width: none; }

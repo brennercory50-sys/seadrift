@@ -33,10 +33,10 @@
   background:
     linear-gradient(
       90deg,
-      rgba(7, 8, 8, 0.97) 0%,
-      rgba(7, 8, 8, 0.88) 36%,
-      rgba(7, 8, 8, 0.45) 70%,
-      rgba(7, 8, 8, 0.25) 100%
+      rgba(3, 11, 16, 0.97) 0%,
+      rgba(3, 11, 16, 0.88) 36%,
+      rgba(3, 11, 16, 0.35) 70%,
+      rgba(3, 11, 16, 0.06) 100%
     ),
     linear-gradient(0deg, rgba(7, 8, 8, 0.9) 0%, rgba(7, 8, 8, 0) 42%);
 }
@@ -989,7 +989,7 @@
   }
   .heroMedia {
     inset: 0 0 auto 0;
-    aspect-ratio: 16 / 9;
+    height: clamp(190px, 56.25vw, 428px);
   }
   .heroMedia::after {
     background: linear-gradient(
@@ -1000,6 +1000,6 @@
     );
   }
   .heroBody {
-    padding-top: calc(56.25vw - 70px);
+    padding-top: calc(clamp(190px, 56.25vw, 428px) + 12px);
   }
 }

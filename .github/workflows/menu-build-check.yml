@@ -1,7 +1,9 @@
 name: Menu build check
 on:
   push:
-    branches: [redesign/menu-ocean-mobile]
+    branches: [redesign/menu-ocean-mobile, fix/photo-clarity]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
