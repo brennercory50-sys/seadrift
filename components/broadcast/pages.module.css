@@ -33,9 +33,9 @@
   background:
     linear-gradient(
       90deg,
-      rgba(3, 11, 16, 0.9) 0%,
-      rgba(3, 11, 16, 0.8) 35%,
-      rgba(3, 11, 16, 0.28) 65%,
+      rgba(3, 11, 16, 0.97) 0%,
+      rgba(3, 11, 16, 0.88) 36%,
+      rgba(3, 11, 16, 0.35) 70%,
       rgba(3, 11, 16, 0.06) 100%
     ),
     linear-gradient(0deg, rgba(7, 8, 8, 0.9) 0%, rgba(7, 8, 8, 0) 42%);
@@ -694,23 +694,17 @@
 
 @media (max-width: 760px) {
   .hero {
-    --mobile-photo-height: clamp(190px, 56.25vw, 428px);
     min-height: 0;
   }
 
-  /* Preserve the landscape composition rather than stretching the photo
-     over the entire tall mobile text and CTA stack. */
-  .heroMedia {
-    inset: 0 0 auto;
-    height: var(--mobile-photo-height);
-  }
-
   .heroMedia::after {
-    background: linear-gradient(180deg, transparent 50%, var(--deep) 100%);
+    background:
+      linear-gradient(90deg, rgba(7, 8, 8, 0.95) 0%, rgba(7, 8, 8, 0.7) 100%),
+      linear-gradient(0deg, rgba(7, 8, 8, 0.9) 0%, rgba(7, 8, 8, 0) 50%);
   }
 
   .heroBody {
-    padding: calc(var(--mobile-photo-height) - 24px) 0 28px;
+    padding: 34px 0 36px;
   }
 
   .crumbs ol {
@@ -983,4 +977,29 @@
   padding: 10px 14px;
   color: #c3c9cc;
   font-size: 15px;
+}
+
+/* Phones: a wide photo stretched to fill a tall header gets blown up
+   about 3x and turns blurry. Show it whole as a banner across the top
+   instead (sharp at that size), fading into the dark page, with the
+   headline starting just below it. */
+@media (max-width: 760px) {
+  .hero {
+    min-height: 0;
+  }
+  .heroMedia {
+    inset: 0 0 auto 0;
+    height: clamp(190px, 56.25vw, 428px);
+  }
+  .heroMedia::after {
+    background: linear-gradient(
+      180deg,
+      rgba(7, 8, 8, 0.35) 0%,
+      rgba(7, 8, 8, 0.15) 45%,
+      var(--deep) 100%
+    );
+  }
+  .heroBody {
+    padding-top: calc(clamp(190px, 56.25vw, 428px) + 12px);
+  }
 }

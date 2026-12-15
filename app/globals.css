@@ -603,6 +603,9 @@ footer a:hover {
 
 .dock .btn {
   flex: 1;
+  min-width: 0;
+  padding-inline: 0.4rem;
+  white-space: nowrap;
 }
 
 @media (max-width: 760px) {
@@ -655,4 +658,12 @@ footer a:hover {
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* Swaying palm: the logo leans gently back and forth as you scroll. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .logo .logo-img { transform-origin: 15% 90%; animation: sway linear both; animation-timeline: scroll(root); }
+    @keyframes sway { 0%,50%,100% { rotate: 0deg; } 25% { rotate: -2.5deg; } 75% { rotate: 2.5deg; } }
+  }
 }

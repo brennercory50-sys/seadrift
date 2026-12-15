@@ -21,6 +21,7 @@ import {
 } from "@/lib/seo";
 import { HeroVideo } from "@/components/broadcast/HeroVideo";
 import { TonightBoard } from "@/components/broadcast/TonightBoard";
+import { TOUCHTUNES_URL } from "@/lib/links";
 import { CountUp } from "@/components/broadcast/CountUp";
 import { DayStrip } from "@/components/broadcast/DayStrip";
 import { DAY_NAMES, weeklyShow } from "@/lib/schedule";
@@ -102,9 +103,15 @@ export default async function Home() {
                 <Link className={`${styles.btn} ${styles.btnTeal}`} href="/menu">
                   View the menu
                 </Link>
-                <a className={`${styles.btn} ${styles.btnWhite}`} href={TEL}>
-                  Call {PHONE}
-                </a>
+                {feedIsDown(games) ? (
+                  <a className={`${styles.btn} ${styles.btnWhite}`} href={TEL}>
+                    Call {PHONE}
+                  </a>
+                ) : (
+                  <a className={`${styles.btn} ${styles.btnWhite}`} href="#games">
+                    Today&apos;s games
+                  </a>
+                )}
               </div>
             </div>
           </div>
@@ -120,40 +127,6 @@ export default async function Home() {
             {liveDays && <li><b>Live music</b><span>{liveDays}</span></li>}
             <li><b>{cfg.labels.closes}</b><span>Open till</span></li>
           </ul>
-        </section>
-
-        <section className={styles.happy} aria-labelledby="happy-title">
-          <Image src={barPhoto} alt="" fill quality={90} sizes="100vw" className={styles.happyImg} />
-          <div className={`wrap ${styles.happyBody}`}>
-            <h2 id="happy-title" className={styles.happyScript}>Happy hour</h2>
-            {cfg.happyHourDeal && <p className={styles.happyDeal}>{cfg.happyHourDeal}</p>}
-            <p className={styles.happyWhen}>
-              <span>Every day<b>{cfg.labels.happyHour}</b></span>
-              {cfg.happyHourAllDaySunday && <span>All day<b>Sunday</b></span>}
-            </p>
-          </div>
-        </section>
-
-        <TonightBoard />
-
-        <section className={styles.section} aria-labelledby="exp-title">
-          <div className="wrap">
-            <p className={styles.kicker}>Your night. Your way.</p>
-            <h2 id="exp-title" className={styles.bigTitle}>The Seadrift experience</h2>
-            <ul className={styles.expGrid}>
-              {EXPERIENCE.map((card) => (
-                <li key={card.title}>
-                  <Link className={styles.expCard} href={card.href}>
-                    <Image src={card.photo} alt={card.alt} fill quality={90} sizes="(max-width: 1100px) 100vw, 600px" />
-                    <span className={styles.expText}>
-                      <b>{card.title}</b>
-                      <small>{card.text}</small>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
         </section>
 
         {/* If the scoreboard feed is down, show nothing instead of an error. */}
@@ -176,6 +149,40 @@ export default async function Home() {
           </section>
         )}
 
+        <section className={styles.happy} aria-labelledby="happy-title">
+          <Image src={barPhoto} alt="" fill placeholder="blur" quality={90} sizes="100vw" className={styles.happyImg} />
+          <div className={`wrap ${styles.happyBody}`}>
+            <h2 id="happy-title" className={styles.happyScript}>Happy hour</h2>
+            {cfg.happyHourDeal && <p className={styles.happyDeal}>{cfg.happyHourDeal}</p>}
+            <p className={styles.happyWhen}>
+              <span>Every day<b>{cfg.labels.happyHour}</b></span>
+              {cfg.happyHourAllDaySunday && <span>All day<b>Sunday</b></span>}
+            </p>
+          </div>
+        </section>
+
+        <TonightBoard />
+
+        <section className={styles.section} aria-labelledby="exp-title">
+          <div className="wrap">
+            <p className={styles.kicker}>Your night. Your way.</p>
+            <h2 id="exp-title" className={styles.bigTitle}>The Seadrift experience</h2>
+            <ul className={styles.expGrid}>
+              {EXPERIENCE.map((card) => (
+                <li key={card.title}>
+                  <Link className={styles.expCard} href={card.href}>
+                    <Image src={card.photo} alt={card.alt} fill placeholder="blur" quality={90} sizes={card.href === "/drinks" ? "(max-width: 1100px) 100vw, 560px" : "(max-width: 560px) 100vw, (max-width: 1100px) 60vw, 560px"} />
+                    <span className={styles.expText}>
+                      <b>{card.title}</b>
+                      <small>{card.text}</small>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         <section className={styles.section} id="events" aria-label="Weekly schedule">
           <div className="wrap">
             <SectionHead kick="The weekly lineup" title="Something" accent="every night">
@@ -189,6 +196,14 @@ export default async function Home() {
               </div>
             </SectionHead>
             <DayStrip />
+            <a className={styles.jukebox} href={TOUCHTUNES_URL} target="_blank" rel="noopener">
+              <span aria-hidden="true">♫</span>
+              <span>
+                <b>Pick the next song</b>
+                <small>Play the jukebox from your phone with the TouchTunes app</small>
+              </span>
+              <i aria-hidden="true">›</i>
+            </a>
           </div>
         </section>
 
@@ -234,6 +249,7 @@ export default async function Home() {
                 src={aerial}
                 alt="Aerial view of the Seadrift building on Ocean Shore Blvd with the ocean behind it"
                 fill
+                placeholder="blur"
                 quality={90}
                 sizes="(max-width: 760px) 125vw, (max-width: 1240px) 93vw, 1240px"
               />

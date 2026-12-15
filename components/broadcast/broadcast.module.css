@@ -141,12 +141,12 @@
 
 .heroMedia::before {
   background:
-    linear-gradient(90deg, rgba(5, 18, 26, 0.85) 0%, rgba(5, 18, 26, 0.60) 38%, rgba(5, 18, 26, 0.04) 78%),
+    linear-gradient(90deg, rgba(5, 18, 26, 0.92) 0%, rgba(5, 18, 26, 0.78) 42%, rgba(5, 18, 26, 0.10) 85%),
     linear-gradient(0deg, rgba(5, 18, 26, 0.8), transparent 30%),
     linear-gradient(180deg, rgba(5, 18, 26, 0.55), transparent 20%);
 }
 
-/* Faint scan lines, like a TV picture. */
+/* No scanline texture over photography. */
 .heroMedia::after {
   background: none;
 }
@@ -1810,7 +1810,7 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(90deg, rgba(3, 11, 16, 0.90) 0%, rgba(3, 11, 16, 0.66) 55%, rgba(3, 11, 16, 0.26) 100%);
+  background: linear-gradient(90deg, rgba(3, 11, 16, 0.94) 0%, rgba(3, 11, 16, 0.78) 55%, rgba(3, 11, 16, 0.26) 100%);
 }
 
 .happyBody {
@@ -2230,18 +2230,18 @@
 
 @keyframes drift {
   to {
-    translate: 0 8vh;
+    translate: 0 2vh;
     scale: 1.04;
   }
 }
 
 @keyframes pan {
   from {
-    translate: 0 -8%;
+    translate: 0 -2%;
     scale: 1.02;
   }
   to {
-    translate: 0 8%;
+    translate: 0 2%;
     scale: 1.02;
   }
 }
@@ -2411,33 +2411,126 @@
   box-shadow: 0 0 26px rgba(0, 229, 223, 0.25);
 }
 
+/* Jump links (like "Today's games") land below the sticky header. */
+.section {
+  /* The page already keeps 140px clear for the header; pull the jump
+     back so the section's label, not its padding, lands under it. */
+  scroll-margin-top: -60px;
+}
 
-/* Photo clarity: keep the wide video in a proportionate top panel on
-   phones, with copy over the solid continuation of the hero. */
+/* Phones: the video's play/pause button moves up beside the "Open now"
+   badge so it no longer sits on the "View the menu" button. */
 @media (max-width: 760px) {
-  .hero {
-    --mobile-hero-media: clamp(250px, 72vw, 490px);
-  }
-  .heroMedia {
-    inset: 0 0 auto;
-    height: var(--mobile-hero-media);
-    animation: none;
-  }
-  .heroMedia::before {
-    background: linear-gradient(180deg, rgba(5, 18, 26, 0.42), transparent 36%, rgba(5, 18, 26, 0.10) 58%, var(--deep) 100%);
-  }
-  .heroTop {
-    min-height: 38px;
-  }
-  .heroBody {
-    padding-top: max(20px, calc(var(--mobile-hero-media) - 155px));
-  }
   .heroToggle {
-    top: calc(var(--mobile-hero-media) - 64px);
+    top: 128px;
     bottom: auto;
   }
+}
+
+/* Times on the weekly lineup cards. */
+.dayTime {
+  font: 700 15px/1.2 var(--fd);
+  letter-spacing: 0.04em;
+  color: var(--teal);
+}
+
+.dayHappy {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.dayHappy b {
+  font: 700 15px/1.2 var(--fd);
+  letter-spacing: 0.04em;
+  color: var(--amber);
+  white-space: nowrap;
+}
+
+/* ---------- Jukebox link ---------- */
+.jukebox {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 22px;
+  padding: 16px 20px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: rgba(244, 182, 93, 0.08);
+  color: var(--paper);
+  text-decoration: none;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.jukebox > span:first-child { font-size: 30px; color: var(--amber); }
+.jukebox b { display: block; font: 800 20px/1.1 var(--fd); text-transform: uppercase; }
+.jukebox small { color: var(--muted); font-size: 14px; }
+.jukebox i { margin-left: auto; font-style: normal; font-size: 28px; color: var(--amber); }
+.jukebox:hover, .jukebox:focus-visible { transform: translateY(-3px); border-color: var(--amber); box-shadow: 0 10px 30px rgba(244, 182, 93, 0.2); }
+
+/* ---------- Five extra interactions ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* 1. Bottle-cap buttons: press in, spring back. */
+  .btn:active, :global(.btn):active, .jukebox:active { animation: cap 0.35s cubic-bezier(.3,1.6,.5,1); }
+  @keyframes cap { 0% { scale: 1; } 35% { scale: 0.92; } 100% { scale: 1; } }
+
+  /* 4. Jukebox note bounces to the beat. */
+  .jukebox > span:first-child { display: inline-block; animation: beat 0.9s ease-in-out infinite; }
+  @keyframes beat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* 2. Neon flicker-on: section headings switch on like a neon sign. */
+    .head h2 { animation: neon linear both; animation-timeline: view(); animation-range: entry 10% entry 70%; }
+    @keyframes neon {
+      0% { opacity: 0.15; text-shadow: none; }
+      20% { opacity: 1; text-shadow: 0 0 18px var(--teal); }
+      28% { opacity: 0.3; text-shadow: none; }
+      45% { opacity: 1; text-shadow: 0 0 22px var(--teal); }
+      52% { opacity: 0.5; }
+      100% { opacity: 1; text-shadow: 0 0 12px rgba(0, 229, 223, 0.35); }
+    }
+    /* 3. Scoreboard flip: the stats flip down into place. */
+    .stats li { animation: flip linear both; animation-timeline: view(); animation-range: entry 20% entry 80%; transform-origin: top; }
+    @keyframes flip { from { transform: perspective(500px) rotateX(-90deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* 5. Slow sunset: the page warms from day to sunset to night as you scroll. */
+    .home::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      animation: sunset linear both;
+      animation-timeline: scroll(root);
+    }
+    @keyframes sunset {
+      0% { background: transparent; }
+      45% { background: rgba(244, 140, 60, 0.12); }
+      75% { background: rgba(190, 60, 90, 0.1); }
+      100% { background: rgba(3, 11, 16, 0.35); }
+    }
+  }
+}
+
+/* Photo clarity: keep controls and text outside the video crop on phones. */
+@media (max-width: 760px) {
+  .hero { --mobile-hero-media: clamp(250px, 72vw, 490px); }
+  .heroMedia { inset: 0 0 auto; height: var(--mobile-hero-media); animation: none; }
+  .heroMedia::before { background: linear-gradient(180deg, rgba(5,18,26,.42), transparent 36%, rgba(5,18,26,.10) 58%, var(--deep) 100%); }
+  .heroTop { min-height: 38px; }
+  .heroBody { padding-top: max(20px, calc(var(--mobile-hero-media) - 130px)); }
+  .heroToggle { top: calc(var(--mobile-hero-media) - 60px); bottom: auto; }
   .happyImg { animation: none; }
 }
-@media (hover: none) {
-  .expCard:hover img { transform: none; }
-}
+@media (hover: none) { .expCard:hover img { transform: none; } }
