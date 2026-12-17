@@ -8,7 +8,7 @@ import { CartButton } from "./CartButton";
 import { useSiteData } from "./SiteData";
 import logo from "@/public/brand/seadrift-logo-on-dark.png";
 
-/* The logo links home, so there's no separate Home link. */
+/* Six primary destinations match the reference; all existing routes remain in the drawer. */
 const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/menu", label: "Menu" },
@@ -21,6 +21,8 @@ const NAV_LINKS = [
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
+
+const PRIMARY_LINKS = NAV_LINKS.filter(link => ["/", "/menu", "/game-day", "/specials", "/events", "/contact"].includes(link.href));
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -99,7 +101,7 @@ export function SiteHeader() {
             />
           </Link>
           <nav className="main" aria-label="Main">
-            {NAV_LINKS.map((link) => (
+            {PRIMARY_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
