@@ -134,3 +134,7 @@
 .price{color:#e5ffff;text-shadow:0 0 9px #00d2df55;}
 .favoriteBody{padding:.8rem;}
 @media(max-width:760px){.categoryRail{border-radius:12px;}.msec{padding:.9rem;}.item{padding:.75rem 0;}}
+
+.categoryLink{display:flex;align-items:center;flex:0 0 auto;padding:.65rem .95rem;min-height:44px;border:1px solid #23838c;border-radius:10px;background:#07171f;color:#f4f9fa;font:800 .94rem/1 var(--font-display),sans-serif;text-transform:uppercase}
+.categoryLink:hover{border-color:var(--foam)}
+@media(min-width:1050px){.fullMenu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.fullMenu .msec{margin:0;padding:clamp(14px,1.5vw,22px)}.fullMenu .items{grid-template-columns:1fr}.fullMenu .empty{grid-column:1/-1}}
