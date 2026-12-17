@@ -180,7 +180,7 @@ export function GamesBoard({ initial, detailed = false }: { initial: Board; deta
   // A league picked earlier may have no games left after a refresh.
   const active = league !== "all" && leagues.some((entry) => entry.key === league) ? league : "all";
   // Live games first, then what's coming up, finals last.
-  const ORDER = { live: 0, pre: 1, post: 2 } as Record<string, number>;
+  const ORDER = { live: 0, pre: 1, final: 2 } as Record<string, number>;
   const games = (active === "all" ? board.games : board.games.filter((game) => game.league === active))
     .slice()
     .sort((a, b) => (ORDER[a.state] ?? 1) - (ORDER[b.state] ?? 1));
@@ -241,9 +241,9 @@ export function GamesBoard({ initial, detailed = false }: { initial: Board; deta
           {liveGames.length ? <ul className={styles.grid}>{liveGames.map(game => <GameCard key={game.id} game={game} />)}</ul> : <p className={styles.empty}>No games currently live for this selection.</p>}
           <div className={styles.scheduleSplit}>
             <section className={styles.schedulePanel}>
-              <h3>Today's games</h3>
+              <h3>Today&apos;s games</h3>
               {otherGames.length ? <ul className={styles.scheduleRows}>{(showAll ? otherGames : otherGames.slice(0, FIRST_LOOK)).map(game => <li key={game.id}>
-                <span>{statusText(game)}</span><div><b>{game.away.name} vs {game.home.name}</b>{game.state === "final" && <small>{game.away.score ?? "–"} – {game.home.score ?? "–"}</small>}{game.tv.length > 0 && <small>{game.tv.join(" · ")}</small>}</div><small>{game.leagueLabel}</small>
+                <span>{statusText(game)}</span><div><b>{game.away.name} {game.neutral ? "vs" : "at"} {game.home.name}</b>{game.state === "final" && <small>{game.away.score ?? "–"} – {game.home.score ?? "–"}</small>}{game.tv.length > 0 && <small>{game.tv.join(" · ")}</small>}{game.note && <small>{game.note}</small>}</div><small>{game.leagueLabel}</small>
               </li>)}</ul> : <p>All scheduled games in this selection are live.</p>}
               {otherGames.length > FIRST_LOOK && <button type="button" className={styles.scheduleMore} onClick={() => setShowAll(open => !open)}>{showAll ? "Show fewer" : "Full schedule"}</button>}
             </section>
