@@ -679,3 +679,10 @@ footer a:hover {
 
 /* Public footer: decorative coastal wave, without modifying the brand artwork. */
 footer#contact{background:linear-gradient(180deg,#02090d50,#02090df2 55%),url("/pixel-perfect/wave-edge.svg") center top/100% 125px no-repeat,#02090d;padding-top:clamp(70px,9vw,120px);border-top:1px solid #24747c}
+
+/* Primary routes match the reference. The full navigation drawer remains available at every size. */
+.site-header .burger{display:grid;place-items:center;flex:none;margin-left:0;min-width:44px;min-height:44px;border:0;background:transparent;font-size:1.8rem}
+.site-header .wrap{gap:clamp(.7rem,1.6vw,1.5rem)}
+.site-header nav.main{gap:clamp(.6rem,1.4vw,1.25rem)}
+.site-header #mnav.open{max-height:min(70vh,560px);overflow-y:auto}
+@media(max-width:1080px){.site-header .burger{margin-left:auto}}
