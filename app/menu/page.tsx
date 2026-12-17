@@ -93,7 +93,7 @@ export default function MenuPage() {
           </div>
           <div className={`wrap ${styles.heroCopy}`}>
             <p className={styles.eyebrow}>Straight from the kitchen</p>
-            <h1 id="menu-title">Food <em>menu.</em></h1>
+            <h1 id="menu-title">Our <em>menu.</em></h1>
             <p>Bar favorites · Game-day eats · Late-night bites</p>
             <div className={styles.heroActions}>
               <a href="#full-menu" className="btn btn-brand">Explore the menu</a>
