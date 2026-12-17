@@ -12,9 +12,9 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
-# Existing routes. Food and drinks are separate; specials appear on menu/events.
+# Existing routes. Food and drinks are separate; specials has a dedicated route.
 ROUTES = {"home": "/", "food": "/menu", "drinks": "/drinks",
-          "sports": "/game-day", "specials": "/menu", "entertainment": "/events",
+          "sports": "/game-day", "specials": "/specials", "entertainment": "/events",
           "contact": "/contact"}
 VIEWPORTS = {"desktop": (1440, 900), "iphone-viewport": (390, 844),
              "android-viewport": (360, 800), "tablet": (768, 1024)}
