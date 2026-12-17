@@ -2549,3 +2549,13 @@
 .party{background:linear-gradient(0deg,#030c12bd,#020b0f50),url("/photos/beach.jpg") center 65%/cover;}
 @media(min-width:1000px){.expCard{aspect-ratio:16/11;}.dayStrip{gap:8px;}.dayCard{padding:13px 10px;}}
 @media(max-width:760px){.section{padding-block:26px;}.head h2{font-size:clamp(31px,8vw,44px);}.head{gap:12px;}.btn{min-height:44px;}.h1Line{overflow-wrap:normal;}.dayCard{min-width:0;}}
+
+/* Reference composition: illuminated horizon, restrained depth, genuine photo/video underneath. */
+.hero::after{background:url("/pixel-perfect/wave-edge.svg") bottom center/100% 100% no-repeat;height:clamp(60px,10vw,145px);opacity:.85;pointer-events:none}
+.section::before{height:18px;background:url("/pixel-perfect/chrome-rule.svg") center/100% 100% no-repeat;box-shadow:none}
+.hero h1{font-size:clamp(44px,5.5vw,86px);line-height:.98}
+.hero h1 .h1Script{font-size:1.05em;line-height:1.04;white-space:normal}
+.hero .copy{max-width:min(690px,100%)}
+.stats{background:linear-gradient(180deg,#071a21,#02090c);border-block:1px solid #237883}
+.bigTitle{font-family:Georgia,"Times New Roman",serif;font-style:italic;text-shadow:0 2px 0 #68757d,0 4px 12px #000}
+@media(max-width:760px){.hero h1{font-size:clamp(33px,10vw,62px);line-height:1.02}.hero h1 .h1Script{font-size:1.03em}.hero::after{height:75px}.section::before{height:12px}}
