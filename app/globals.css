@@ -676,3 +676,6 @@ footer a:hover {
 .site-header .btn-brand{border-radius:999px;border:1px solid #77faff;background:linear-gradient(180deg,#aaffff,#15dfe6 34%,#0098a4);color:#001316;box-shadow:inset 0 1px 2px #e7ffff,0 0 12px #00d7e34d;}
 .site-header .burger{color:#52f5f7;}
 .site-header #mnav{background:#041316;border-color:#227c85;}
+
+/* Public footer: decorative coastal wave, without modifying the brand artwork. */
+footer#contact{background:linear-gradient(180deg,#02090d50,#02090df2 55%),url("/pixel-perfect/wave-edge.svg") center top/100% 125px no-repeat,#02090d;padding-top:clamp(70px,9vw,120px);border-top:1px solid #24747c}
