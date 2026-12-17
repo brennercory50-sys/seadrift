@@ -25,7 +25,9 @@ import { TOUCHTUNES_URL } from "@/lib/links";
 import { CountUp } from "@/components/broadcast/CountUp";
 import { DayStrip } from "@/components/broadcast/DayStrip";
 import { DAY_NAMES, weeklyShow } from "@/lib/schedule";
-import { getBarConfig } from "@/lib/server/content";
+import { getBarConfig, specialsOn, tonightOn, today } from "@/lib/server/content";
+import { closureFor } from "@/lib/schedule";
+import { weekdayOf } from "@/lib/content/time";
 import aerial from "@/public/photos/aerial.jpg";
 import barPhoto from "@/public/photos/bar.jpg";
 import mainRoom from "@/public/photos/main-room.jpg";
@@ -65,11 +67,20 @@ function jsonLd() {
 const FAVORITE_IDS = ["touchdown-wings", "seadrift-sampler", "gator-bites", "swiss-burger"];
 
 export default async function Home() {
-  const { DIRECTIONS_URL, PHONE, TEL } = facts();
+  const { DIRECTIONS_URL, PHONE, TEL, ADDRESS, HOURS } = facts();
   const FAVORITES = featuredItems(FAVORITE_IDS);
   const sports = getSports();
   const games = await getGamesBoard(new Date(), sports.leagues);
   const cfg = getBarConfig();
+  const day = today();
+  const closed = closureFor(day, cfg)?.closed;
+  const weekly = cfg.week.find(entry => entry.day === weekdayOf(day));
+  const tonight = tonightOn(day);
+  const daily = closed ? [] : [
+    ...specialsOn(day).map(s => ({ name: s.title, detail: s.detail, price: s.price })),
+    ...(tonight?.foodSpecials ?? []), ...(tonight?.drinkSpecials ?? []),
+    ...(weekly?.allDay ? [{ name: weekly.allDay.title, detail: weekly.allDay.detail, price: undefined }] : [])
+  ];
   const show = weeklyShow(cfg);
   const liveDays = cfg.week
     .filter((entry) => /live/i.test(entry.night?.title ?? ""))
@@ -130,6 +141,26 @@ export default async function Home() {
           </ul>
         </section>
 
+        <section className={styles.section} aria-labelledby="daily-preview">
+          <div className={`wrap ${styles.specialPreview}`}>
+            <div>
+              <SectionHead id="daily-preview" kick="What's on today" title="Daily" accent="specials" />
+              <Link className={`${styles.btn} ${styles.btnWhite}`} href="/specials">See all specials</Link>
+            </div>
+            <div className={styles.specialPreviewGrid}>
+              {closed ? <p>Closed today. See the weekly lineup for upcoming specials.</p> : <>
+                {daily.slice(0,2).map((offer,index) => <Link href="/specials" className={styles.specialPreviewCard} key={index}>
+                  <b>{offer.name}</b>{offer.detail && <small>{offer.detail}</small>}{offer.price && <strong>{offer.price}</strong>}
+                </Link>)}
+                <Link href="/happy-hour" className={styles.specialPreviewCard}>
+                  <Image src={barPhoto} alt="" fill sizes="(max-width: 760px) 90vw, 300px" />
+                  <b>Happy hour</b><small>{cfg.happyHourDeal} · {weekly?.day === 0 && cfg.happyHourAllDaySunday ? "All day" : cfg.labels.happyHour}</small>
+                </Link>
+              </>}
+            </div>
+          </div>
+        </section>
+
         {/* If the scoreboard feed is down, show nothing instead of an error. */}
         {!feedIsDown(games) && (
           <section
@@ -163,27 +194,7 @@ export default async function Home() {
         </section>
 
         <TonightBoard />
-        <div className="wrap" style={{paddingBlock: "16px", textAlign: "center"}}><Link className={`${styles.btn} ${styles.btnTeal}`} href="/specials">View all daily specials</Link></div>
-
-        <section className={styles.section} aria-labelledby="exp-title">
-          <div className="wrap">
-            <p className={styles.kicker}>Your night. Your way.</p>
-            <h2 id="exp-title" className={styles.bigTitle}>The Seadrift experience</h2>
-            <ul className={styles.expGrid}>
-              {EXPERIENCE.map((card) => (
-                <li key={card.title}>
-                  <Link className={styles.expCard} href={card.href}>
-                    <Image src={card.photo} alt={card.alt} fill placeholder="blur" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 240px" />
-                    <span className={styles.expText}>
-                      <b>{card.title}</b>
-                      <small>{card.text}</small>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        
 
         <section className={styles.section} id="events" aria-label="Weekly schedule">
           <div className="wrap">
@@ -206,6 +217,26 @@ export default async function Home() {
               </span>
               <i aria-hidden="true">›</i>
             </a>
+          </div>
+        </section>
+
+        <section className={styles.section} aria-labelledby="exp-title">
+          <div className="wrap">
+            <p className={styles.kicker}>Your night. Your way.</p>
+            <h2 id="exp-title" className={styles.bigTitle}>The Seadrift experience</h2>
+            <ul className={styles.expGrid}>
+              {EXPERIENCE.map((card) => (
+                <li key={card.title}>
+                  <Link className={styles.expCard} href={card.href}>
+                    <Image src={card.photo} alt={card.alt} fill placeholder="blur" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 240px" />
+                    <span className={styles.expText}>
+                      <b>{card.title}</b>
+                      <small>{card.text}</small>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -275,15 +306,15 @@ export default async function Home() {
               </div>
               <div className={styles.locbar}>
                 <address className={styles.locAddress}>
-                  <b>1368 Ocean Shore Blvd</b>
-                  <span>Ormond Beach, FL 32176</span>
+                  <b>{ADDRESS.street}</b>
+                  <span>{ADDRESS.city}, {ADDRESS.region} {ADDRESS.postalCode}</span>
                 </address>
                 <div className={styles.locHours}>
-                  Open daily 11AM – 2AM
+                  Open daily {HOURS.open}
                   <br />
-                  Full menu till 1AM
+                  Full menu {HOURS.kitchen}
                   <br />
-                  Fried food till 2AM
+                  Fried food only {HOURS.lateKitchen}
                 </div>
               </div>
               <div className={styles.locbtns}>
