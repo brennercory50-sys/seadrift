@@ -92,8 +92,9 @@ export default async function Home() {
             <div className={styles.copy}>
               <h1 id="hero-title">
                 <span className={styles.eyebrow}>Seadrift Sports Bar &amp; Grill · Ormond Beach</span>
-                <span className={styles.h1Line}>Eat. Drink.</span>
-                <span className={styles.h1Script}>Game on.</span>
+                <span className={styles.h1Line}>Good food.</span>
+                <span className={styles.h1Script}>Cold drinks.</span>
+                <span className={styles.h1Line}>Live sports.</span>
               </h1>
               <p>
                 42 screens with every NFL and college game, pool and darts all day, and
@@ -162,6 +163,7 @@ export default async function Home() {
         </section>
 
         <TonightBoard />
+        <div className="wrap" style={{paddingBlock: "16px", textAlign: "center"}}><Link className={`${styles.btn} ${styles.btnTeal}`} href="/specials">View all daily specials</Link></div>
 
         <section className={styles.section} aria-labelledby="exp-title">
           <div className="wrap">
