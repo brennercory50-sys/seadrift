@@ -2522,3 +2522,30 @@
     }
   }
 }
+
+
+/* Project Pixel Perfect — 2026-12-17 approved coastal reference pass.
+ * Decorative styling only: retain source photos, data, links and controls. */
+.home{background:radial-gradient(ellipse at 45% 0%,#08313b 0%,#02090d 43%,#010709 100%);}
+.h1Line{color:#e9eef0;font-family:Georgia,"Times New Roman",serif;font-weight:800;font-style:italic;letter-spacing:-.035em;text-shadow:0 1px 0 #fff,0 2px 0 #8d969c,0 4px 0 #354047,0 8px 15px #000;transform:none;}
+.h1Accent,.h1Script{color:#25ecf0;text-shadow:0 2px 0 #05767b,0 0 20px #00dfe560,0 5px 8px #000;}
+.head h2,.party h2{color:#e9eef0;font-family:Georgia,"Times New Roman",serif;font-weight:800;font-style:italic;letter-spacing:-.035em;text-shadow:0 1px 0 #fff,0 2px 0 #8d969c,0 4px 0 #354047,0 8px 15px #000;transform:none;}
+.head h2 em{color:#29e6e9;text-shadow:0 0 16px #09e2e680;}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+.h1Line:not(.h1Accent),.head h2:not(:has(em)),.party h2{background:linear-gradient(180deg,#fff 0%,#bdc5cb 30%,#f8fcff 43%,#697780 50%,#ecf3f7 72%,#9ca7af 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 2px 0 #65717a) drop-shadow(0 4px 5px #000);}
+}
+.btn{border-radius:999px;border:1px solid #6bf9ff;min-height:44px;box-shadow:inset 0 1px 2px #e4ffffa8,0 0 16px #00dce850;}
+.btnTeal{background:linear-gradient(180deg,#b1ffff 0%,#12edf5 22%,#00969f 75%,#21e5e9 100%);color:#001619;}
+.btnWhite{background:linear-gradient(180deg,#173a40,#041316 65%);color:#fff;}
+.section{padding-block:clamp(24px,3.5vw,54px);border-top:1px solid #16818c75;}
+.section::before{height:3px;background:linear-gradient(90deg,transparent,#00d3dd 22%,#d8ffff 49%,#00d3dd 72%,transparent);box-shadow:0 0 13px #00d3dd80;}
+.head{margin-bottom:clamp(16px,2vw,28px);}
+.head h2{font-size:clamp(32px,4.1vw,62px);}
+.expCard{border-color:#24cbd1;box-shadow:0 0 14px #00dce833,inset 0 1px 2px #ddffff66;}
+.expCard::before{background:linear-gradient(0deg,#020a0df5 0%,#020b0fa8 29%,transparent 72%);}
+.dayCard,.food{border:1px solid #35e9ed;border-radius:16px;background:linear-gradient(160deg,#163b44b0,#041519f5 40%,#02090c);box-shadow:inset 0 1px 2px #c4ffff80,inset 0 0 18px #00dce91a,0 0 15px #00e5df26;}
+.dayName{color:#62f9fa;text-shadow:0 0 10px #00ceda75;}
+.dayCard[data-today]{box-shadow:inset 0 0 22px #00dce92a,0 0 18px #00e5df55;}
+.party{background:linear-gradient(0deg,#030c12bd,#020b0f50),url("/photos/beach.jpg") center 65%/cover;}
+@media(min-width:1000px){.expCard{aspect-ratio:16/11;}.dayStrip{gap:8px;}.dayCard{padding:13px 10px;}}
+@media(max-width:760px){.section{padding-block:26px;}.head h2{font-size:clamp(31px,8vw,44px);}.head{gap:12px;}.btn{min-height:44px;}.h1Line{overflow-wrap:normal;}.dayCard{min-width:0;}}
