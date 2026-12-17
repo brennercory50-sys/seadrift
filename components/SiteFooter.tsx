@@ -40,6 +40,7 @@ export function SiteFooter() {
               <li>
                 <Link href="/happy-hour">Happy Hour</Link>
               </li>
+              <li><Link href="/specials">Daily Specials</Link></li>
               <li>
                 <Link href="/game-day">Game Day</Link>
               </li>
