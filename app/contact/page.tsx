@@ -16,7 +16,7 @@ import {
   type Crumb,
 } from "@/lib/seo";
 import Image from "next/image";
-import bar from "@/public/photos/bar.jpg";
+import beach from "@/public/photos/beach.jpg";
 import storefront from "@/public/seadrift-exterior.jpg";
 
 const PATH = "/contact";
@@ -35,13 +35,13 @@ function jsonLd() {
   return graph([
     businessNode(),
     websiteNode,
-    webPageNode({ path: PATH, name: TITLE, description: DESCRIPTION, type: "ContactPage", image: "/photos/bar.jpg" }),
+    webPageNode({ path: PATH, name: TITLE, description: DESCRIPTION, type: "ContactPage", image: "/photos/beach.jpg" }),
     breadcrumbNode(PATH, CRUMBS),
   ]);
 }
 
 export default function ContactPage() {
-  const { PHONE, TEL, EMAIL, ADDRESS, DIRECTIONS_URL, HOURS } = facts();
+  const { PHONE, TEL, EMAIL, ADDRESS, DIRECTIONS_URL, MAP_EMBED_URL, HOURS } = facts();
   return (
     <>
       <JsonLd data={jsonLd()} />
@@ -67,7 +67,7 @@ export default function ContactPage() {
               </a>
             </>
           }
-          photo={bar}
+          photo={beach}
           stats={[
             { label: "Open daily", value: HOURS.open },
             { label: "Phone", value: PHONE },
@@ -80,9 +80,23 @@ export default function ContactPage() {
             <Image src={storefront} alt="SeaDrift exterior" sizes="(max-width: 700px) 90vw, 50vw" style={{width:"100%",height:"auto",borderRadius:16,border:"1px solid #38dce4"}} />
             <div className={pages.formCard}>
               <h2>Venue information</h2>
-              <p>{ADDRESS.street}</p><p>{HOURS.open}</p>
+              <p>{ADDRESS.street}<br />{ADDRESS.city}, {ADDRESS.region} {ADDRESS.postalCode}</p><p>Open daily {HOURS.open}</p>
               <p><a href={TEL}>{PHONE}</a></p><p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
               <a className={`${styles.btn} ${styles.btnTeal}`} href={DIRECTIONS_URL}>Get directions</a>
+            </div>
+          </div>
+          <div className={`wrap ${pages.contactGrid} ${pages.contactSecond}`}>
+            <div className={pages.mapPanel}>
+              <iframe title="Map to SeaDrift Sports Bar & Grill" src={MAP_EMBED_URL} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+              <a className={`${styles.btn} ${styles.btnTeal}`} href={DIRECTIONS_URL}>Get directions</a>
+            </div>
+            <div className={pages.formCard}>
+              <h2>Quick contact</h2>
+              <div className={pages.quickActions}>
+                <a className={`${styles.btn} ${styles.btnWhite}`} href={TEL}>Call now</a>
+                <a className={`${styles.btn} ${styles.btnWhite}`} href={`mailto:${EMAIL}`}>Email us</a>
+                <a className={`${styles.btn} ${styles.btnWhite}`} href="#party">Party inquiry</a>
+              </div>
             </div>
           </div>
         </section>
