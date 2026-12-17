@@ -4,7 +4,8 @@ import { SectionHead } from "@/components/broadcast/SectionHead";
 import { fontVariables } from "@/components/broadcast/fonts";
 import styles from "@/components/broadcast/broadcast.module.css";
 import { getBarConfig, specialsOn, tonightOn, upcomingEvents, today } from "@/lib/server/content";
-import { closureFor, DAY_NAMES } from "@/lib/schedule";
+import { closureFor, DAY_NAMES, barTimeLabel } from "@/lib/schedule";
+import { shortDateLabel, rangeLabel, timeLabel, weekdayOf } from "@/lib/content/time";
 import { pageMetadata } from "@/lib/seo";
 import tacos from "@/public/photos/tacos.jpg";
 import cards from "./page.module.css";
@@ -18,11 +19,13 @@ export default function SpecialsPage() {
   const day = today();
   const config = getBarConfig();
   const closed = closureFor(day, config)?.closed;
+  const current = config.week.find(entry => entry.day === weekdayOf(day));
   const tonight = tonightOn(day);
   const offers = closed ? [] : [
     ...specialsOn(day).map(s => ({ name: s.title, detail: s.detail, price: s.price })),
     ...(tonight?.foodSpecials ?? []),
-    ...(tonight?.drinkSpecials ?? [])
+    ...(tonight?.drinkSpecials ?? []),
+    ...(current?.allDay ? [{name:current.allDay.title, detail:current.allDay.detail, price:undefined}] : [])
   ];
   const events = upcomingEvents(day).slice(0, 4);
   return (
@@ -38,10 +41,10 @@ export default function SpecialsPage() {
           <div className={cards.week}>
             {([1,2,3,4,5,6,0] as const).map(n => {
               const entry = config.week.find(e => e.day === n);
-              return <article key={n} className={cards.card}>
+              return <article key={n} className={cards.card} data-today={n === weekdayOf(day) || undefined}>
                 <h3>{DAY_NAMES[n]}</h3>
                 {entry?.allDay && <><b>{entry.allDay.title}</b><p>{entry.allDay.detail}</p></>}
-                {entry?.night && <><b>{entry.night.title}</b><p>{entry.night.detail}</p></>}
+                {entry?.night && <><b>{entry.night.title}</b><p>{entry.night.detail}</p>{entry.stage && !entry.stage.approximate && <p>{barTimeLabel(entry.stage.from)} – {barTimeLabel(entry.stage.to)}</p>}</>}
                 <p>{n === 0 && config.happyHourAllDaySunday ? "All-day happy hour" : config.labels.happyHour}</p>
               </article>;
             })}
@@ -61,7 +64,8 @@ export default function SpecialsPage() {
       <section className={styles.section} aria-labelledby="upcoming-title">
         <div className="wrap">
           <SectionHead id="upcoming-title" title="Upcoming" accent="events" kick="Entertainment" />
-          <div className={cards.offers}>{events.map(e => <article className={cards.card} key={e.id}><h3>{e.title}</h3><p>{e.date}</p><p>{e.description}</p></article>)}</div>
+          {events.length === 0 && <p>No dated events have been posted. See the weekly entertainment schedule.</p>}
+          <div className={cards.offers}>{events.map(e => <article className={cards.card} key={e.id}><h3>{e.title}</h3><p>{shortDateLabel(e.date)} · {e.end ? rangeLabel(e.start,e.end) : timeLabel(e.start)}</p><p>{e.description}</p></article>)}</div>
           <Link className={`${styles.btn} ${styles.btnWhite}`} href="/events">See entertainment calendar</Link>
         </div>
       </section>
