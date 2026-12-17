@@ -15,7 +15,9 @@ import {
   websiteNode,
   type Crumb,
 } from "@/lib/seo";
+import Image from "next/image";
 import bar from "@/public/photos/bar.jpg";
+import storefront from "@/public/seadrift-exterior.jpg";
 
 const PATH = "/contact";
 const TITLE = "Contact Seadrift & Plan a Party | Ormond Beach Sports Bar";
@@ -47,8 +49,8 @@ export default function ContactPage() {
         <PageHero
           crumbs={CRUMBS}
           eyebrow="Contact & parties · Ormond Beach"
-          title="Get in"
-          accent="touch."
+          title="Contact"
+          accent="us."
           intro={
             <>
               Planning a birthday, a watch party or a night out with the crew? Tell us about it and we&apos;ll get
@@ -73,6 +75,17 @@ export default function ContactPage() {
           ]}
         />
 
+        <section className={styles.section} aria-label="Visit Seadrift">
+          <div className={`wrap ${pages.contactGrid}`}>
+            <Image src={storefront} alt="SeaDrift exterior" sizes="(max-width: 700px) 90vw, 50vw" style={{width:"100%",height:"auto",borderRadius:16,border:"1px solid #38dce4"}} />
+            <div className={pages.formCard}>
+              <h2>Venue information</h2>
+              <p>{ADDRESS.street}</p><p>{HOURS.open}</p>
+              <p><a href={TEL}>{PHONE}</a></p><p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+              <a className={`${styles.btn} ${styles.btnTeal}`} href={DIRECTIONS_URL}>Get directions</a>
+            </div>
+          </div>
+        </section>
         <section className={styles.section} id="party" aria-labelledby="party-form-title">
           <div className="wrap">
             <SectionHead id="party-form-title" kick="Parties" title="Plan a" accent="party">
