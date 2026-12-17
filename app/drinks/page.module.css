@@ -284,3 +284,19 @@
   border: 1px solid rgba(255, 180, 168, 0.5);
   padding: 0.2rem 0.5rem;
 }
+
+
+/* Continue the same approved food/drink treatment on the existing drinks route. */
+.phead{border-bottom:1px solid #5af5fa;}
+.phead h1,.dsecHead h2,.cta h2{color:#e9eef0;font-family:Georgia,"Times New Roman",serif;font-weight:800;font-style:italic;letter-spacing:-.035em;text-shadow:0 1px 0 #fff,0 2px 0 #8d969c,0 4px 0 #354047,0 8px 15px #000;}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+.phead h1,.dsecHead h2,.cta h2{background:linear-gradient(180deg,#fff 0%,#bdc5cb 30%,#f8fcff 43%,#697780 50%,#ecf3f7 72%,#9ca7af 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 2px 0 #65717a) drop-shadow(0 4px 5px #000);}
+}
+.script{color:#33eaf0;}
+.dsec,.dsec:nth-of-type(even){background:linear-gradient(160deg,#0c272e,#030b0f 70%);border-bottom:1px solid #217e88;}
+.jump{background:#030d11f5;border-bottom:1px solid #34e8ef;}
+.jump a{border:1px solid #308c96;border-radius:999px;}
+.item{border-bottom-color:#32747d;}
+.cta{color:#f1ffff;background:linear-gradient(0deg,#020b10ed,#041e2699),url("/photos/beach.jpg") center/cover;}
+.cta p{color:#d8ebee;}
+.ctaGhost{border-color:#65f7ff;color:#fff;}
