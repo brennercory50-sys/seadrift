@@ -162,7 +162,7 @@ function GameCard({ game }: { game: Game }) {
 }
 
 /** Today's games across the big leagues, with start times, channels and live scores. */
-export function GamesBoard({ initial }: { initial: Board }) {
+export function GamesBoard({ initial, detailed = false }: { initial: Board; detailed?: boolean }) {
   const board = useLiveBoard(initial);
   const [league, setLeague] = useState<LeagueKey | "all">("all");
   const [showAll, setShowAll] = useState(false);
@@ -186,6 +186,9 @@ export function GamesBoard({ initial }: { initial: Board }) {
     .sort((a, b) => (ORDER[a.state] ?? 1) - (ORDER[b.state] ?? 1));
   // Every game is rendered; on desktop the extras stay hidden until "Show all".
   const visible = games;
+  const liveGames = games.filter(game => game.state === "live");
+  const otherGames = games.filter(game => game.state !== "live");
+  const channels = [...new Set(games.flatMap(game => game.tv))].sort();
   const liveCount = board.games.filter((game) => game.state === "live").length;
   const feedDown = board.games.length === 0 && board.failed.length > 0;
 
@@ -232,6 +235,25 @@ export function GamesBoard({ initial }: { initial: Board }) {
             ? "The live scores feed isn't answering right now. Call the bar to ask what's on."
             : "No big games on the schedule today. The pool tables and dartboards are always on."}
         </p>
+      ) : detailed ? (
+        <>
+          <div className={styles.detailHeading}><h3>Live now</h3><span>{liveGames.length} live</span></div>
+          {liveGames.length ? <ul className={styles.grid}>{liveGames.map(game => <GameCard key={game.id} game={game} />)}</ul> : <p className={styles.empty}>No games currently live for this selection.</p>}
+          <div className={styles.scheduleSplit}>
+            <section className={styles.schedulePanel}>
+              <h3>Today's games</h3>
+              {otherGames.length ? <ul className={styles.scheduleRows}>{(showAll ? otherGames : otherGames.slice(0, FIRST_LOOK)).map(game => <li key={game.id}>
+                <span>{statusText(game)}</span><div><b>{game.away.name} vs {game.home.name}</b>{game.state === "final" && <small>{game.away.score ?? "–"} – {game.home.score ?? "–"}</small>}{game.tv.length > 0 && <small>{game.tv.join(" · ")}</small>}</div><small>{game.leagueLabel}</small>
+              </li>)}</ul> : <p>All scheduled games in this selection are live.</p>}
+              {otherGames.length > FIRST_LOOK && <button type="button" className={styles.scheduleMore} onClick={() => setShowAll(open => !open)}>{showAll ? "Show fewer" : "Full schedule"}</button>}
+            </section>
+            <section className={styles.schedulePanel}>
+              <h3>TV channels</h3>
+              {channels.length ? <ul className={styles.channels}>{channels.map(channel => <li key={channel}>{channel}</li>)}</ul> : <p>Channel listings are unavailable for this selection.</p>}
+              <p>Ask the bar to confirm screen availability.</p>
+            </section>
+          </div>
+        </>
       ) : (
         <ul className={styles.grid} data-collapsed={showAll ? undefined : ""}>
           {visible.map((game) => (
@@ -240,9 +262,9 @@ export function GamesBoard({ initial }: { initial: Board }) {
         </ul>
       )}
 
-      {games.length > 1 && <p className={styles.swipeHint}>Swipe for more games ›</p>}
+      {!detailed && games.length > 1 && <p className={styles.swipeHint}>Swipe for more games ›</p>}
 
-      {games.length > FIRST_LOOK && (
+      {!detailed && games.length > FIRST_LOOK && (
         <button
           type="button"
           className={styles.more}
