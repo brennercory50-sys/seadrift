@@ -8,6 +8,7 @@ const PATHS = [
   "/menu",
   "/happy-hour",
   "/game-day",
+  "/specials",
   "/events",
   "/drinks",
   "/sports-bar-ormond-beach",
