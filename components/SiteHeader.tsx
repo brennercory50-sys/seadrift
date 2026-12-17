@@ -14,6 +14,7 @@ const NAV_LINKS = [
   { href: "/drinks", label: "Drinks" },
   { href: "/happy-hour", label: "Happy Hour" },
   { href: "/game-day", label: "Games" },
+  { href: "/specials", label: "Specials" },
   { href: "/events", label: "Events" },
   { href: "/shop", label: "Merch" },
   { href: "/about", label: "About" },
