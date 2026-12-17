@@ -145,8 +145,8 @@ export default function EventsPage() {
         <PageHero
           crumbs={CRUMBS}
           eyebrow="Events in Ormond Beach · Karaoke, live music & free pool"
-          title="This week"
-          accent="at Seadrift."
+          title="Live"
+          accent="entertainment."
           intro={
             <>
               Karaoke twice a week, live entertainment on the light-up dance floor every Friday
