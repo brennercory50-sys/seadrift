@@ -152,7 +152,7 @@ export default async function GameDayPage() {
         />
 
         {/* If the scoreboard feed is down, show nothing instead of an error. */}
-        {!feedIsDown(games) && (
+        {(!feedIsDown(games) || games.games.length === 0) && (
           <section
             className={styles.section}
             id="games"
@@ -165,7 +165,7 @@ export default async function GameDayPage() {
                   Want yours on? Just ask the bar.
                 </p>
               </SectionHead>
-              <GamesBoard initial={games} />
+              <GamesBoard initial={games} detailed />
               {sports.note && <p className={styles.gamesNote}>{sports.note}</p>}
             </div>
           </section>
