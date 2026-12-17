@@ -114,3 +114,23 @@
 }
 @media(max-width: 350px) { .favoriteGrid { grid-template-columns: 1fr; } .heroCopy h1 { font-size: 3.3rem; } }
 @media(prefers-reduced-motion: reduce) { .menuPage * { scroll-behavior: auto; } }
+
+
+/* Pixel Perfect menu: metallic titles, compact dark glass and glowing category rail. */
+.menuPage{background:radial-gradient(ellipse at top,#07313a,#02090d 65%);}
+.menuPage h1,.menuPage h2{color:#e9eef0;font-family:Georgia,"Times New Roman",serif;font-weight:800;font-style:italic;letter-spacing:-.035em;text-shadow:0 1px 0 #fff,0 2px 0 #8d969c,0 4px 0 #354047,0 8px 15px #000;}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+.menuPage h1,.menuPage h2{background:linear-gradient(180deg,#fff 0%,#bdc5cb 30%,#f8fcff 43%,#697780 50%,#ecf3f7 72%,#9ca7af 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 2px 0 #65717a) drop-shadow(0 4px 5px #000);}
+.menuPage h1 em,.menuPage h2 em{color:#4ef5f4;-webkit-text-fill-color:#4ef5f4;}
+}
+.categoryRail{border:1px solid #5af5fa;border-radius:18px;background:linear-gradient(180deg,#102e34,#020d12);box-shadow:inset 0 0 12px #00e5df32,0 0 18px #00e5df3b;margin-block:8px;padding-inline:8px;}
+.categoryRail button{border-color:#23838c;border-radius:10px;}
+.categoryRail button[aria-pressed="true"]{background:linear-gradient(180deg,#b0ffff,#16e6ea 55%,#02aeb6);color:#002126;}
+.msec,.favoriteCard,.specialGrid article{border:1px solid #35e9ed;border-radius:16px;background:linear-gradient(160deg,#163b44b0,#041519f5 40%,#02090c);box-shadow:inset 0 1px 2px #c4ffff80,inset 0 0 18px #00dce91a,0 0 15px #00e5df26;}
+.msec:nth-child(even){background:linear-gradient(160deg,#11333b,#030c10 70%);}
+.msecHead{border-bottom:1px solid #34d7dd;box-shadow:0 8px 12px -12px #00efff;}
+.msecHead h2{font-size:clamp(1.8rem,3.6vw,2.8rem);}
+.item{border-color:#2c747b70;}
+.price{color:#e5ffff;text-shadow:0 0 9px #00d2df55;}
+.favoriteBody{padding:.8rem;}
+@media(max-width:760px){.categoryRail{border-radius:12px;}.msec{padding:.9rem;}.item{padding:.75rem 0;}}
