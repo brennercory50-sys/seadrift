@@ -10,12 +10,13 @@ import logo from "@/public/brand/seadrift-logo-on-dark.png";
 
 /* The logo links home, so there's no separate Home link. */
 const NAV_LINKS = [
+  { href: "/", label: "Home" },
   { href: "/menu", label: "Menu" },
   { href: "/drinks", label: "Drinks" },
   { href: "/happy-hour", label: "Happy Hour" },
-  { href: "/game-day", label: "Games" },
+  { href: "/game-day", label: "Sports" },
   { href: "/specials", label: "Specials" },
-  { href: "/events", label: "Events" },
+  { href: "/events", label: "Entertainment" },
   { href: "/shop", label: "Merch" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
@@ -114,7 +115,7 @@ export function SiteHeader() {
             </a>
           ) : (
             <Link className="btn btn-brand btn-sm" href="/menu">
-              Order Online
+              View menu
             </Link>
           )}
           <CartButton />
