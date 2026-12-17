@@ -123,8 +123,8 @@ export default async function GameDayPage() {
         <PageHero
           crumbs={CRUMBS}
           eyebrow="NFL & college football · Ormond Beach"
-          title="Every game."
-          accent="42 screens."
+          title="Live"
+          accent="sports."
           intro={
             <>
               Every NFL and college football game, on 42 flat screens throughout the bar, with
