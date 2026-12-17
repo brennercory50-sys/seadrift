@@ -10,7 +10,7 @@ import json
 import os
 from pathlib import Path
 from urllib.parse import urlsplit
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 # Existing routes. Food and drinks are separate; specials has a dedicated route.
 ROUTES = {"home": "/", "food": "/menu", "drinks": "/drinks",
@@ -21,6 +21,45 @@ VIEWPORTS = {"desktop": (1440, 900), "iphone-viewport": (390, 844),
 RUBRIC = {"layout": 20, "typography": 15, "imagery": 15, "colors": 10,
           "lighting": 10, "dimensionality": 10, "visual_density": 10,
           "responsive_design": 10}
+
+def smoke(page, name, device):
+    """Exercise local UI only; never submit inquiries or place orders."""
+    checks = []
+    if name == "food":
+        search = page.get_by_role("searchbox", name="Search the food menu")
+        search.fill("pixel-perfect-no-matching-dish-12345")
+        expect(page.get_by_role("heading", name="No matching dishes")).to_be_visible()
+        page.get_by_role("button", name="Clear menu search").click()
+        expect(search).to_have_value("")
+        buttons = page.get_by_role("navigation", name="Menu categories").get_by_role("button")
+        if buttons.count() > 1:
+            category = buttons.nth(1)
+            category.click()
+            expect(category).to_have_attribute("aria-pressed", "true")
+            buttons.first.click()
+            expect(buttons.first).to_have_attribute("aria-pressed", "true")
+        checks.append("menu search and category filtering")
+    if name == "contact":
+        assert page.locator("main form").count() >= 2, "Missing inquiry forms"
+        assert page.locator("main a[href^='tel:']").count() > 0, "Missing phone action"
+        assert page.locator("main a[href^='mailto:']").count() > 0, "Missing email action"
+        checks.append("contact forms and configured phone/email links (not submitted)")
+    if name == "sports":
+        group = page.get_by_role("group", name="Show games for")
+        if group.count() and group.get_by_role("button").count() > 1:
+            button = group.get_by_role("button").nth(1)
+            button.click()
+            expect(button).to_have_attribute("aria-pressed", "true")
+            group.get_by_role("button").first.click()
+            checks.append("league selector")
+    if name == "home" and device == "iphone-viewport":
+        menu = page.get_by_role("button", name="Open menu")
+        menu.click()
+        expect(page.get_by_role("button", name="Close menu")).to_have_attribute("aria-expanded", "true")
+        expect(page.locator("#mnav a[href='/specials']")).to_be_visible()
+        page.get_by_role("button", name="Close menu").click()
+        checks.append("mobile navigation drawer")
+    return checks
 
 def main():
     parser = argparse.ArgumentParser()
@@ -83,8 +122,10 @@ def main():
                     page.screenshot(path=str(destination), full_page=True, animations="disabled", timeout=20000)
                     record["screenshot"] = destination.name
                     record["status"] = "captured"
+                    record["smoke"] = smoke(page, name, device)
                 except Exception as error:
                     record["error"] = str(error)
+                    record["status"] = "failed" if record.get("screenshot") else "blocked"
                 finally:
                     record["page_errors"] = errors
                     evidence["captures"].append(record)
