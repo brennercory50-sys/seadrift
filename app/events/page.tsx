@@ -8,7 +8,7 @@ import { Faq } from "@/components/broadcast/Faq";
 import { PageHero } from "@/components/broadcast/PageHero";
 import { PartyBand } from "@/components/broadcast/PartyBand";
 import { SectionHead } from "@/components/broadcast/SectionHead";
-import { WeekGuide } from "@/components/broadcast/WeekGuide";
+import { DayStrip } from "@/components/broadcast/DayStrip";
 import { fontVariables } from "@/components/broadcast/fonts";
 import { DARTBOARDS, POOL_TABLES } from "@/lib/business";
 import { facts } from "@/lib/server/facts";
@@ -173,47 +173,6 @@ export default function EventsPage() {
           ]}
         />
 
-        {calendar.length > 0 && (
-          <section className={styles.section} id="calendar" aria-labelledby="calendar-title">
-            <div className="wrap">
-              <SectionHead id="calendar-title" kick="Coming up" title="On the" accent="calendar">
-                <p>One-off nights on top of the weekly schedule.</p>
-              </SectionHead>
-              <ul className={pages.cards}>
-                {calendar.map((event) => (
-                  <li className={pages.card} key={event.id}>
-                    {event.photo && (
-                      // eslint-disable-next-line @next/next/no-img-element -- owner upload, already resized
-                      <img className={pages.cardPhoto} src={event.photo} alt="" loading="lazy" />
-                    )}
-                    <span className={pages.cardWhen}>
-                      {shortDateLabel(event.date)} · {event.end ? rangeLabel(event.start, event.end) : timeLabel(event.start)}
-                    </span>
-                    <h3>{event.title}</h3>
-                    {event.description && <p>{event.description}</p>}
-                    <ul className={pages.tags}>
-                      <li>{KIND[event.category]}</li>
-                      {event.channel && <li>{event.channel}</li>}
-                    </ul>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-        )}
-
-        <section className={styles.section} id="schedule" aria-labelledby="schedule-title">
-          <div className="wrap">
-            <SectionHead id="schedule-title" kick="Schedule" title="The week's" accent="programming">
-              <p>
-                Today is lit up. Happy hour runs 11AM to 7PM every day, and all day on Sunday:{" "}
-                <Link href="/happy-hour">$5 drafts</Link>.
-              </p>
-            </SectionHead>
-            <WeekGuide />
-          </div>
-        </section>
-
         <section className={styles.section} aria-labelledby="nights-title">
           <div className="wrap">
             <SectionHead id="nights-title" kick="Every week" title="What's" accent="on" />
@@ -242,6 +201,47 @@ export default function EventsPage() {
             </ul>
           </div>
         </section>
+
+        <section className={styles.section} id="schedule" aria-labelledby="schedule-title">
+          <div className="wrap">
+            <SectionHead id="schedule-title" kick="Schedule" title="Weekly entertainment" accent="schedule">
+              <p>
+                Today is lit up. Happy hour runs 11AM to 7PM every day, and all day on Sunday:{" "}
+                <Link href="/happy-hour">$5 drafts</Link>.
+              </p>
+            </SectionHead>
+            <DayStrip />
+          </div>
+        </section>
+
+        {calendar.length > 0 && (
+          <section className={styles.section} id="calendar" aria-labelledby="calendar-title">
+            <div className="wrap">
+              <SectionHead id="calendar-title" kick="Coming up" title="Upcoming" accent="events">
+                <p>One-off nights on top of the weekly schedule.</p>
+              </SectionHead>
+              <ul className={pages.cards}>
+                {calendar.map((event) => (
+                  <li className={pages.card} key={event.id}>
+                    {event.photo && (
+                      // eslint-disable-next-line @next/next/no-img-element -- owner upload, already resized
+                      <img className={pages.cardPhoto} src={event.photo} alt="" loading="lazy" />
+                    )}
+                    <span className={pages.cardWhen}>
+                      {shortDateLabel(event.date)} · {event.end ? rangeLabel(event.start, event.end) : timeLabel(event.start)}
+                    </span>
+                    <h3>{event.title}</h3>
+                    {event.description && <p>{event.description}</p>}
+                    <ul className={pages.tags}>
+                      <li>{KIND[event.category]}</li>
+                      {event.channel && <li>{event.channel}</li>}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
 
         <section className={styles.section} aria-labelledby="sundays-title">
           <div className="wrap">
