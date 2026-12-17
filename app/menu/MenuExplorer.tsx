@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { AddToCart } from "@/components/AddToCart";
 import { formatItemPrice, formatPrice } from "@/lib/menu";
 import type { MenuItemDoc, MenuSectionDoc } from "@/lib/content/types";
@@ -52,6 +53,7 @@ export function MenuExplorer({ sections }: { sections: MenuSectionDoc[] }) {
           {sections.map((section) => (
             <button key={section.id} type="button" aria-pressed={category === section.id} onClick={() => choose(section.id)}>{section.title}</button>
           ))}
+          <Link className={styles.categoryLink} href="/drinks">Drinks ↗</Link>
         </div>
       </nav>
 
