@@ -1,0 +1,104 @@
+"""Read-only SeaDrift Pixel Perfect screenshot and regression evidence collector.
+
+Run with Python 3 and Playwright already installed:
+  python scripts/pixel_perfect_capture.py http://localhost:3000 ./pixel-evidence
+Optional CHROMIUM_EXECUTABLE points to an installed Chromium.
+Never submits forms, sends orders or modifies admin content.
+"""
+import argparse
+import json
+import os
+from pathlib import Path
+from urllib.parse import urlsplit
+from playwright.sync_api import sync_playwright
+
+# Existing routes. Food and drinks are separate; specials appear on menu/events.
+ROUTES = {"home": "/", "food": "/menu", "drinks": "/drinks",
+          "sports": "/game-day", "specials": "/menu", "entertainment": "/events",
+          "contact": "/contact"}
+VIEWPORTS = {"desktop": (1440, 900), "iphone-viewport": (390, 844),
+             "android-viewport": (360, 800), "tablet": (768, 1024)}
+RUBRIC = {"layout": 20, "typography": 15, "imagery": 15, "colors": 10,
+          "lighting": 10, "dimensionality": 10, "visual_density": 10,
+          "responsive_design": 10}
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("base_url")
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--references", type=Path,
+                        help="JSON mapping approved design IDs to exact local reference filenames")
+    args = parser.parse_args()
+    if urlsplit(args.base_url).scheme not in ("http", "https"):
+        parser.error("base_url must use http or https")
+    args.output.mkdir(parents=True, exist_ok=True)
+    references = json.loads(args.references.read_text()) if args.references else {}
+    evidence = {"base_url": args.base_url, "browser": "Chromium",
+                "device_note": "Viewport emulation, not physical-device or Safari testing",
+                "rubric_weights": RUBRIC, "fidelity_target": 95,
+                "reference_files": references, "captures": [],
+                "fidelity_scores": None,
+                "score_note": "Requires original approved references and human comparison."}
+    with sync_playwright() as p:
+        options = {}
+        if os.getenv("CHROMIUM_EXECUTABLE"):
+            options["executable_path"] = os.environ["CHROMIUM_EXECUTABLE"]
+        browser = p.chromium.launch(**options)
+        evidence["browser_version"] = browser.version
+        for device, (width, height) in VIEWPORTS.items():
+            context = browser.new_context(viewport={"width": width, "height": height},
+                                          is_mobile=device in ("iphone-viewport", "android-viewport"),
+                                          has_touch=device != "desktop",
+                                          reduced_motion="reduce")
+            for name, route in ROUTES.items():
+                page = context.new_page()
+                record = {"design": name, "route": route, "viewport": device,
+                          "width": width, "height": height, "status": "blocked"}
+                errors = []
+                page.on("pageerror", lambda error: errors.append(str(error)))
+                try:
+                    response = page.goto(args.base_url.rstrip("/") + route,
+                                         wait_until="domcontentloaded", timeout=20000)
+                    record["http_status"] = response.status if response else None
+                    if not response or response.status >= 400:
+                        raise RuntimeError("No successful page response")
+                    page.evaluate("document.fonts.ready")
+                    # Trigger lazy image loads before full-page capture.
+                    page.evaluate("""async () => {
+                      const h = document.documentElement.scrollHeight;
+                      for (let y = 0; y < h; y += innerHeight) {
+                        scrollTo(0, y); await new Promise(r => setTimeout(r, 80));
+                      }
+                      scrollTo(0, 0);
+                      await Promise.race([Promise.all([...document.images].map(i =>
+                        i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 5000))]);
+                    }""")
+                    record["checks"] = page.evaluate("""() => ({
+                       title: document.title,
+                       main: !!document.querySelector('main'),
+                       horizontalOverflow: document.documentElement.scrollWidth > innerWidth + 1,
+                       brokenImages: [...document.images].filter(i => i.complete && !i.naturalWidth).map(i => i.currentSrc || i.src)
+                    })""")
+                    destination = args.output / f"{name}-{device}.png"
+                    page.screenshot(path=str(destination), full_page=True, animations="disabled", timeout=20000)
+                    record["screenshot"] = destination.name
+                    record["status"] = "captured"
+                except Exception as error:
+                    record["error"] = str(error)
+                finally:
+                    record["page_errors"] = errors
+                    evidence["captures"].append(record)
+                    page.close()
+                    (args.output / "evidence.json").write_text(json.dumps(evidence, indent=2))
+            context.close()
+        browser.close()
+    failed = [r for r in evidence["captures"] if r["status"] != "captured"
+              or r["page_errors"] or r.get("checks", {}).get("horizontalOverflow")
+              or r.get("checks", {}).get("brokenImages")
+              or not r.get("checks", {}).get("main")]
+    print(f"{len(evidence['captures'])} route/viewport records; {len(failed)} blocked or flagged.")
+    print("No visual fidelity score assigned automatically.")
+    return int(bool(failed))
+
+if __name__ == "__main__":
+    raise SystemExit(main())
