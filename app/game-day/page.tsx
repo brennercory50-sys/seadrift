@@ -11,7 +11,7 @@ import { SectionHead } from "@/components/broadcast/SectionHead";
 import { fontVariables } from "@/components/broadcast/fonts";
 import { SCREENS } from "@/lib/business";
 import { facts } from "@/lib/server/facts";
-import { feedIsDown, getGamesBoard } from "@/lib/games";
+import { getGamesBoard } from "@/lib/games";
 import { formatPrice } from "@/lib/menu";
 import { featuredItems, getSports } from "@/lib/server/content";
 import {
@@ -151,8 +151,7 @@ export default async function GameDayPage() {
           ]}
         />
 
-        {/* If the scoreboard feed is down, show nothing instead of an error. */}
-        {(!feedIsDown(games) || games.games.length === 0) && (
+        {/* Keep the board mounted so it can recover from temporary feed failure. */}
           <section
             className={styles.section}
             id="games"
@@ -169,7 +168,6 @@ export default async function GameDayPage() {
               {sports.note && <p className={styles.gamesNote}>{sports.note}</p>}
             </div>
           </section>
-        )}
 
         <section className={styles.section} aria-labelledby="watch-title">
           <div className="wrap">
