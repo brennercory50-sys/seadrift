@@ -8,7 +8,7 @@ import styles from "./broadcast.module.css";
 /**
  * The week as a row of short day cards (the homepage's "Something
  * every night"), read from the owner's weekly schedule. Today is lit.
- * Days with nothing scheduled are left out, as in the TV guide.
+ * All seven days are visible; empty days show only configured happy hour.
  */
 /** A night show's time, e.g. "9PM – 1AM", when the owner has set one. */
 function showTime(entry: { stage?: { from: number; to: number; approximate?: boolean } }) {
@@ -19,7 +19,7 @@ function showTime(entry: { stage?: { from: number; to: number; approximate?: boo
 export function DayStrip() {
   const now = useBarMoment();
   const cfg = useBarConfig();
-  const days = cfg.week.filter((entry) => entry.allDay || entry.night);
+  const days = cfg.week;
   const today = now ? featuredDay(now, cfg) : null;
 
   return (
