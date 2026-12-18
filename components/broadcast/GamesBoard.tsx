@@ -162,7 +162,7 @@ function GameCard({ game }: { game: Game }) {
 }
 
 /** Today's games across the big leagues, with start times, channels and live scores. */
-export function GamesBoard({ initial, detailed = false }: { initial: Board; detailed?: boolean }) {
+export function GamesBoard({ initial, detailed = false, compact = false }: { initial: Board; detailed?: boolean; compact?: boolean }) {
   const board = useLiveBoard(initial);
   const [league, setLeague] = useState<LeagueKey | "all">("all");
   const [showAll, setShowAll] = useState(false);
@@ -255,7 +255,7 @@ export function GamesBoard({ initial, detailed = false }: { initial: Board; deta
           </div>
         </>
       ) : (
-        <ul className={styles.grid} data-collapsed={showAll ? undefined : ""}>
+        <ul className={styles.grid} data-compact={compact || undefined} data-collapsed={showAll ? undefined : ""}>
           {visible.map((game) => (
             <GameCard key={game.id} game={game} />
           ))}
@@ -264,7 +264,7 @@ export function GamesBoard({ initial, detailed = false }: { initial: Board; deta
 
       {!detailed && games.length > 1 && <p className={styles.swipeHint}>Swipe for more games ›</p>}
 
-      {!detailed && games.length > FIRST_LOOK && (
+      {!detailed && games.length > (compact ? 3 : FIRST_LOOK) && (
         <button
           type="button"
           className={styles.more}
