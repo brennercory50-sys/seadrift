@@ -96,7 +96,7 @@ export function SiteHeader() {
               src={logo}
               alt=""
               className="logo-img"
-              sizes="(max-width: 560px) 128px, 170px"
+              sizes="(max-width: 560px) 170px, (max-width: 1080px) 200px, 310px"
               loading="eager"
             />
           </Link>
@@ -128,7 +128,7 @@ export function SiteHeader() {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             onClick={() => setMenuOpen((open) => !open)}
           >
-            &#9776;
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d={menuOpen ? "M5 5l14 14M19 5 5 19" : "M3 5h18M3 12h18M3 19h18"} /></svg>
           </button>
         </div>
         <div id="mnav" className={menuOpen ? "open" : undefined}>
