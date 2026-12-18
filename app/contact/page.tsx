@@ -16,6 +16,8 @@ import {
   type Crumb,
 } from "@/lib/seo";
 import Image from "next/image";
+import { CoastalIcon } from "@/components/broadcast/CoastalIcon";
+import aerial from "@/public/photos/aerial.jpg";
 import beach from "@/public/photos/beach.jpg";
 import storefront from "@/public/seadrift-exterior.jpg";
 
@@ -41,7 +43,7 @@ function jsonLd() {
 }
 
 export default function ContactPage() {
-  const { PHONE, TEL, EMAIL, ADDRESS, DIRECTIONS_URL, MAP_EMBED_URL, HOURS } = facts();
+  const { PHONE, TEL, EMAIL, ADDRESS, DIRECTIONS_URL, MAP_URL, MAP_EMBED_URL, HOURS } = facts();
   return (
     <>
       <JsonLd data={jsonLd()} />
@@ -80,22 +82,30 @@ export default function ContactPage() {
             <Image src={storefront} alt="SeaDrift exterior" sizes="(max-width: 700px) 90vw, 50vw" style={{width:"100%",height:"auto",borderRadius:16,border:"1px solid #38dce4"}} />
             <div className={pages.formCard}>
               <h2>Venue information</h2>
-              <p>{ADDRESS.street}<br />{ADDRESS.city}, {ADDRESS.region} {ADDRESS.postalCode}</p><p>Open daily {HOURS.open}</p>
-              <p><a href={TEL}>{PHONE}</a></p><p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+              <dl className={pages.venueDetails}>
+                <div><CoastalIcon name="pin"/><dt>Address</dt><dd>{ADDRESS.street}<br />{ADDRESS.city}, {ADDRESS.region} {ADDRESS.postalCode}</dd></div>
+                <div><CoastalIcon name="phone"/><dt>Phone</dt><dd><a href={TEL}>{PHONE}</a></dd></div>
+                <div><CoastalIcon name="mail"/><dt>Email</dt><dd><a href={`mailto:${EMAIL}`}>{EMAIL}</a></dd></div>
+                <div><CoastalIcon name="clock"/><dt>Hours</dt><dd>Open daily {HOURS.open}</dd></div>
+              </dl>
               <a className={`${styles.btn} ${styles.btnTeal}`} href={DIRECTIONS_URL}>Get directions</a>
             </div>
           </div>
           <div className={`wrap ${pages.contactGrid} ${pages.contactSecond}`}>
             <div className={pages.mapPanel}>
-              <iframe title="Map to SeaDrift Sports Bar & Grill" src={MAP_EMBED_URL} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-              <a className={`${styles.btn} ${styles.btnTeal}`} href={DIRECTIONS_URL}>Get directions</a>
+              <a className={pages.locationPhoto} href={MAP_URL} aria-label="Open map to SeaDrift Sports Bar & Grill">
+                <Image src={aerial} alt="Aerial photo of the SeaDrift location near the ocean" fill sizes="(max-width: 760px) 90vw, 600px" />
+                <span><CoastalIcon name="pin"/> SeaDrift Sports Bar &amp; Grill</span>
+              </a>
+              <div className={pages.mapActions}><a className={`${styles.btn} ${styles.btnTeal}`} href={DIRECTIONS_URL}>Get directions</a><a href={MAP_URL}>Open full map ↗</a></div>
+              <details className={pages.mapDetails}><summary>Show interactive map</summary><iframe title="Map to SeaDrift Sports Bar & Grill" src={MAP_EMBED_URL} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></details>
             </div>
             <div className={pages.formCard}>
               <h2>Quick contact</h2>
               <div className={pages.quickActions}>
-                <a className={`${styles.btn} ${styles.btnWhite}`} href={TEL}>Call now</a>
-                <a className={`${styles.btn} ${styles.btnWhite}`} href={`mailto:${EMAIL}`}>Email us</a>
-                <a className={`${styles.btn} ${styles.btnWhite}`} href="#party">Party inquiry</a>
+                <a className={`${styles.btn} ${styles.btnWhite}`} href={TEL}><CoastalIcon name="phone"/> Call now</a>
+                <a className={`${styles.btn} ${styles.btnWhite}`} href={`mailto:${EMAIL}`}><CoastalIcon name="mail"/> Email us</a>
+                <a className={`${styles.btn} ${styles.btnWhite}`} href="#party"><CoastalIcon name="calendar"/> Party inquiry</a>
               </div>
             </div>
           </div>
