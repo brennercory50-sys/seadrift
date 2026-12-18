@@ -8,6 +8,7 @@ import { Faq } from "@/components/broadcast/Faq";
 import { PageHero } from "@/components/broadcast/PageHero";
 import { PartyBand } from "@/components/broadcast/PartyBand";
 import { SectionHead } from "@/components/broadcast/SectionHead";
+import { CoastalIcon, type CoastalIconName } from "@/components/broadcast/CoastalIcon";
 import { DayStrip } from "@/components/broadcast/DayStrip";
 import { fontVariables } from "@/components/broadcast/fonts";
 import { DARTBOARDS, POOL_TABLES } from "@/lib/business";
@@ -25,6 +26,7 @@ import {
   type Crumb,
   type Faq as FaqItem,
 } from "@/lib/seo";
+import bar from "@/public/photos/bar.jpg";
 import pool from "@/public/photos/pool.jpg";
 import tacos from "@/public/photos/tacos.jpg";
 
@@ -89,6 +91,8 @@ const NIGHTS = [
   {
     when: "Monday & Thursday · all day",
     title: "Free pool",
+    photo: pool,
+    photoAlt: "Pool tables inside SeaDrift",
     text: `All ${POOL_TABLES} pool tables are free all day, every Monday and Thursday.`,
     tags: [`${POOL_TABLES} tables`, "All day"],
     tone: "palm",
@@ -133,6 +137,8 @@ function jsonLd() {
   ]);
 }
 
+const NIGHT_ICONS: Record<string, CoastalIconName> = { Karaoke:"mic", "Live music":"music", "Free pool":"pool", "Taco Tuesday":"food", "Fish Friday":"food", "Game room":"pool" };
+
 const KIND = { music: "Live music", sports: "Watch party", party: "Party", other: "Event" };
 
 export default function EventsPage() {
@@ -163,7 +169,7 @@ export default function EventsPage() {
               </a>
             </>
           }
-          photo={pool}
+          photo={bar}
           photoPosition="68% center"
           stats={[
             { label: "Karaoke", value: "Thu & Sun" },
@@ -178,8 +184,8 @@ export default function EventsPage() {
             <SectionHead id="nights-title" kick="Every week" title="What's" accent="on" />
             <ul className={pages.cards}>
               {NIGHTS.map((night) => (
-                <li className={pages.card} key={night.title} data-tone={night.tone}>
-                  {night.photo && (
+                <li className={`${pages.card} ${pages.nightCard}`} key={night.title} data-tone={night.tone}>
+                  {night.photo ? (
                     <Image
                       className={pages.cardPhoto}
                       src={night.photo}
@@ -187,7 +193,7 @@ export default function EventsPage() {
                       sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 400px"
                       placeholder="blur"
                     />
-                  )}
+                  ) : <div className={pages.nightArt} data-kind={NIGHT_ICONS[night.title]}><CoastalIcon name={NIGHT_ICONS[night.title] ?? "calendar"} /></div>}
                   <span className={pages.cardWhen}>{night.when}</span>
                   <h3>{night.title}</h3>
                   <p>{night.text}</p>
