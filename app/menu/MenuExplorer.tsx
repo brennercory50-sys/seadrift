@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { CoastalIcon } from "@/components/broadcast/CoastalIcon";
 import { AddToCart } from "@/components/AddToCart";
 import { formatItemPrice, formatPrice } from "@/lib/menu";
 import type { MenuItemDoc, MenuSectionDoc } from "@/lib/content/types";
@@ -49,11 +50,11 @@ export function MenuExplorer({ sections }: { sections: MenuSectionDoc[] }) {
     <>
       <nav className={styles.jump} aria-label="Menu categories">
         <div className={`wrap ${styles.categoryRail}`}>
-          <button type="button" aria-pressed={category === "all"} onClick={() => choose("all")}>All menu</button>
+          <button type="button" aria-pressed={category === "all"} onClick={() => choose("all")}><CoastalIcon name="food" />All menu</button>
           {sections.map((section) => (
-            <button key={section.id} type="button" aria-pressed={category === section.id} onClick={() => choose(section.id)}>{section.title}</button>
+            <button key={section.id} type="button" aria-pressed={category === section.id} onClick={() => choose(section.id)}><CoastalIcon name="food" />{section.title}</button>
           ))}
-          <Link className={styles.categoryLink} href="/drinks">Drinks ↗</Link>
+          <Link className={styles.categoryLink} href="/drinks"><CoastalIcon name="drinks" />Drinks ↗</Link>
         </div>
       </nav>
 
