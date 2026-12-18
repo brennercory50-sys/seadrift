@@ -25,7 +25,7 @@ import { TonightBoard } from "@/components/broadcast/TonightBoard";
 import { TOUCHTUNES_URL } from "@/lib/links";
 import { CountUp } from "@/components/broadcast/CountUp";
 import { DayStrip } from "@/components/broadcast/DayStrip";
-import { DAY_NAMES, weeklyShow } from "@/lib/schedule";
+import { DAY_NAMES, barTimeLabel, weeklyShow } from "@/lib/schedule";
 import { getBarConfig, specialsOn, tonightOn, today } from "@/lib/server/content";
 import { closureFor } from "@/lib/schedule";
 import { weekdayOf } from "@/lib/content/time";
@@ -90,6 +90,15 @@ export default async function Home() {
     ...(weekly?.allDay ? [{ name: weekly.allDay.title, detail: weekly.allDay.detail, price: undefined }] : [])
   ];
   const show = weeklyShow(cfg);
+  const recurring = cfg.week.flatMap(entry => {
+    const slot = entry.night ?? entry.allDay;
+    if (!slot) return [];
+    const isPool = /pool/i.test(slot.title);
+    const icon: CoastalIconName = isPool ? "pool" : /karaoke/i.test(slot.title) ? "mic" : /music|entertainment/i.test(slot.title) ? "music" : /football|sports/i.test(slot.title) ? "sports" : "food";
+    const time = entry.night && entry.stage && !entry.stage.approximate ? `${barTimeLabel(entry.stage.from)} – ${barTimeLabel(entry.stage.to)}` : slot.detail;
+    return [{title:slot.title, icon, day:DAY_NAMES[entry.day], time}];
+  });
+  const eventPreview = recurring.filter((item,index) => recurring.findIndex(other => other.title === item.title) === index).filter(item => ["mic","music","pool"].includes(item.icon)).slice(0,3);
   const liveDays = cfg.week
     .filter((entry) => /live/i.test(entry.night?.title ?? ""))
     .map((entry) => DAY_NAMES[entry.day].slice(0, 3))
@@ -190,7 +199,8 @@ export default async function Home() {
                   Want yours on? Just ask the bar.
                 </p>
               </SectionHead>
-              <GamesBoard initial={games} />
+              <GamesBoard initial={games} compact />
+              <div className={styles.previewMore}><Link className={`${styles.btn} ${styles.btnWhite}`} href="/game-day">Full sports schedule &amp; TV channels</Link></div>
               {sports.note && <p className={styles.gamesNote}>{sports.note}</p>}
             </div>
           </section>
@@ -211,6 +221,15 @@ export default async function Home() {
         <TonightBoard />
         
 
+        {eventPreview.length > 0 && <section className={styles.section} aria-labelledby="event-preview">
+          <div className={`wrap ${styles.specialPreview}`}>
+            <div><SectionHead id="event-preview" kick="Entertainment" title="Weekly" accent="events" /><Link className={`${styles.btn} ${styles.btnWhite}`} href="/events">Full event calendar</Link></div>
+            <div className={styles.specialPreviewGrid}>{eventPreview.map(event => <Link href="/events" key={event.title} className={`${styles.specialPreviewCard} ${styles.eventPreviewCard}`}>
+              {event.icon === "pool" ? <Image src={poolPhoto} alt="" fill sizes="(max-width: 760px) 90vw, 300px" /> : <CoastalIcon name={event.icon} />}
+              <b>{event.title}</b><small>{event.day}{event.time ? ` · ${event.time}` : ""}</small>
+            </Link>)}</div>
+          </div>
+        </section>}
         <section className={styles.section} id="events" aria-label="Weekly schedule">
           <div className="wrap">
             <SectionHead kick="The weekly lineup" title="Something" accent="every night">
