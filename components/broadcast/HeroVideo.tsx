@@ -49,6 +49,7 @@ export function HeroVideo() {
         <video
           ref={video}
           className={styles.heroVideo}
+          data-playing={playing}
           autoPlay
           muted
           loop
