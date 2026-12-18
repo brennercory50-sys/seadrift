@@ -686,3 +686,21 @@ footer#contact{background:linear-gradient(180deg,#02090d50,#02090df2 55%),url("/
 .site-header nav.main{gap:clamp(.6rem,1.4vw,1.25rem)}
 .site-header #mnav.open{max-height:min(70vh,560px);overflow-y:auto}
 @media(max-width:1080px){.site-header .burger{margin-left:auto}}
+
+/* Phase 3 reference header: original logo, prominent central brand and coastal edge. */
+.site-header:not(.is-transparent){background:radial-gradient(ellipse at 50% 0,#12333a66,transparent 65%),linear-gradient(180deg,#02090cf5,#010608)}
+.site-header .logo-img{filter:drop-shadow(0 2px 2px #000) drop-shadow(0 0 12px #35e9ef55)}
+.site-header .main a{font-family:var(--font-body),system-ui,sans-serif;font-weight:700;letter-spacing:.08em}
+.site-header .main a::after{height:2px;box-shadow:0 0 9px #00f2ff,0 0 18px #00f2ff}
+.site-header .burger svg{filter:drop-shadow(0 0 6px #00d6df80)}
+@media(min-width:1081px){
+ .site-header:not(.is-transparent){position:relative}
+ .site-header:not(.is-transparent)>.wrap{display:grid;grid-template-columns:1fr auto 1fr auto;gap:0 20px;padding:14px 0 0}
+ .site-header:not(.is-transparent)>.wrap>.logo{grid-column:2;grid-row:1;justify-self:center}
+ .site-header:not(.is-transparent)>.wrap>.logo .logo-img{height:94px}
+ .site-header:not(.is-transparent)>.wrap>.burger{grid-column:1;grid-row:1;justify-self:start}
+ .site-header:not(.is-transparent)>.wrap>.btn{grid-column:3;grid-row:1;justify-self:end}
+ .site-header:not(.is-transparent)>.wrap>nav.main{grid-column:1/-1;grid-row:2;margin:12px 0 0;justify-content:center;gap:clamp(22px,4.5vw,70px);border-top:1px solid #386b7480;padding:15px 0 12px}
+ .site-header.is-transparent:not(.is-stuck) .logo-img{height:76px}
+}
+@media(max-width:560px){.site-header .logo .logo-img{height:52px}}
