@@ -3,6 +3,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import styles from "@/components/broadcast/broadcast.module.css";
 import { GamesBoard } from "@/components/broadcast/GamesBoard";
+import { CoastalIcon, type CoastalIconName } from "@/components/broadcast/CoastalIcon";
 import { LiveBug } from "@/components/broadcast/LiveBug";
 import { PartyBand } from "@/components/broadcast/PartyBand";
 import { SectionHead } from "@/components/broadcast/SectionHead";
@@ -42,6 +43,13 @@ const EXPERIENCE = [
   { title: "Entertainment", text: "Karaoke, live music and the light-up dance floor.", href: "/events", photo: storefront, alt: "The Seadrift storefront at dusk" },
   { title: "Food", text: "Full menu till 1AM, fried food till 2AM.", href: "/menu", photo: tacos, alt: "Tacos in a checkered basket" },
   { title: "Drinks", text: "Cold drafts, cocktails and happy hour every day.", href: "/drinks", photo: barPhoto, alt: "The bar at Seadrift" },
+];
+
+const FEATURES: {icon: CoastalIconName; title:string; text:string; href:string}[] = [
+  {icon:"food",title:"Great food",text:"Burgers, wings, seafood & more",href:"/menu"},
+  {icon:"sports",title:"Live sports",text:"Games on our big screens",href:"/game-day"},
+  {icon:"pool",title:"Pool & games",text:"Billiards, darts & good company",href:"/events"},
+  {icon:"drinks",title:"Cold drinks",text:"Full bar, cocktails & daily specials",href:"/drinks"}
 ];
 
 const TITLE = "Seadrift Sports Bar & Grill | Sports Bar in Ormond Beach, FL";
@@ -103,10 +111,11 @@ export default async function Home() {
             <div className={styles.copy}>
               <h1 id="hero-title">
                 <span className={styles.eyebrow}>Seadrift Sports Bar &amp; Grill · Ormond Beach</span>
-                <span className={styles.h1Line}>Good food.</span>
-                <span className={styles.h1Script}>Cold drinks.</span>
-                <span className={styles.h1Line}>Live sports.</span>
+                <span className={styles.h1Line}>Good food</span>
+                <span className={styles.h1Script}>Cold drinks</span>
+                <span className={styles.h1Line}>Live sports</span>
               </h1>
+              <div className={styles.heroLocation}><CoastalIcon name="pin" /> {ADDRESS.city}, {ADDRESS.region}</div>
               <p>
                 42 screens with every NFL and college game, pool and darts all day, and
                 the full menu till 1AM and fried food till 2AM on Ocean Shore Blvd.
@@ -129,6 +138,12 @@ export default async function Home() {
           </div>
 
         </section>
+
+        <nav className={styles.featureStrip} aria-label="Explore SeaDrift">
+          <ul className="wrap">{FEATURES.map(feature => <li key={feature.href}><Link href={feature.href}>
+            <CoastalIcon name={feature.icon} /><b>{feature.title}</b><span>{feature.text}</span>
+          </Link></li>)}</ul>
+        </nav>
 
         <section className={styles.stats} aria-label="Seadrift at a glance">
           <ul className="wrap">
