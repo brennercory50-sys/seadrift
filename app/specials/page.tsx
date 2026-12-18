@@ -1,4 +1,8 @@
 import Link from "next/link";
+import Image from "next/image";
+import { CoastalIcon } from "@/components/broadcast/CoastalIcon";
+import pool from "@/public/photos/pool.jpg";
+import bar from "@/public/photos/bar.jpg";
 import { PageHero } from "@/components/broadcast/PageHero";
 import { SectionHead } from "@/components/broadcast/SectionHead";
 import { fontVariables } from "@/components/broadcast/fonts";
@@ -33,7 +37,7 @@ export default function SpecialsPage() {
       <PageHero crumbs={[{name:"Home",path:"/"},{name:"Specials",path:"/specials"}]}
         eyebrow="Food · drinks · good times" title="Daily" accent="specials."
         intro="Check the weekly lineup and current specials straight from the bar."
-        photo={tacos} stats={[{label:"Happy hour",value:config.labels.happyHour}]}
+        photo={bar} stats={[{label:"Happy hour",value:config.labels.happyHour}]}
         ctas={<Link className={`${styles.btn} ${styles.btnTeal}`} href="/menu">Full menu</Link>} />
       <section className={styles.section} aria-labelledby="week-title">
         <div className="wrap">
@@ -43,6 +47,7 @@ export default function SpecialsPage() {
               const entry = config.week.find(e => e.day === n);
               return <article key={n} className={cards.card} data-today={n === weekdayOf(day) || undefined}>
                 <h3>{DAY_NAMES[n]}</h3>
+                <div className={cards.weekArt}>{/taco/i.test(entry?.allDay?.title ?? "") ? <Image src={tacos} alt="" fill sizes="180px" /> : /pool/i.test(entry?.allDay?.title ?? "") ? <Image src={pool} alt="" fill sizes="180px" /> : <CoastalIcon name={/music|entertainment/i.test(entry?.night?.title ?? "") ? "music" : /karaoke/i.test(entry?.night?.title ?? "") ? "mic" : /fish|food/i.test(entry?.allDay?.title ?? "") ? "food" : "drinks"} />}</div>
                 {entry?.allDay && <><b>{entry.allDay.title}</b><p>{entry.allDay.detail}</p></>}
                 {entry?.night && <><b>{entry.night.title}</b><p>{entry.night.detail}</p>{entry.stage && !entry.stage.approximate && <p>{barTimeLabel(entry.stage.from)} – {barTimeLabel(entry.stage.to)}</p>}</>}
                 <p>{n === 0 && config.happyHourAllDaySunday ? "All-day happy hour" : config.labels.happyHour}</p>
@@ -57,7 +62,7 @@ export default function SpecialsPage() {
           <div className={cards.offers}>
             {closed ? <p>Closed today. Check back for our next specials.</p> :
               offers.map((s,i) => <article className={cards.card} key={i}><h3>{s.name}</h3><p>{s.detail}</p>{s.price && <strong>{s.price}</strong>}</article>)}
-            {!closed && <article className={cards.card}><h3>Happy hour</h3><p>{config.happyHourDeal}</p><Link href="/happy-hour">View happy hour</Link></article>}
+            {!closed && <article className={cards.card}><div className={cards.offerArt}><Image src={bar} alt="" fill sizes="360px" /></div><h3>Happy hour</h3><p>{config.happyHourDeal}</p><Link href="/happy-hour">View happy hour</Link></article>}
           </div>
         </div>
       </section>
