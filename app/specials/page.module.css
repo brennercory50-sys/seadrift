@@ -1,2 +1,10 @@
 .week,.offers{display:grid;gap:12px;grid-template-columns:repeat(7,minmax(0,1fr));margin-bottom:24px}.offers{grid-template-columns:repeat(4,minmax(0,1fr))}.card{min-width:0;overflow-wrap:anywhere;padding:18px 12px;border:1px solid #37dce4;border-radius:16px;background:linear-gradient(155deg,#103039,#040e13 70%);box-shadow:inset 0 1px 1px #afffff88,0 0 18px #00cbd22e;color:#e7f4f6}.card h3{font:italic 700 clamp(1.1rem,1.7vw,1.7rem)/1.1 Georgia,serif;color:#d6e8ec;margin:0 0 16px;text-shadow:0 2px 2px #000}.card b,.card strong,.card a{color:#6cfaff}.card p{margin:8px 0}.card a{text-decoration:underline}@media(max-width:1000px){.week{grid-template-columns:repeat(4,minmax(0,1fr))}.offers{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.week{grid-template-columns:repeat(2,minmax(0,1fr))}.offers{grid-template-columns:1fr}.card{padding:16px}}
 .card[data-today]{border-color:#baffff;box-shadow:0 0 24px #00e5df70,inset 0 0 14px #00dce92a}.card[data-today] h3{color:#8bffff}.week .card h3{text-transform:uppercase;font-size:clamp(1rem,1.4vw,1.3rem)}
+
+.weekArt,.offerArt{position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;height:clamp(76px,9vw,130px);border-radius:9px;border:1px solid #2b9ca6;background:radial-gradient(ellipse at 50% 45%,#08616b,#031218 70%);margin-bottom:12px}
+.weekArt img,.offerArt img{object-fit:cover}
+.weekArt svg{width:46px;height:46px;color:#82ffff;filter:drop-shadow(0 0 8px #00f4ff)}
+.week .card h3{color:#61fbff;text-align:center;font:800 clamp(.95rem,1.45vw,1.3rem)/1.1 var(--font-display),sans-serif;margin-bottom:10px}
+.week .card{padding:12px 9px;text-align:center}
+.offerArt{height:130px}
+@media(max-width:540px){.weekArt{height:85px}.week .card{padding:12px}}
