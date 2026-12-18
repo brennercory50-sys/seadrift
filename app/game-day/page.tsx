@@ -1,4 +1,8 @@
 import Link from "next/link";
+import Image from "next/image";
+import barPhoto from "@/public/photos/bar.jpg";
+import poolPhoto from "@/public/photos/pool.jpg";
+import foodPhoto from "@/public/photos/tacos.jpg";
 import { JsonLd } from "@/components/JsonLd";
 import styles from "@/components/broadcast/broadcast.module.css";
 import pages from "@/components/broadcast/pages.module.css";
@@ -169,6 +173,11 @@ export default async function GameDayPage() {
             </div>
           </section>
 
+        <nav className={`wrap ${pages.sportsLinks}`} aria-label="Explore game day at SeaDrift">
+          {[{title:"Game day specials",href:"/specials",photo:barPhoto},{title:"Pool & billiards",href:"/events",photo:poolPhoto},{title:"Food & drink menu",href:"/menu",photo:foodPhoto}].map(card => <Link key={card.href} href={card.href}>
+            <Image src={card.photo} alt="" fill sizes="(max-width: 760px) 90vw, 400px" /><b>{card.title}</b><span aria-hidden="true">›</span>
+          </Link>)}
+        </nav>
         <section className={styles.section} aria-labelledby="watch-title">
           <div className="wrap">
             <SectionHead id="watch-title" kick="Game day" title="Every game," accent="every screen" />
