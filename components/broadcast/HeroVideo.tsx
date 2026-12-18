@@ -54,7 +54,7 @@ export function HeroVideo() {
           loop
           playsInline
           preload="auto"
-          poster="/hero-poster.jpg"
+          poster="/photos/main-room.jpg"
         >
           <source src="/hero.mp4" type="video/mp4" />
         </video>
