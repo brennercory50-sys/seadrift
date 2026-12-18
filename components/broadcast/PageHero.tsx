@@ -34,7 +34,7 @@ export function PageHero({
   stats: Stat[];
 }) {
   return (
-    <section className={pages.hero} aria-labelledby="page-title">
+    <section className={pages.hero} data-page={crumbs[crumbs.length - 1]?.path} aria-labelledby="page-title">
       <div className={pages.heroMedia} aria-hidden="true">
         <Image
           src={photo}
