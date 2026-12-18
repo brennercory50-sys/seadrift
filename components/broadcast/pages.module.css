@@ -1039,3 +1039,10 @@
  .hero[data-page="/events"] .title > span:last-child,.hero[data-page="/contact"] .title > span:last-child{color:#fff;background:linear-gradient(180deg,#fff,#8f9aa2 40%,#f9fcff 50%,#64747e 65%,#e4edf1);background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 #5b6a72) drop-shadow(0 5px 5px #000);text-shadow:none}
 }
 @media(max-width:760px){.hero[data-page="/events"] .title,.hero[data-page="/contact"] .title{font-size:clamp(34px,9vw,62px)}}
+
+.nightCard{overflow:hidden}.nightCard .cardPhoto{width:100%;max-width:100%;height:clamp(130px,16vw,220px);object-fit:cover;margin:0 0 15px;border:1px solid #3bdde66b}
+.nightArt{display:grid;place-items:center;height:clamp(130px,16vw,220px);margin-bottom:15px;border-radius:10px;border:1px solid #3bdde66b;background:radial-gradient(ellipse at 50% 45%,#14a2b750,transparent 60%),linear-gradient(135deg,#111c40,#05181e 70%);box-shadow:inset 0 0 30px #00e6ef24;overflow:hidden}
+.nightArt[data-kind="mic"]{background:radial-gradient(circle at 30% 30%,#d33db04d,transparent 35%),radial-gradient(circle at 70% 50%,#00d9ed65,transparent 45%),#041018}
+.nightArt[data-kind="music"]{background:radial-gradient(circle at 68% 30%,#ab54f666,transparent 38%),radial-gradient(circle at 30% 70%,#00b9ec55,transparent 45%),#060d1c}
+.nightArt svg{height:85px;width:85px;color:#b7ffff;filter:drop-shadow(0 0 5px #00e8ff) drop-shadow(0 0 20px #00d5e9)}
+@media(max-width:760px){.nightCard .cardPhoto,.nightArt{height:135px}.nightArt svg{width:65px;height:65px}}
