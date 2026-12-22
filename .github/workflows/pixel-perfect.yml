@@ -27,7 +27,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install playwright==1.51.0
+      - run: python -m pip install playwright==1.51.0 Pillow==11.3.0
       - run: python -m playwright install --with-deps chromium
       - name: Capture local preview (no production requests or form submissions)
         run: |
@@ -37,10 +37,12 @@ jobs:
             sleep 2
           done
           python scripts/pixel_perfect_capture.py http://127.0.0.1:3000 pixel-evidence
+      - name: Package offline owner preview from successful captures
+        run: python scripts/owner-demo-gallery.py pixel-evidence pixel-evidence/owner-demo.html --commit "$GITHUB_SHA"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: pixel-perfect-evidence
           path: pixel-evidence/
           if-no-files-found: warn
-          retention-days: 3
+          retention-days: 14
