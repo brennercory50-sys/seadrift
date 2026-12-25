@@ -245,7 +245,7 @@ function readGame(raw: unknown, league: League): Game | undefined {
   };
 }
 
-async function fetchLeague(league: League, day: string): Promise<Game[]> {
+async function fetchLeagueUncached(league: League, day: string): Promise<Game[]> {
   const problems: string[] = [];
   // Read once: other leagues update `preferred` while this one is still trying.
   const first = preferred;
@@ -255,7 +255,7 @@ async function fetchLeague(league: League, day: string): Promise<Game[]> {
     try {
       const response = await fetch(`${base}/${league.path}/scoreboard?dates=${day.replaceAll("-", "")}`, {
         headers: HEADERS,
-        next: { revalidate: 60 },
+        cache: "no-store",
         signal: AbortSignal.timeout(TIMEOUT_MS),
       });
       if (!response.ok) throw new Error(`answered ${response.status}`);
@@ -263,13 +263,26 @@ async function fetchLeague(league: League, day: string): Promise<Game[]> {
       preferred = index;
       return asArr(body?.events)
         .map((event) => readGame(event, league))
-        .filter((game): game is Game => game !== undefined);
+        .filter((game): game is Game => game !== undefined && barDay(new Date(game.start)) === day);
     } catch (error) {
       const host = base.replace(/^https?:\/\//, "").split("/")[0];
       problems.push(`${host} ${error instanceof Error ? error.message : "failed"}`);
     }
   }
   throw new Error(problems.join("; "));
+}
+
+// Short process cache, shared by requests. Never serve stale scores after expiry or failure.
+const leagueCache = new Map<string, { expires: number; promise: Promise<Game[]> }>();
+function fetchLeague(league: League, day: string): Promise<Game[]> {
+  const now = Date.now();
+  for (const [key, entry] of leagueCache) if (entry.expires <= now) leagueCache.delete(key);
+  const key = `${league.key}:${day}`;
+  const cached = leagueCache.get(key);
+  if (cached) return cached.promise;
+  const promise = fetchLeagueUncached(league, day).catch(error => { leagueCache.delete(key); throw error; });
+  leagueCache.set(key, { expires: now + 60_000, promise });
+  return promise;
 }
 
 /** True when nothing came back and at least one league failed, so there is nothing honest to show. */

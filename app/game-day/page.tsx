@@ -15,7 +15,6 @@ import { SectionHead } from "@/components/broadcast/SectionHead";
 import { fontVariables } from "@/components/broadcast/fonts";
 import { SCREENS } from "@/lib/business";
 import { facts } from "@/lib/server/facts";
-import { getGamesBoard } from "@/lib/games";
 import { formatPrice } from "@/lib/menu";
 import { featuredItems, getSports } from "@/lib/server/content";
 import {
@@ -33,13 +32,13 @@ import mainRoom from "@/public/photos/main-room.jpg";
 const PATH = "/game-day";
 const TITLE = "NFL & College Football in Ormond Beach | 42 TVs | Seadrift";
 const DESCRIPTION =
-  "Watch every NFL and college football game on 42 TVs at Seadrift in Ormond Beach, home of the Ormond Beach Browns Backers. $5 drafts and food till 1AM.";
+  "Watch sports at Seadrift in Ormond Beach, home of the Ormond Beach Browns Backers. $5 drafts and food till 1AM.";
 
 export const metadata = pageMetadata({
   path: PATH,
   title: TITLE,
   description: DESCRIPTION,
-  shareTitle: "Every NFL & college football game on 42 screens at Seadrift",
+  shareTitle: "Game-day sports at Seadrift",
 });
 
 const CRUMBS: Crumb[] = [
@@ -49,8 +48,8 @@ const CRUMBS: Crumb[] = [
 
 const FAQS: FaqItem[] = [
   {
-    q: "Does Seadrift show every NFL game?",
-    a: "Yes. Seadrift shows every NFL and college football game, on 42 flat screens throughout the bar.",
+    q: "Can I watch my NFL game at Seadrift?",
+    a: "Call 386-333-9786 to confirm your specific game and channel.",
   },
   {
     q: "Is Seadrift a Browns bar?",
@@ -114,11 +113,10 @@ function jsonLd() {
   ]);
 }
 
-export default async function GameDayPage() {
+export default function GameDayPage() {
   const { HAPPY_HOUR, HOURS, PHONE, TEL } = facts();
   const FOOD = featuredItems(FOOD_IDS);
   const sports = getSports();
-  const games = await getGamesBoard(new Date(), sports.leagues);
 
   return (
     <>
@@ -131,7 +129,7 @@ export default async function GameDayPage() {
           accent="sports."
           intro={
             <>
-              Every NFL and college football game, on 42 flat screens throughout the bar, with
+              Catch sports on the big screens, with
               wings from the kitchen and $5 drafts at happy hour.
             </>
           }
@@ -149,8 +147,8 @@ export default async function GameDayPage() {
           photoPosition="center 30%"
           stats={[
             { label: "Screens", value: String(SCREENS) },
-            { label: "NFL", value: "Every game" },
-            { label: "College", value: "Every game" },
+            { label: "NFL", value: "Call to confirm" },
+            { label: "College", value: "Call to confirm" },
             { label: "Kitchen", value: "Till 1AM" },
           ]}
         />
@@ -168,7 +166,7 @@ export default async function GameDayPage() {
                   Want yours on? Just ask the bar.
                 </p>
               </SectionHead>
-              <GamesBoard initial={games} detailed />
+              <GamesBoard detailed />
               {sports.note && <p className={styles.gamesNote}>{sports.note}</p>}
             </div>
           </section>
@@ -180,14 +178,12 @@ export default async function GameDayPage() {
         </nav>
         <section className={styles.section} aria-labelledby="watch-title">
           <div className="wrap">
-            <SectionHead id="watch-title" kick="Game day" title="Every game," accent="every screen" />
+            <SectionHead id="watch-title" kick="Game day" title="Game day," accent="at SeaDrift" />
             <div className={pages.split}>
               <div className={pages.prose}>
-                <h3>Every NFL and college game</h3>
+                <h3>Find your game</h3>
                 <p>
-                  Seadrift shows every NFL and college football game, on 42 flat screens
-                  throughout the bar. Whoever you root for, there&apos;s a screen with your game
-                  on it.
+                  Check the schedule above, then call the bar to confirm whether your game and channel are available.
                 </p>
                 <p>
                   Come for the early kickoff and stay for the night game: the bar is open from

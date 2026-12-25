@@ -1,15 +1,16 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Game, GamesBoard as Board, GameTeam, LeagueKey } from "@/lib/games";
 import styles from "./games.module.css";
+import { barDate } from "@/lib/content/time";
+import { useSiteData } from "@/components/SiteData";
 
 const ZONE = "America/New_York";
 /** Cards shown before "Show all": three rows on a desktop, fewer on a phone (CSS). */
 const FIRST_LOOK = 9;
 const LIVE_REFRESH_MS = 60_000;
-const IDLE_REFRESH_MS = 180_000;
 
 /*
  * Times are built from parts rather than taken whole from Intl, because
@@ -50,62 +51,40 @@ function statusText(game: Game): string {
   return game.detail.replace(" - ", " · ") || (game.state === "live" ? "Live" : "Final");
 }
 
-/**
- * Keep the last good games for any league whose feed didn't answer
- * this time, so one hiccup doesn't blank part of the board.
- */
-function merge(previous: Board, next: Board): Board {
-  if (next.day !== previous.day || next.failed.length === 0) return next;
-  const kept = previous.games.filter((game) => next.failed.includes(game.league));
-  return { ...next, games: [...next.games, ...kept] };
-}
-
-function useLiveBoard(initial: Board): Board {
-  const [board, setBoard] = useState(initial);
-  const hasLive = board.games.some((game) => game.state === "live");
-  const lastFetch = useRef(0);
-
+function useLiveBoard() {
+  const [result, setResult] = useState<{ board: Board | null; unavailable: boolean }>({ board: null, unavailable: false });
   useEffect(() => {
     let cancelled = false;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-
+    let controller: AbortController | undefined;
     const refresh = async () => {
       if (document.visibilityState !== "visible") return;
-      lastFetch.current = Date.now();
+      controller?.abort();
+      const request = new AbortController();
+      controller = request;
       try {
-        const response = await fetch("/api/games", { cache: "no-store" });
-        if (!response.ok) return;
-        const next = (await response.json()) as Board;
-        if (!cancelled && Array.isArray(next.games)) setBoard((previous) => merge(previous, next));
+        const response = await fetch("/api/games", { cache: "no-store", signal: request.signal });
+        if (!response.ok) throw new Error("feed unavailable");
+        const next = await response.json() as Board;
+        const age = Math.abs(Date.now() - Date.parse(next.updatedAt));
+        if (!Array.isArray(next.games) || !Array.isArray(next.failed) || next.day !== barDate(new Date()) || !Number.isFinite(age) || age > 120_000) throw new Error("stale feed");
+        if (!cancelled && !request.signal.aborted) setResult({ board: next, unavailable: false });
       } catch {
-        // Keep showing what we have; the next refresh tries again.
+        if (!cancelled && !request.signal.aborted) setResult({ board: null, unavailable: true });
       }
     };
-
-    const schedule = () => {
-      timer = setTimeout(async () => {
-        await refresh();
-        if (!cancelled) schedule();
-      }, hasLive ? LIVE_REFRESH_MS : IDLE_REFRESH_MS);
-    };
-
     const onVisible = () => {
-      if (document.visibilityState === "visible" && Date.now() - lastFetch.current > LIVE_REFRESH_MS) {
+      if (document.visibilityState === "visible") {
+        setResult({ board: null, unavailable: false });
         void refresh();
       }
     };
-
-    lastFetch.current = Date.now();
-    schedule();
+    void refresh();
+    const timer = setInterval(() => { void refresh(); }, LIVE_REFRESH_MS);
+    const expiry = setInterval(() => setResult(previous => previous.board && (previous.board.day !== barDate(new Date()) || Date.now() - Date.parse(previous.board.updatedAt) > 120_000) ? { board: null, unavailable: true } : previous), 1000);
     document.addEventListener("visibilitychange", onVisible);
-    return () => {
-      cancelled = true;
-      clearTimeout(timer);
-      document.removeEventListener("visibilitychange", onVisible);
-    };
-  }, [hasLive]);
-
-  return board;
+    return () => { cancelled = true; controller?.abort(); clearInterval(timer); clearInterval(expiry); document.removeEventListener("visibilitychange", onVisible); };
+  }, []);
+  return result;
 }
 
 function TeamRow({ team, game }: { team: GameTeam; game: Game }) {
@@ -162,8 +141,14 @@ function GameCard({ game }: { game: Game }) {
 }
 
 /** Today's games across the big leagues, with start times, channels and live scores. */
-export function GamesBoard({ initial, detailed = false, compact = false }: { initial: Board; detailed?: boolean; compact?: boolean }) {
-  const board = useLiveBoard(initial);
+export function GamesBoard({ detailed = false, compact = false }: { detailed?: boolean; compact?: boolean }) {
+  const { board, unavailable } = useLiveBoard();
+  const { settings } = useSiteData();
+  if (!board) return <p className={styles.empty} role="status">{unavailable ? "Live games are unavailable." : "Checking today’s games…"} <a href={settings.tel}>Call {settings.phone}</a> for listings.</p>;
+  return <BoardView board={board} detailed={detailed} compact={compact} />;
+}
+function BoardView({ board, detailed, compact }: { board: Board; detailed: boolean; compact: boolean }) {
+  const { settings } = useSiteData();
   const [league, setLeague] = useState<LeagueKey | "all">("all");
   const [showAll, setShowAll] = useState(false);
   const [query, setQuery] = useState("");
@@ -233,7 +218,7 @@ export function GamesBoard({ initial, detailed = false, compact = false }: { ini
         )}
       </div>
 
-      {board.failed.length > 0 && <p className={styles.feedNotice} role="status">Some league feeds are unavailable. Previously received scores may be out of date; check with the bar for the latest listings.</p>}
+      {board.failed.length > 0 && <p className={styles.feedNotice} role="status">Some league feeds are unavailable. <a href={settings.tel}>Call {settings.phone}</a> for the latest listings.</p>}
       {detailed && board.games.length > 0 && (
         <div className={styles.tools}>
           <label>Find a game or TV channel

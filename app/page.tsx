@@ -9,7 +9,6 @@ import { PartyBand } from "@/components/broadcast/PartyBand";
 import { SectionHead } from "@/components/broadcast/SectionHead";
 import { fontVariables } from "@/components/broadcast/fonts";
 import { facts } from "@/lib/server/facts";
-import { feedIsDown, getGamesBoard } from "@/lib/games";
 import { formatPrice } from "@/lib/menu";
 import { featuredItems, getSports } from "@/lib/server/content";
 import {
@@ -38,7 +37,7 @@ import storefront from "@/public/seadrift-exterior.jpg";
 
 /* The five photo cards under "The Seadrift experience". */
 const EXPERIENCE = [
-  { title: "Live sports", text: "Every NFL and college game on 42 screens.", href: "/game-day", photo: mainRoom, alt: "TVs over the main room" },
+  { title: "Live sports", text: "Sports on the big screens. Call to confirm your game.", href: "/game-day", photo: mainRoom, alt: "TVs over the main room" },
   { title: "Pool & darts", text: "3 pool tables and 4 dartboards. Free pool Mon & Thu.", href: "/events", photo: poolPhoto, alt: "Pool tables at Seadrift" },
   { title: "Entertainment", text: "Karaoke, live music and the light-up dance floor.", href: "/events", photo: storefront, alt: "The Seadrift storefront at dusk" },
   { title: "Food", text: "Full menu till 1AM, fried food till 2AM.", href: "/menu", photo: tacos, alt: "Tacos in a checkered basket" },
@@ -54,7 +53,7 @@ const FEATURES: {icon: CoastalIconName; title:string; text:string; href:string}[
 
 const TITLE = "Seadrift Sports Bar & Grill | Sports Bar in Ormond Beach, FL";
 const DESCRIPTION =
-  "Sports bar & grill on A1A in Ormond Beach, FL: 42 TVs, every NFL & college game, happy hour 11AM–7PM daily, karaoke, live music, pool and darts. Food till 1AM.";
+  "Sports bar & grill on A1A in Ormond Beach, FL: sports on big screens, happy hour 11AM–7PM daily, karaoke, live music, pool and darts. Food till 1AM.";
 
 export const metadata = pageMetadata({
   path: "/",
@@ -74,11 +73,10 @@ function jsonLd() {
 
 const FAVORITE_IDS = ["touchdown-wings", "seadrift-sampler", "gator-bites", "swiss-burger"];
 
-export default async function Home() {
+export default function Home() {
   const { DIRECTIONS_URL, PHONE, TEL, ADDRESS, HOURS } = facts();
   const FAVORITES = featuredItems(FAVORITE_IDS);
   const sports = getSports();
-  const games = await getGamesBoard(new Date(), sports.leagues);
   const cfg = getBarConfig();
   const day = today();
   const closed = closureFor(day, cfg)?.closed;
@@ -121,22 +119,15 @@ export default async function Home() {
               </h1>
               <div className={styles.heroLocation}><CoastalIcon name="pin" /> {ADDRESS.city}, {ADDRESS.region}</div>
               <p>
-                42 screens with every NFL and college game, pool and darts all day, and
+                Sports on big screens, pool and darts all day, and
                 the full menu till 1AM and fried food till 2AM on Ocean Shore Blvd.
               </p>
               <div className={styles.ctas}>
                 <Link className={`${styles.btn} ${styles.btnTeal}`} href="/menu">
                   View the menu
                 </Link>
-                {feedIsDown(games) ? (
-                  <a className={`${styles.btn} ${styles.btnWhite}`} href={TEL}>
-                    Call {PHONE}
-                  </a>
-                ) : (
-                  <a className={`${styles.btn} ${styles.btnWhite}`} href="#games">
-                    Today&apos;s games
-                  </a>
-                )}
+                <a className={`${styles.btn} ${styles.btnWhite}`} href={TEL}>Call {PHONE}</a>
+                <a className={`${styles.btn} ${styles.btnWhite}`} href={DIRECTIONS_URL}>Directions</a>
               </div>
             </div>
           </div>
@@ -181,8 +172,7 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* If the scoreboard feed is down, show nothing instead of an error. */}
-        {!feedIsDown(games) && (
+        {/* Keep the scoreboard mounted so it can recover after a failed feed. */}
           <section
             className={styles.section}
             id="games"
@@ -195,12 +185,11 @@ export default async function Home() {
                   Want yours on? Just ask the bar.
                 </p>
               </SectionHead>
-              <GamesBoard initial={games} compact />
+              <GamesBoard compact />
               <div className={styles.previewMore}><Link className={`${styles.btn} ${styles.btnWhite}`} href="/game-day">Full sports schedule &amp; TV channels</Link></div>
               {sports.note && <p className={styles.gamesNote}>{sports.note}</p>}
             </div>
           </section>
-        )}
 
         <section className={styles.happy} aria-labelledby="happy-title">
           <Image src={barPhoto} alt="" fill placeholder="blur" sizes="100vw" className={styles.happyImg} />
