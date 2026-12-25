@@ -9,7 +9,7 @@ import { sessionSecret } from "@/lib/server/secret";
  */
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  if (process.env.SEADRIFT_PREVIEW_ONLY === "1") {
+  if (process.env.SEADRIFT_PREVIEW_ONLY !== "0") {
     return new NextResponse("Owner administration is disabled in the public demonstration.", { status: 403, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
   }
   if (pathname === "/admin/login") return NextResponse.next();

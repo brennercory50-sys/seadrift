@@ -12,7 +12,6 @@ const PATHS = [
   "/drinks",
   "/sports-bar-ormond-beach",
   "/about",
-  "/shop",
   "/contact",
   "/gallery",
 ];
@@ -20,7 +19,7 @@ const PATHS = [
 export const revalidate = 3600;
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  if (process.env.SEADRIFT_PREVIEW_ONLY === "1") return [];
+  if (process.env.SEADRIFT_PREVIEW_ONLY !== "0") return [];
   const paths = PATHS;
   return paths.map((path) => ({
     url: path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`,

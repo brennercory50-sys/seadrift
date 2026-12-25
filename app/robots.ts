@@ -11,7 +11,7 @@ import { SITE_URL } from "@/lib/business";
  * dashboard: it needs a login and is noindex as well.
  */
 export default function robots(): MetadataRoute.Robots {
-  if (process.env.SEADRIFT_PREVIEW_ONLY === "1") return { rules: { userAgent: "*", disallow: "/" } };
+  if (process.env.SEADRIFT_PREVIEW_ONLY !== "0") return { rules: { userAgent: "*", allow: "/", disallow: ["/api/", "/admin"] } };
   return {
     rules: { userAgent: "*", allow: "/", disallow: ["/api/", "/admin"] },
     sitemap: `${SITE_URL}/sitemap.xml`,

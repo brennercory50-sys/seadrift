@@ -1,6 +1,19 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async headers() {
+    return [{ source: "/:path*", headers: [
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "X-Frame-Options", value: "DENY" },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+      { key: "Content-Security-Policy", value: "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'" },
+      ...(process.env.SEADRIFT_PREVIEW_ONLY !== "0" ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : []),
+    ] }];
+  },
+  async redirects() {
+    return [{ source: "/careers-demo.html", destination: "/contact", permanent: false }];
+  },
   // Photo uploads from the owner dashboard (phone photos run 5–10 MB).
   experimental: {
     serverActions: {

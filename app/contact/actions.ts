@@ -7,6 +7,7 @@ import type { Message } from "@/lib/content/types";
 import { change } from "@/lib/server/content";
 import { Throttle } from "@/lib/server/crypto";
 import { notifyNewMessage } from "@/lib/server/notify";
+import { inquiriesEnabled } from "@/lib/server/inquiry-ready";
 import { newId } from "@/lib/server/store";
 
 /* The public Contact page's two forms. Messages land in the dashboard. */
@@ -26,8 +27,8 @@ function looksLikeBot(form: FormData): boolean {
 }
 
 async function receive(form: FormData, kind: Message["kind"]): Promise<ActionState> {
-  if (process.env.SEADRIFT_PREVIEW_ONLY === "1") {
-    return fail("Owner demonstration only. No inquiry has been sent or stored.");
+  if (!inquiriesEnabled()) {
+    return fail("Online inquiries are unavailable. Please call 386-333-9786.");
   }
   const sender = await ip();
   if (looksLikeBot(form)) {
@@ -52,7 +53,7 @@ async function receive(form: FormData, kind: Message["kind"]): Promise<ActionSta
     };
     perIp.hit(sender);
     await change<Message[]>("messages", [], "Website visitor", kind === "party" ? "Party inquiry received" : "Message received", (list) =>
-      [message, ...list].slice(0, 2000),
+      [message, ...list],
     );
     after(() => notifyNewMessage(message));
     return {
