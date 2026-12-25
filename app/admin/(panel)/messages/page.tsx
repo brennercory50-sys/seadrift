@@ -96,6 +96,9 @@ export default async function MessagesPage({ searchParams }: { searchParams: Pro
                 </tbody>
               </table>
               {m.message && <p className={styles.message}>{m.message}</p>}
+              <p className={styles.hint}>
+                Email alert: {m.notification?.status === "accepted" ? "Accepted by mail provider (delivery not verified)" : m.notification?.status === "failed" ? "Failed — contact this customer directly" : m.notification?.status === "pending" ? "Pending or interrupted — check the inquiry directly" : "Unknown — older inquiry"}
+              </p>
               <div className={styles.row} style={{ marginTop: 10 }}>
                 {m.status === "new" && <QuickAction action={setMessageStatus} fields={{ id: m.id, status: "read" }} label="Mark read" />}
                 {m.status !== "archived" ? (

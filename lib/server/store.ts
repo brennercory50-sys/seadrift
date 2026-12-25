@@ -1,7 +1,7 @@
 import "server-only";
 
 import { randomBytes } from "node:crypto";
-import { promises as fs, mkdirSync, readFileSync, statSync } from "node:fs";
+import { promises as fs, mkdirSync, readFileSync, statSync, accessSync, constants, realpathSync } from "node:fs";
 import path from "node:path";
 
 /* ---------------------------------------------------------------
@@ -103,7 +103,28 @@ export function writeDoc(name: DocName, value: unknown): Promise<void> {
  */
 export function updateDoc<T>(name: DocName, fallback: T, change: (current: T) => T): Promise<T> {
   return serial(async () => {
-    const next = change(readDoc<T>(name) ?? structuredClone(fallback));
+    // Never replace a damaged or unexpectedly missing inquiry ledger with defaults.
+    // The dashboard may show the backup for recovery, but writes require the primary.
+    let current: T;
+    if (name === "messages") {
+      try {
+        const raw: unknown = JSON.parse(await fs.readFile(fileFor(name), "utf8"));
+        if (!Array.isArray(raw)) throw new Error("Invalid message ledger");
+        current = raw as T;
+      } catch (error) {
+        if (!(error && typeof error === "object" && "code" in error && error.code === "ENOENT")) throw error;
+        try {
+          await fs.access(path.join(DATA_DIR, "messages.bak.json"));
+          throw new Error("Message ledger missing; restore backup before accepting inquiries");
+        } catch (backupError) {
+          if (!(backupError && typeof backupError === "object" && "code" in backupError && backupError.code === "ENOENT")) throw backupError;
+        }
+        current = structuredClone(fallback);
+      }
+    } else {
+      current = readDoc<T>(name) ?? structuredClone(fallback);
+    }
+    const next = change(current);
     await writeNow(name, next);
     return next;
   });
@@ -121,12 +142,22 @@ export type StorageStatus = {
 };
 
 export function storageStatus(): StorageStatus {
-  const persistent = Boolean(process.env.DATA_DIR || process.env.RAILWAY_VOLUME_MOUNT_PATH);
+  let persistent = Boolean(process.env.DATA_DIR || process.env.RAILWAY_VOLUME_MOUNT_PATH);
   let writable = true;
   try {
     mkdirSync(DATA_DIR, { recursive: true });
+    accessSync(DATA_DIR, constants.W_OK);
+    if (process.env.RAILWAY_ENVIRONMENT_ID || process.env.RAILWAY_PROJECT_ID) {
+      const mount = process.env.RAILWAY_VOLUME_MOUNT_PATH;
+      if (!mount) persistent = false;
+      else {
+        const relative = path.relative(realpathSync(mount), realpathSync(DATA_DIR));
+        persistent = relative === "" || (!relative.startsWith(".." + path.sep) && relative !== ".." && !path.isAbsolute(relative));
+      }
+    }
   } catch {
     writable = false;
+    persistent = false;
   }
   return { dir: DATA_DIR, persistent, writable };
 }
