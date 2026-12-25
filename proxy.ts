@@ -9,6 +9,9 @@ import { sessionSecret } from "@/lib/server/secret";
  */
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  if (process.env.SEADRIFT_PREVIEW_ONLY === "1") {
+    return new NextResponse("Owner administration is disabled in the public demonstration.", { status: 403, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
+  }
   if (pathname === "/admin/login") return NextResponse.next();
 
   const claims = readToken(request.cookies.get("sd_admin")?.value, sessionSecret());
