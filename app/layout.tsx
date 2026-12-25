@@ -79,6 +79,7 @@ const permanentMarker = Permanent_Marker({
 });
 
 export const metadata: Metadata = {
+  ...(process.env.SEADRIFT_PREVIEW_ONLY === "1" ? { robots: { index: false, follow: false } } : {}),
   metadataBase: new URL("https://www.seadriftobs.com"),
   title: {
     template: "%s | Seadrift Sports Bar & Grill",
@@ -109,6 +110,7 @@ export default function RootLayout({
               Skip to main content
             </a>
             <PublicOnly>
+              {process.env.SEADRIFT_PREVIEW_ONLY === "1" && <div role="note" style={{padding:"8px 12px",background:"#05343c",color:"#fff",textAlign:"center",fontSize:"13px",fontWeight:600}}>Owner demonstration · Not accepting orders or inquiries</div>}
               <PageBackdrop />
               <AnnouncementBar />
               <SiteHeader />
