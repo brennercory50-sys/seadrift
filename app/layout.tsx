@@ -5,8 +5,6 @@ import { PageBackdrop } from "@/components/PageBackdrop";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { MobileDock } from "@/components/MobileDock";
-import { CartProvider } from "@/components/CartProvider";
-import { CartDrawer } from "@/components/CartDrawer";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { PublicOnly } from "@/components/PublicOnly";
 import { SiteDataProvider, type SiteData } from "@/components/SiteData";
@@ -79,6 +77,7 @@ const permanentMarker = Permanent_Marker({
 });
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: false },
   metadataBase: new URL("https://www.seadriftobs.com"),
   title: {
     template: "%s | Seadrift Sports Bar & Grill",
@@ -104,11 +103,11 @@ export default function RootLayout({
     >
       <body>
         <SiteDataProvider value={siteData()}>
-          <CartProvider>
             <a className="skip" href="#main">
               Skip to main content
             </a>
             <PublicOnly>
+              <div role="note" style={{ padding: "8px 12px", background: "#05343c", color: "#fff", textAlign: "center", fontSize: "14px", fontWeight: 600 }}>Website preview · Not the official SeaDrift website · No online orders or inquiries</div>
               <PageBackdrop />
               <AnnouncementBar />
               <SiteHeader />
@@ -117,9 +116,7 @@ export default function RootLayout({
             <PublicOnly>
               <SiteFooter />
               <MobileDock />
-              <CartDrawer />
             </PublicOnly>
-          </CartProvider>
         </SiteDataProvider>
       </body>
     </html>

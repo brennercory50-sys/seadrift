@@ -1,7 +1,6 @@
 import { JsonLd } from "@/components/JsonLd";
 import styles from "@/components/broadcast/broadcast.module.css";
 import pages from "@/components/broadcast/pages.module.css";
-import { ContactForm, PartyForm } from "@/components/broadcast/ContactForms";
 import { PageHero } from "@/components/broadcast/PageHero";
 import { SectionHead } from "@/components/broadcast/SectionHead";
 import { fontVariables } from "@/components/broadcast/fonts";
@@ -20,7 +19,7 @@ import bar from "@/public/photos/bar.jpg";
 const PATH = "/contact";
 const TITLE = "Contact Seadrift & Plan a Party | Ormond Beach Sports Bar";
 const DESCRIPTION =
-  "Plan a birthday, watch party or work party at Seadrift Sports Bar & Grill in Ormond Beach, or send us a message. Call, email or use the forms.";
+  "Contact Seadrift Sports Bar & Grill in Ormond Beach by phone for questions and party inquiries. This website is a preview.";
 
 export const metadata = pageMetadata({ path: PATH, title: TITLE, description: DESCRIPTION, shareTitle: "Contact Seadrift and plan your party" });
 
@@ -39,7 +38,7 @@ function jsonLd() {
 }
 
 export default function ContactPage() {
-  const { PHONE, TEL, EMAIL, ADDRESS, DIRECTIONS_URL, HOURS } = facts();
+  const { PHONE, TEL, ADDRESS, DIRECTIONS_URL, HOURS } = facts();
   return (
     <>
       <JsonLd data={jsonLd()} />
@@ -51,8 +50,7 @@ export default function ContactPage() {
           accent="touch."
           intro={
             <>
-              Planning a birthday, a watch party or a night out with the crew? Tell us about it and we&apos;ll get
-              back to you. For anything today, calling is quickest.
+              Planning a birthday, watch party or night out? Please call the bar directly. This website preview does not accept inquiries.
             </>
           }
           ctas={
@@ -76,21 +74,18 @@ export default function ContactPage() {
         <section className={styles.section} id="party" aria-labelledby="party-form-title">
           <div className="wrap">
             <SectionHead id="party-form-title" kick="Parties" title="Plan a" accent="party">
-              <p>Birthdays, game days, work parties: send the details and a manager will be in touch.</p>
+              <p>Birthdays, game days and work parties: please call the bar to discuss your plans.</p>
             </SectionHead>
             <div className={pages.contactGrid}>
               <div className={pages.formCard}>
                 <h2>Party inquiry</h2>
-                <p>The more you tell us, the better we can set it up.</p>
-                <PartyForm />
+                <p>Online party inquiries are disabled during the website preview.</p>
+                <a className={`${styles.btn} ${styles.btnTeal}`} href={TEL}>Please call {PHONE}</a>
               </div>
               <div className={pages.formCard} id="message">
-                <h2>Send a message</h2>
-                <p>
-                  Questions, feedback or anything else. Or email{" "}
-                  <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
-                </p>
-                <ContactForm />
+                <h2>Questions or feedback</h2>
+                <p>Online messages are disabled during the website preview.</p>
+                <a className={`${styles.btn} ${styles.btnTeal}`} href={TEL}>Please call {PHONE}</a>
               </div>
             </div>
           </div>

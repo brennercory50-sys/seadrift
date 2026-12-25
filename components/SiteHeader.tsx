@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CartButton } from "./CartButton";
 import { useSiteData } from "./SiteData";
 import logo from "@/public/brand/seadrift-logo-on-dark.png";
 
@@ -15,7 +14,6 @@ const NAV_LINKS = [
   { href: "/happy-hour", label: "Happy Hour" },
   { href: "/game-day", label: "Games" },
   { href: "/events", label: "Events" },
-  { href: "/shop", label: "Merch" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
@@ -107,16 +105,7 @@ export function SiteHeader() {
               </Link>
             ))}
           </nav>
-          {settings.orderOnlineUrl ? (
-            <a className="btn btn-brand btn-sm" href={settings.orderOnlineUrl} rel="noopener">
-              Order Online
-            </a>
-          ) : (
-            <Link className="btn btn-brand btn-sm" href="/menu">
-              Order Online
-            </Link>
-          )}
-          <CartButton />
+          <Link className="btn btn-brand btn-sm" href="/menu">View Menu</Link>
           <button
             className="burger"
             aria-expanded={menuOpen}

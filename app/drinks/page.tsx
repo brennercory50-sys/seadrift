@@ -142,8 +142,7 @@ export default function DrinksPage() {
             <h2>Drinks Are Bar &amp; Table Service</h2>
             <p>
               Drinks aren&apos;t available for online order — grab a seat and
-              we&apos;ll take care of you. Food can be ordered ahead from the
-              menu.
+              we&apos;ll take care of you. Please call the bar for food orders.
             </p>
             <div className={styles.acts}>
               <Link className="btn btn-brand" href="/menu">

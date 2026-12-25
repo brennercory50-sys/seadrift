@@ -26,6 +26,7 @@ function looksLikeBot(form: FormData): boolean {
 }
 
 async function receive(form: FormData, kind: Message["kind"]): Promise<ActionState> {
+  if (process.env.SEADRIFT_PREVIEW_ONLY !== "0") return fail("Website preview. Please call 386-333-9786.");
   const sender = await ip();
   if (looksLikeBot(form)) {
     // Pretend it worked so bots don't learn anything.

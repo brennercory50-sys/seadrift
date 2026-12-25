@@ -56,9 +56,6 @@ export function SiteFooter() {
                 <Link href="/about">About</Link>
               </li>
               <li>
-                <Link href="/shop">Merch</Link>
-              </li>
-              <li>
                 <Link href="/sports-bar-ormond-beach">Sports Bar in Ormond Beach</Link>
               </li>
               <li>
