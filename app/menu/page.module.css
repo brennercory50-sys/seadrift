@@ -148,3 +148,9 @@
 .heroActions :global(.btn-ghost){background:#051619;color:#fff}
 @media(min-width:1081px){.jump{top:0}.categoryRail{justify-content:space-between}.categoryRail button,.categoryRail .categoryLink{flex:1 0 auto}}
 @media(max-width:560px){.categoryRail button,.categoryRail .categoryLink{min-height:52px;font-size:.8rem}.categoryRail svg{width:20px;height:20px}}
+
+/* Compact real-menu layout, with readable descriptions and all controls intact. */
+.msecHead{background:url("/pixel-perfect/chrome-rule.svg") bottom center/100% 14px no-repeat;padding-bottom:15px}
+.favoriteArt{background:radial-gradient(ellipse at 75% 0,#18afbc55,transparent 65%),linear-gradient(135deg,#092f3a,#02090d)}
+@media(min-width:1050px){.fullMenu{gap:12px}.fullMenu .msec{padding:16px}.msecHead{margin-bottom:7px}.item{padding:.65rem 0;gap:.65rem}.item p{font-size:.88rem;line-height:1.4;margin-top:.25rem}.itemAction{gap:.25rem}.item h3{font-size:1.12rem}.favoriteArt{min-height:54px}}
+@media(min-width:1250px){.itemAction{flex-direction:row;align-items:center}.itemAction .price{font-size:1.08rem}}
