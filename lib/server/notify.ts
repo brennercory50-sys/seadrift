@@ -41,7 +41,7 @@ export async function notifyNewMessage(message: Message): Promise<void> {
       }),
       signal: AbortSignal.timeout(8000),
     });
-    if (!response.ok) console.error("[notify] email failed", response.status, await response.text());
+    if (!response.ok) console.error("[notify] email failed", response.status);
   } catch (error) {
     console.error("[notify] email failed", error);
   }

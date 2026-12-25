@@ -210,11 +210,11 @@ export default function GameDayPage() {
                   </div>
                   <div className={pages.boardRow}>
                     <dt>NFL</dt>
-                    <dd>Every game</dd>
+                    <dd>Call to confirm</dd>
                   </div>
                   <div className={pages.boardRow}>
                     <dt>College football</dt>
-                    <dd>Every game</dd>
+                    <dd>Call to confirm</dd>
                   </div>
                   <div className={pages.boardRow} data-hot>
                     <dt>Sunday</dt>

@@ -53,10 +53,10 @@ def smoke(page, name, device):
         expect(search).to_have_value("")
         checks.append("drinks search and reset")
     if name == "contact":
-        assert page.locator("main form").count() >= 2, "Missing inquiry forms"
+        assert page.locator("main form").count() == 0, "Unexpected public inquiry forms"
         assert page.locator("main a[href^='tel:']").count() > 0, "Missing phone action"
         assert page.locator("main a[href^='mailto:']").count() > 0, "Missing email action"
-        checks.append("contact forms and configured phone/email links (not submitted)")
+        checks.append("call-only contact and configured phone/email links (not submitted)")
     if name == "sports":
         group = page.get_by_role("group", name="Show games for")
         if group.count() and group.get_by_role("button").count() > 1:

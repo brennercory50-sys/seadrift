@@ -36,7 +36,7 @@ export function businessNode(): Node {
     "@id": BUSINESS_ID,
     name: NAME,
     alternateName: ["SeaDrift Sports Bar & Grill", "Sea Drift Sports Bar & Grill"],
-    description: `Smoke-free sports bar and grill on Ocean Shore Blvd (A1A) in Ormond Beach, Florida, with ${f.SCREENS} TVs showing every NFL and college football game, happy hour ${f.HAPPY_HOUR.daily} daily, karaoke, live music, pool, darts and a kitchen open till ${f.HOURS.kitchen.split(" – ")[1] ?? ""}.`,
+    description: `Smoke-free sports bar and grill on Ocean Shore Blvd (A1A) in Ormond Beach, Florida, with sports on the big screens, happy hour ${f.HAPPY_HOUR.daily} daily, karaoke, live music, pool, darts and a kitchen open till ${f.HOURS.kitchen.split(" – ")[1] ?? ""}.`,
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/brand/seadrift-logo.png`,
     image: [`${SITE_URL}/seadrift-exterior.jpg`, `${SITE_URL}/brand/seadrift-logo.png`],

@@ -141,7 +141,7 @@ export default function AboutPage() {
                   hour, three pool tables and four dartboards.
                 </p>
                 <p>
-                  Add 42 TVs with every NFL and college football game, karaoke twice a week,
+                  Add sports on the big screens, karaoke,
                   live entertainment on the light-up dance floor every weekend, pinball, air
                   hockey and arcade games, and you&apos;ve got the rest.
                 </p>
