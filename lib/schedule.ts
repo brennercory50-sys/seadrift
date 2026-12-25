@@ -189,6 +189,7 @@ export function nextUp({ day, minute, date }: BarMoment, cfg: BarConfig): NextUp
 
   for (let ahead = 1; ahead <= 7; ahead += 1) {
     const nextDay = ((day + ahead) % 7) as Weekday;
+    if (closureFor(addDays(date, ahead), cfg)?.closed) continue;
     const show = timedShow(nextDay, cfg);
     if (show) {
       return {

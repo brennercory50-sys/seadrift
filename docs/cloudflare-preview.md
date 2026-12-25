@@ -9,3 +9,5 @@ The first Cloudflare run failed because adapter 1.21.2 requires Next >=16.5.2. T
 The deploy must have preview mode enabled both at build and runtime. Do not add live admin credentials, notification settings or order URLs. The contact actions reject submissions; admin routes are blocked; checkout remains disabled. The original filesystem JSON store is not durable in Workers; this is an isolated demo using checked-in defaults. A future production migration requires separately approved durable storage, owner data recovery, backups, security checks and deployment consent.
 
 The hosted URL can be confirmed only after Cloudflare reports a successful deployment. If free limits or compatibility fail, do not upgrade automatically. Keep the verified Node build as the fallback.
+
+The native photo processor is disabled only in the disposable Cloudflare build checkout because Workers cannot execute its native image-processing library. No changes to the committed Node photo processor. The demo's admin remains disabled, and photo-upload support must be restored using approved production storage and processing before launch.

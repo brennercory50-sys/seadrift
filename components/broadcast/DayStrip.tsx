@@ -1,6 +1,7 @@
 "use client";
 
-import { DAY_SHORT, barTimeLabel, featuredDay } from "@/lib/schedule";
+import { DAY_SHORT, barTimeLabel, featuredDay, featuredDate, closureFor } from "@/lib/schedule";
+import { addDays } from "@/lib/content/time";
 import { useBarMoment } from "@/lib/useBarMoment";
 import { useBarConfig } from "@/components/SiteData";
 import styles from "./broadcast.module.css";
@@ -21,12 +22,18 @@ export function DayStrip() {
   const cfg = useBarConfig();
   const days = cfg.week;
   const today = now ? featuredDay(now, cfg) : null;
+  const date = now ? featuredDate(now, cfg) : null;
 
   return (
     <ul className={styles.dayStrip}>
-      {days.map((entry) => (
+      {days.map((entry) => {
+        const on = date && today !== null ? addDays(date, (entry.day - today + 7) % 7) : null;
+        const closure = on ? closureFor(on, cfg) : undefined;
+        return (
         <li className={styles.dayCard} key={entry.day} data-today={entry.day === today || undefined}>
           <span className={styles.dayName}>{DAY_SHORT[entry.day]}</span>
+          {closure?.closed ? <span className={styles.dayItem}><b>Closed · {closure.label}</b>{closure.note && <small>{closure.note}</small>}</span> : <>
+          {closure && <span className={styles.dayItem}><b>{closure.label}</b>{closure.note && <small>{closure.note}</small>}</span>}
           {entry.allDay && (
             <span className={styles.dayItem}>
               <b>{entry.allDay.title}</b>
@@ -48,8 +55,9 @@ export function DayStrip() {
               <b>{entry.day === 0 && cfg.happyHourAllDaySunday ? "All day" : cfg.labels.happyHour}</b>
             </span>
           )}
+          </>}
         </li>
-      ))}
+      );})}
     </ul>
   );
 }

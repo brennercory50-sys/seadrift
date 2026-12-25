@@ -52,6 +52,13 @@ def smoke(page, name, device):
             expect(button).to_have_attribute("aria-pressed", "true")
             group.get_by_role("button").first.click()
             checks.append("league selector")
+        search = page.get_by_role("searchbox", name="Find a game or TV channel")
+        if search.count():
+            search.fill("pixel-perfect-no-game-123456")
+            expect(page.get_by_text("No games match these filters.")).to_be_visible()
+            page.get_by_role("button", name="Reset filters").click()
+            expect(search).to_have_value("")
+            checks.append("sports search and filter reset")
     if name == "home" and device == "iphone-viewport":
         menu = page.get_by_role("button", name="Open menu")
         menu.click()

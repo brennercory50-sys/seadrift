@@ -166,6 +166,9 @@ export function GamesBoard({ initial, detailed = false, compact = false }: { ini
   const board = useLiveBoard(initial);
   const [league, setLeague] = useState<LeagueKey | "all">("all");
   const [showAll, setShowAll] = useState(false);
+  const [query, setQuery] = useState("");
+  const [stateFilter, setStateFilter] = useState<"all" | Game["state"]>("all");
+  const search = query.trim().toLowerCase();
 
   const leagues = useMemo(() => {
     const counts = new Map<LeagueKey, { label: string; count: number }>();
@@ -182,7 +185,8 @@ export function GamesBoard({ initial, detailed = false, compact = false }: { ini
   // Live games first, then what's coming up, finals last.
   const ORDER = { live: 0, pre: 1, final: 2 } as Record<string, number>;
   const games = (active === "all" ? board.games : board.games.filter((game) => game.league === active))
-    .slice()
+    .filter(game => stateFilter === "all" || game.state === stateFilter)
+    .filter(game => !search || [game.away.name, game.away.fullName, game.away.abbr, game.home.name, game.home.fullName, game.home.abbr, game.leagueLabel, game.note ?? "", ...game.tv].join(" ").toLowerCase().includes(search))
     .sort((a, b) => (ORDER[a.state] ?? 1) - (ORDER[b.state] ?? 1));
   // Every game is rendered; on desktop the extras stay hidden until "Show all".
   const visible = games;
@@ -201,7 +205,7 @@ export function GamesBoard({ initial, detailed = false, compact = false }: { ini
             {board.games.length} {board.games.length === 1 ? "game" : "games"}
             {liveCount > 0 && ` · ${liveCount} live now`}
           </span>
-          <span>Updated {clock(board.updatedAt)}</span>
+          <span>Feed checked {clock(board.updatedAt)} ET</span>
         </p>
 
         {leagues.length > 1 && (
@@ -210,7 +214,7 @@ export function GamesBoard({ initial, detailed = false, compact = false }: { ini
               type="button"
               className={styles.chip}
               aria-pressed={active === "all"}
-              onClick={() => setLeague("all")}
+              onClick={() => { setLeague("all"); setShowAll(false); }}
             >
               All <span>{board.games.length}</span>
             </button>
@@ -220,7 +224,7 @@ export function GamesBoard({ initial, detailed = false, compact = false }: { ini
                 type="button"
                 className={styles.chip}
                 aria-pressed={active === entry.key}
-                onClick={() => setLeague(entry.key)}
+                onClick={() => { setLeague(entry.key); setShowAll(false); }}
               >
                 {entry.label} <span>{entry.count}</span>
               </button>
@@ -229,11 +233,26 @@ export function GamesBoard({ initial, detailed = false, compact = false }: { ini
         )}
       </div>
 
+      {board.failed.length > 0 && <p className={styles.feedNotice} role="status">Some league feeds are unavailable. Previously received scores may be out of date; check with the bar for the latest listings.</p>}
+      {detailed && board.games.length > 0 && (
+        <div className={styles.tools}>
+          <label>Find a game or TV channel
+            <input type="search" value={query} placeholder="Team, league or channel" onChange={e => { setQuery(e.target.value); setShowAll(false); }} />
+          </label>
+          <label>Game status
+            <select value={stateFilter} onChange={e => { setStateFilter(e.target.value as "all" | Game["state"]); setShowAll(false); }}>
+              <option value="all">All games</option><option value="live">Live now</option><option value="pre">Upcoming</option><option value="final">Finished</option>
+            </select>
+          </label>
+          <button type="button" className={styles.chip} onClick={() => { setLeague("all"); setQuery(""); setStateFilter("all"); setShowAll(false); }}>Reset filters</button>
+          <span className={styles.resultCount} aria-live="polite">{games.length} matching {games.length === 1 ? "game" : "games"}</span>
+        </div>
+      )}
       {games.length === 0 ? (
         <p className={styles.empty}>
           {feedDown
             ? "The live scores feed isn't answering right now. Call the bar to ask what's on."
-            : "No big games on the schedule today. The pool tables and dartboards are always on."}
+            : board.games.length > 0 ? "No games match these filters." : "No big games on the schedule today. The pool tables and dartboards are always on."}
         </p>
       ) : detailed ? (
         <>

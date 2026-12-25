@@ -15,6 +15,21 @@ npm ci --include=dev
 npm ls next react react-dom @opennextjs/cloudflare wrangler --depth=0
 npm test
 npm run lint
+# A public demonstration has no writable admin or uploads. Native sharp
+# cannot run in Workers. Only this disposable checkout gets the disabled
+# processor; the existing Node server retains its original implementation.
+cat > lib/server/photos.ts <<'PREVIEW'
+import "server-only";
+export class PhotoError extends Error {}
+export async function storePhoto(file: File): Promise<{ id: string; url: string; width: number; height: number }> {
+  void file;
+  throw new PhotoError("Photo uploads are disabled in the owner demonstration.");
+}
+export async function deletePhotoFile(url: string): Promise<void> {
+  void url;
+  throw new PhotoError("Photo deletion is disabled in the owner demonstration.");
+}
+PREVIEW
 cat > open-next.config.ts <<'EOF'
 import { defineCloudflareConfig } from "@opennextjs/cloudflare";
 export default defineCloudflareConfig();
