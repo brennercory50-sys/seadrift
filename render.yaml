@@ -1,0 +1,22 @@
+# Owner demonstration only. Not a production deployment.
+services:
+  - type: web
+    name: seadrift-owner-preview
+    runtime: node
+    plan: free
+    branch: redesign/pixel-perfect
+    autoDeployTrigger: off
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start -- --hostname 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22.16.0"
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      - key: SEADRIFT_PREVIEW_ONLY
+        value: "1"
+      - key: DATA_DIR
+        value: /tmp/seadrift-preview
+      - key: SESSION_SECRET
+        generateValue: true
