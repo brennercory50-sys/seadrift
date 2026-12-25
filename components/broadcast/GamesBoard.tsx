@@ -173,8 +173,7 @@ function BoardView({ board, detailed, compact }: { board: Board; detailed: boole
     .filter(game => stateFilter === "all" || game.state === stateFilter)
     .filter(game => !search || [game.away.name, game.away.fullName, game.away.abbr, game.home.name, game.home.fullName, game.home.abbr, game.leagueLabel, game.note ?? "", ...game.tv].join(" ").toLowerCase().includes(search))
     .sort((a, b) => (ORDER[a.state] ?? 1) - (ORDER[b.state] ?? 1));
-  // Every game is rendered; on desktop the extras stay hidden until "Show all".
-  const visible = games;
+  const visible = showAll ? games : games.slice(0, compact ? 3 : FIRST_LOOK);
   const liveGames = games.filter(game => game.state === "live");
   const otherGames = games.filter(game => game.state !== "live");
   const channels = [...new Set(games.flatMap(game => game.tv))].sort();
@@ -259,19 +258,19 @@ function BoardView({ board, detailed, compact }: { board: Board; detailed: boole
           </div>
         </>
       ) : (
-        <ul className={styles.grid} data-compact={compact || undefined} data-collapsed={showAll ? undefined : ""}>
+        <ul className={styles.grid} data-compact={compact || undefined}>
           {visible.map((game) => (
             <GameCard key={game.id} game={game} />
           ))}
         </ul>
       )}
 
-      {!detailed && games.length > 1 && <p className={styles.swipeHint}>Swipe for more games ›</p>}
 
       {!detailed && games.length > (compact ? 3 : FIRST_LOOK) && (
         <button
           type="button"
           className={styles.more}
+          aria-expanded={showAll}
           onClick={() => setShowAll((open) => !open)}
         >
           {showAll ? "Show fewer" : `Show all ${games.length} games`}

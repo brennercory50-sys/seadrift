@@ -2616,3 +2616,14 @@
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.featureStrip a:hover{transform:perspective(750px) rotateX(4deg) translateY(-3px);box-shadow:0 6px 15px #0006}.specialPreviewCard:hover,.menuShowcasePhoto:hover{transform:perspective(900px) rotateX(2deg) rotateY(-2deg) translateY(-5px);box-shadow:0 14px 28px #0009,0 0 18px #00dce74d}}
 @media(prefers-reduced-motion:no-preference){.featureStrip a:active,.specialPreviewCard:active{transform:translateY(2px)}}
 @media(prefers-reduced-motion:reduce){.featureStrip a,.specialPreviewCard,.menuShowcasePhoto,.heroVideo{transition:none!important;transform:none!important}}
+
+/* 320px regression: long CTA labels wrap instead of expanding the page. */
+@media(max-width:760px){
+ .btn{min-width:0;max-width:100%;height:auto;min-height:44px;white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.25;padding:10px 16px;letter-spacing:.065em}
+ .btn::after{flex:none;line-height:1}
+ .ctas>*{min-width:0;max-width:100%}
+ .heroTop{min-width:0;gap:8px}
+ .bug{height:auto;max-width:100%;min-width:0;flex-wrap:wrap}
+ .bug>span{min-height:38px;min-width:0;max-width:100%;white-space:normal;line-height:1.15;overflow-wrap:anywhere;padding:7px 9px;font-size:13px}
+ .bug .bugClock{min-width:0;padding-right:16px;flex:1 1 auto;clip-path:none}
+}

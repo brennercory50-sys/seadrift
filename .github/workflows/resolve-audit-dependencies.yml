@@ -1,0 +1,37 @@
+name: Resolve audited dependencies
+on:
+  push:
+    branches: [audit/finish-seadrift-2026-12-25]
+    paths: ['.github/workflows/resolve-audit-dependencies.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Resolve same-major patched dependencies
+        run: |
+          set -euo pipefail
+          npm view next@16.5.3 version
+          npm install --package-lock-only --ignore-scripts --save-exact next@16.5.3
+          npm install --package-lock-only --ignore-scripts --save-dev --save-exact eslint-config-next@16.5.3
+          npm audit fix --package-lock-only --ignore-scripts || true
+          npm ls --package-lock-only next react react-dom sharp postcss nanoid semver source-map-js
+          mkdir -p dependency-evidence
+          npm audit --omit=dev --json > dependency-evidence/production.json || true
+          npm audit --json > dependency-evidence/all.json || true
+          node -e 'for(const f of ["production","all"]){const a=require("./dependency-evidence/"+f+".json"); console.log(f,JSON.stringify({metadata:a.metadata,vulnerabilities:a.vulnerabilities}))}'
+          cp package.json package-lock.json dependency-evidence/
+          node -e 'const fs=require("node:fs");for(const f of ["package.json","package-lock.json"]){const data=JSON.stringify(JSON.parse(fs.readFileSync(f,"utf8"))); const hash=require("node:crypto").createHash("sha256").update(data).digest("hex");console.log("RESOLVED "+f+" "+data.length+" "+hash);for(let i=0;i<data.length;i+=4000)console.log("LOCKCHUNK "+f+" "+i+" "+JSON.stringify(data.slice(i,i+4000)));}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resolved-dependency-evidence
+          path: dependency-evidence/
+          retention-days: 7
