@@ -2,10 +2,13 @@ name: SeaDrift Lighthouse lab
 on:
   push:
     branches: [audit/finish-seadrift-2026-12-25]
-    paths: ['.github/workflows/audit-lighthouse.yml','scripts/lighthouse-audit.mjs']
+    paths: ['.github/workflows/audit-lighthouse.yml','scripts/lighthouse-audit.mjs','lib/server/photos.ts','lib/server/store.ts','package-lock.json']
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: seadrift-lighthouse-lab
+  cancel-in-progress: true
 jobs:
   lab:
     runs-on: ubuntu-24.04

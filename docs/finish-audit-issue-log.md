@@ -63,3 +63,6 @@ Run 51858223323 completed successfully: 84 browser records, zero flagged failure
 
 ### Performance evidence plan implemented
 Added pinned Lighthouse 13.0.0 local CI lab, 11 public templates, three trials per mobile/desktop (66 total), 3 independent standard GitHub runner shards. Reports raw JSON and medians, enforces mobile Performance 90+, Accessibility 95+, Best Practices 95+, LCP <=2500 ms, CLS <=0.1, TBT <=200 ms. Preview SEO score recorded but noindex is intentional; no field INP, no production/competitor measurement, external HTTPS blocked. Runs on existing public repository; no added hosting or subscriptions. Results pending at commit time.
+
+### Patched dependency compatibility
+Run 51858703976: exact lock digest, npm ci, unit tests and lint passed; Next 16.5.3 production build failed at lib/server/photos.ts:20 (TS2503 sharp namespace no longer available). Replaced obsolete namespace annotation with the inferred return type of the imported factory, retaining the actual image processing. Removed realpath filesystem tracing from storage configuration validation by requiring Railway DATA_DIR to equal the configured volume root; actual mount still must be verified before release. Message/user parse diagnostics now omit potentially sensitive error content. Re-run build and browser/dashboard/Lighthouse tests; no production changes.

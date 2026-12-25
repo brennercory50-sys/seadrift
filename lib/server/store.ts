@@ -1,7 +1,7 @@
 import "server-only";
 
 import { randomBytes } from "node:crypto";
-import { promises as fs, mkdirSync, readFileSync, statSync, accessSync, constants, realpathSync } from "node:fs";
+import { promises as fs, mkdirSync, readFileSync, statSync, accessSync, constants } from "node:fs";
 import path from "node:path";
 
 /* ---------------------------------------------------------------
@@ -61,7 +61,8 @@ export function readDoc<T>(name: DocName): T | undefined {
   } catch (error) {
     // A damaged file must not take the site down: fall back to the
     // last good copy, then to the defaults.
-    console.error(`[store] could not read ${name}:`, error);
+    if (name === "messages" || name === "users") console.error(`[store] could not read ${name}`);
+    else console.error(`[store] could not read ${name}:`, error);
     try {
       return JSON.parse(readFileSync(path.join(DATA_DIR, `${name}.bak.json`), "utf8")) as T;
     } catch {
@@ -150,10 +151,9 @@ export function storageStatus(): StorageStatus {
     if (process.env.RAILWAY_ENVIRONMENT_ID || process.env.RAILWAY_PROJECT_ID) {
       const mount = process.env.RAILWAY_VOLUME_MOUNT_PATH;
       if (!mount) persistent = false;
-      else {
-        const relative = path.relative(realpathSync(mount), realpathSync(DATA_DIR));
-        persistent = relative === "" || (!relative.startsWith(".." + path.sep) && relative !== ".." && !path.isAbsolute(relative));
-      }
+      // Railway must be configured to store data at the volume root. The actual
+      // mounted storage is verified during the owner-approved release gate.
+      else persistent = path.resolve(mount) === path.resolve(DATA_DIR);
     }
   } catch {
     writable = false;
