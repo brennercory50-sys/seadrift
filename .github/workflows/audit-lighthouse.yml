@@ -1,0 +1,57 @@
+name: SeaDrift Lighthouse lab
+on:
+  push:
+    branches: [audit/finish-seadrift-2026-12-25]
+    paths: ['.github/workflows/audit-lighthouse.yml','scripts/lighthouse-audit.mjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - shard: core-a
+            routes: "/ /menu /specials /game-day"
+          - shard: core-b
+            routes: "/events /contact /drinks /happy-hour"
+          - shard: other
+            routes: "/gallery /about /sports-bar-ormond-beach"
+    env:
+      SEADRIFT_PREVIEW_ONLY: "1"
+      NEXT_TELEMETRY_DISABLED: "1"
+      SCOREBOARD_FEED_URL: "http://127.0.0.1:3001"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Prepare isolated Lighthouse version
+        run: |
+          npm install --prefix "$RUNNER_TEMP/lighthouse" --no-package-lock --ignore-scripts lighthouse@13.0.0
+          "$RUNNER_TEMP/lighthouse/node_modules/.bin/lighthouse" --version
+          google-chrome --version
+      - name: Run three mobile and desktop trials per route
+        run: |
+          set -euo pipefail
+          export DATA_DIR="$(mktemp -d)" LIGHTHOUSE_BIN="$RUNNER_TEMP/lighthouse/node_modules/.bin/lighthouse" CHROME_PATH="$(command -v google-chrome)"
+          mkdir -p lighthouse-evidence
+          node scripts/audit-scoreboard-fixture.mjs >/tmp/lh-fixture.log 2>&1 &
+          fixture=$!
+          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3000 >/tmp/lh-app.log 2>&1 &
+          server=$!
+          trap 'kill "$server" "$fixture" 2>/dev/null || true; rm -rf "$DATA_DIR"' EXIT
+          for i in $(seq 1 40); do curl -fsS http://127.0.0.1:3000/ >/dev/null && break; sleep 1; done
+          node scripts/lighthouse-audit.mjs lighthouse-evidence ${{ matrix.routes }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-${{ matrix.shard }}
+          path: lighthouse-evidence/
+          retention-days: 14
