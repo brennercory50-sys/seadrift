@@ -128,5 +128,7 @@ with sync_playwright() as p:
 failures=[r for r in records if r.get("issues")]
 save()
 print(f"AUDIT: {len(records)} records; {len(failures)} failed. See browser-audit.json.")
-for r in failures:print("ISSUE",r.get("engine"),r.get("route",r.get("scenario")),r.get("width"),"; ".join(r["issues"])[:500])
+for r in failures:
+    print("ISSUE",r.get("engine"),r.get("route",r.get("scenario")),r.get("width"),"; ".join(r["issues"])[:500])
+    print("DIAGNOSTICS",json.dumps({"overflow":r.get("metrics",{}).get("overflow",[]),"axe":r.get("axe",[])}))
 sys.exit(1 if failures else 0)

@@ -30,10 +30,13 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - name: Dependency audit (production)
-        continue-on-error: true
         run: |
           mkdir -p audit-evidence
-          npm audit --omit=dev --audit-level=high --json > audit-evidence/npm-audit.json
+          result=0
+          npm audit --omit=dev --audit-level=high --json > audit-evidence/npm-audit.json || result=$?
+          node -e 'const a=require("./audit-evidence/npm-audit.json"); console.log(JSON.stringify({metadata:a.metadata,vulnerabilities:a.vulnerabilities},null,2))'
+          exit "$result"
+        continue-on-error: true
       - name: Install isolated QA utilities
         run: npm install --no-save --package-lock=false axe-core@4.10.3
       - uses: actions/setup-python@v5
@@ -61,6 +64,7 @@ jobs:
           echo "::add-mask::$ADMIN_PASSWORD"
           echo "::add-mask::$SESSION_SECRET"
           mkdir -p audit-evidence
+          npm run build
           node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3000 >/tmp/seadrift-admin.log 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true; rm -rf "$DATA_DIR"' EXIT
