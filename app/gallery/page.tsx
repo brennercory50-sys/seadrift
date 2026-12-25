@@ -1,7 +1,7 @@
-import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import styles from "@/components/broadcast/broadcast.module.css";
-import pages from "@/components/broadcast/pages.module.css";
+import { GalleryViewer } from "./GalleryViewer";
+import type { Photo } from "@/lib/content/types";
 import { PageHero } from "@/components/broadcast/PageHero";
 import { fontVariables } from "@/components/broadcast/fonts";
 import { SITE_URL } from "@/lib/business";
@@ -17,6 +17,23 @@ import {
   type Crumb,
 } from "@/lib/seo";
 import mainRoom from "@/public/photos/main-room.jpg";
+import bar from "@/public/photos/bar.jpg";
+import pool from "@/public/photos/pool.jpg";
+import tacos from "@/public/photos/tacos.jpg";
+import exterior from "@/public/seadrift-exterior.jpg";
+
+// The same existing venue images used throughout the public website.
+// Owner-uploaded photos still require the inGallery selection.
+const VENUE_PHOTOS: Photo[] = [
+  ["main-room","/photos/main-room.jpg",mainRoom,"Main room and TV screens"],
+  ["bar","/photos/bar.jpg",bar,"Inside the bar"],
+  ["pool","/photos/pool.jpg",pool,"Pool tables"],
+  ["tacos","/photos/tacos.jpg",tacos,"SeaDrift tacos"],
+  ["exterior","/seadrift-exterior.jpg",exterior,"SeaDrift exterior"],
+].map(entry => {
+  const [id,url,image,alt] = entry as [string,string,typeof mainRoom,string];
+  return {id:"venue-"+id,url,alt,caption:alt,width:image.width,height:image.height,inGallery:true,createdAt:""};
+});
 
 const PATH = "/gallery";
 const TITLE = "Photos | Seadrift Sports Bar & Grill, Ormond Beach";
@@ -31,9 +48,7 @@ const CRUMBS: Crumb[] = [
 ];
 
 export default function GalleryPage() {
-  const photos = getPhotos().filter((photo) => photo.inGallery);
-  // No page until the owner uploads photos for it (dashboard → Photos).
-  if (photos.length === 0) notFound();
+  const photos = [...VENUE_PHOTOS, ...getPhotos().filter((photo) => photo.inGallery)];
   const { PHONE, TEL } = facts();
 
   const jsonLd = graph([
@@ -60,7 +75,7 @@ export default function GalleryPage() {
           eyebrow="Photos · Seadrift Sports Bar & Grill"
           title="Inside"
           accent="Seadrift."
-          intro={<>Game days, food, the crew and nights out on Ocean Shore Blvd.</>}
+          intro={<>Explore existing venue photographs and photos selected for the gallery by management.</>}
           ctas={
             <a className={`${styles.btn} ${styles.btnTeal}`} href={TEL}>
               Call {PHONE}
@@ -71,17 +86,7 @@ export default function GalleryPage() {
         />
         <section className={styles.section} aria-label="Photos">
           <div className="wrap">
-            <ul className={pages.gallery}>
-              {photos.map((photo) => (
-                <li key={photo.id}>
-                  <figure>
-                    {/* eslint-disable-next-line @next/next/no-img-element -- owner upload, already resized */}
-                    <img src={photo.url} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" />
-                    {photo.caption && <figcaption>{photo.caption}</figcaption>}
-                  </figure>
-                </li>
-              ))}
-            </ul>
+            <GalleryViewer photos={photos} />
           </div>
         </section>
       </main>

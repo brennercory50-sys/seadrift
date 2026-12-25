@@ -2610,3 +2610,9 @@
 @media(min-width:1000px){.homeFinal .section{padding-block:clamp(22px,2.5vw,38px)}.homeFinal .head{margin-bottom:18px}.homeFinal .specialPreviewCard{min-height:178px}.homeFinal .hero .h1Script{white-space:normal}.homeFinal .hero{min-height:clamp(600px,52vw,730px)}}
 @media(max-width:760px){.menuShowcase{grid-template-columns:repeat(2,minmax(0,1fr))}.menuShowcaseCopy{grid-column:1/-1}.menuShowcasePhoto{min-height:128px}.offerIcon{width:28px;height:28px;top:8px;right:8px}.homeFinal .hero .h1Line{letter-spacing:-.045em}.homeFinal .hero .h1Script{letter-spacing:-.02em}}
 @media(prefers-reduced-motion:reduce){.menuShowcasePhoto img{transition:none}.menuShowcasePhoto:hover img{transform:none}}
+
+/* Dimensional coastal UI, CSS-only: no extra video or WebGL assets. */
+.featureStrip a,.specialPreviewCard,.menuShowcasePhoto{transform-style:preserve-3d;transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease;position:relative}.featureStrip a svg{transform:translateZ(12px)}.specialPreviewCard{box-shadow:0 6px 0 #031217,0 12px 20px #0007,inset 0 1px 1px #9ffaff44}.heroToggle{border-radius:50%;box-shadow:0 2px 0 #001018,0 0 13px #1dcad94d}.heroVideo[data-playing=false]{opacity:0}.heroMedia{background-size:cover}.heroMedia .heroVideo{transition:opacity .35s ease}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.featureStrip a:hover{transform:perspective(750px) rotateX(4deg) translateY(-3px);box-shadow:0 6px 15px #0006}.specialPreviewCard:hover,.menuShowcasePhoto:hover{transform:perspective(900px) rotateX(2deg) rotateY(-2deg) translateY(-5px);box-shadow:0 14px 28px #0009,0 0 18px #00dce74d}}
+@media(prefers-reduced-motion:no-preference){.featureStrip a:active,.specialPreviewCard:active{transform:translateY(2px)}}
+@media(prefers-reduced-motion:reduce){.featureStrip a,.specialPreviewCard,.menuShowcasePhoto,.heroVideo{transition:none!important;transform:none!important}}

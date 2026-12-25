@@ -25,22 +25,22 @@ export function MobileDock() {
   }
 
   return (
-    <div className="dock">
+    <nav className="dock" aria-label="Quick actions">
       {settings.orderOnlineUrl ? (
         <a className="btn btn-brand btn-sm" href={settings.orderOnlineUrl} rel="noopener">
           Order Food
         </a>
       ) : (
         <Link className="btn btn-brand btn-sm" href="/menu">
-          Order Food
+          View Menu
         </Link>
       )}
-      <Link className="btn btn-ghost btn-sm" href="/#games">
+      <Link className="btn btn-ghost btn-sm" href="/game-day">
         Today&apos;s Games
       </Link>
       <a className="btn btn-ghost btn-sm" href={settings.directionsUrl}>
         Directions
       </a>
-    </div>
+    </nav>
   );
 }

@@ -31,12 +31,17 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - name: Capture local preview (no production requests or form submissions)
         run: |
+          export DATA_DIR="$(mktemp -d)" ADMIN_EMAIL="owner-demo@example.invalid" ADMIN_PASSWORD="$(openssl rand -hex 24)" SESSION_SECRET="$(openssl rand -hex 32)" RESEND_API_KEY="" NOTIFY_EMAIL=""
+          echo "::add-mask::$ADMIN_PASSWORD"
+          echo "::add-mask::$SESSION_SECRET"
           npm run start -- --hostname 127.0.0.1 --port 3000 > /tmp/seadrift.log 2>&1 &
+          trap 'rm -rf "$DATA_DIR"' EXIT
           for i in $(seq 1 45); do
             if curl -fsS http://127.0.0.1:3000/ -o /dev/null; then break; fi
             sleep 2
           done
           python scripts/pixel_perfect_capture.py http://127.0.0.1:3000 pixel-evidence
+          python scripts/owner-dashboard-smoke.py http://127.0.0.1:3000 pixel-evidence
       - name: Package offline owner preview from successful captures
         run: python scripts/owner-demo-gallery.py pixel-evidence pixel-evidence/owner-demo.html --commit "$GITHUB_SHA"
       - uses: actions/upload-artifact@v4

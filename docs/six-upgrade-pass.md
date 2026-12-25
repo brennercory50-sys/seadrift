@@ -1,0 +1,8 @@
+# Six upgrade pass — Railway, G0
+Scope: 3D-like coastal depth and touch interactions (CSS only, not a WebGL venue tour), mobile navigation, share links, photo gallery, owner dashboard visual refinement, deferred video loading. No new dependencies, new paid services, advertising, real applicant collection, POS integration, production deployment or merge.
+
+The gallery starts with photographs already used in the website repository. Additional photos only appear if the owner selects inGallery. No public uploads or real customer images are solicited. Rights and actual venue representation require owner confirmation before production.
+
+Share uses the current host and existing routes/anchors; the recipient sees the current page, not a permanent historical offer snapshot. No automatic posts. Video is opt-in on touch devices and reduced-motion/data-saver connections; offscreen/hidden playback pauses. CSS perspective is progressive enhancement.
+
+CI: standard Next.js lint/unit/build, 32 public route/viewport captures, share/gallery/nav/poster-only smoke checks and isolated authenticated desktop/mobile owner dashboard checks. Timing/transfer data are lab observations, not verified Core Web Vitals or field speed gains. Inspect actual screenshot artifacts before claiming visual quality. Original REGISTRY.json and consolidated project skills were not found in previous searches; used repository 3D web and quality extension guidance. Installed Next.js docs not accessible in this connector-only environment; no framework upgrade. Railway trial/credits and persistent owner storage remain release gates. Existing production and data unchanged. Hiring remains deferred.

@@ -3,6 +3,7 @@ import Image from "next/image";
 import { CoastalIcon } from "@/components/broadcast/CoastalIcon";
 import pool from "@/public/photos/pool.jpg";
 import bar from "@/public/photos/bar.jpg";
+import { ShareActions } from "@/components/broadcast/ShareActions";
 import { PageHero } from "@/components/broadcast/PageHero";
 import { SectionHead } from "@/components/broadcast/SectionHead";
 import { fontVariables } from "@/components/broadcast/fonts";
@@ -56,6 +57,7 @@ export default function SpecialsPage() {
       <section className={styles.section} aria-labelledby="offers-title">
         <div className="wrap">
           <SectionHead id="offers-title" title="Featured" accent="promotions" kick="Today at Seadrift" />
+          <ShareActions path="/specials#offers-title" title="SeaDrift daily specials" text="Check the current food and drink specials at SeaDrift. Offers change daily." />
           <div className={cards.offers}>
             {closed ? <p>Closed today. Check back for our next specials.</p> :
               offers.map((s,i) => <article className={cards.card} key={i}><h3>{s.name}</h3><small>{s.kind === "venue" ? "At SeaDrift" : s.kind === "food" ? "Food special" : "Drink special"}</small><p>{s.detail}</p>{s.price && <strong>{s.price}</strong>}</article>)}

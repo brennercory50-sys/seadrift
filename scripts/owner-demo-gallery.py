@@ -15,7 +15,7 @@ p.add_argument("--commit", default="unknown")
 args = p.parse_args()
 data = json.loads((args.evidence / "evidence.json").read_text())
 names = {"home":"Home", "food":"Food menu", "drinks":"Drinks", "sports":"Live sports",
-         "specials":"Daily specials", "entertainment":"Entertainment", "contact":"Contact"}
+         "specials":"Daily specials", "entertainment":"Entertainment", "contact":"Contact", "gallery":"Photo gallery"}
 captures = {}
 for rec in data["captures"]:
     if rec["status"] != "captured" or rec.get("page_errors") or rec.get("checks", {}).get("horizontalOverflow") or rec.get("checks", {}).get("brokenImages"):
@@ -28,8 +28,8 @@ for rec in data["captures"]:
         else:
             image.save(buf := io.BytesIO(), format="JPEG", quality=78, optimize=True)
     captures.setdefault(rec["design"], {})[rec["viewport"]] = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
-if len(data["captures"]) != 28 or any(len(captures.get(k, {})) != 4 for k in names):
-    raise SystemExit("Expected all 28 captures")
+if len(data["captures"]) != len(names) * 4 or any(len(captures.get(k, {})) != 4 for k in names):
+    raise SystemExit("Expected all route/viewport captures")
 options = "".join(f'<option value="{k}">{html.escape(v)}</option>' for k,v in names.items())
 payload = json.dumps(captures, separators=(",",":")).replace("</", "<\\/")
 doc = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

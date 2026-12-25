@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright, expect
 # Existing routes. Food and drinks are separate; specials has a dedicated route.
 ROUTES = {"home": "/", "food": "/menu", "drinks": "/drinks",
           "sports": "/game-day", "specials": "/specials", "entertainment": "/events",
-          "contact": "/contact"}
+          "contact": "/contact", "gallery": "/gallery"}
 VIEWPORTS = {"desktop": (1440, 900), "iphone-viewport": (390, 844),
              "android-viewport": (360, 800), "tablet": (768, 1024)}
 RUBRIC = {"layout": 20, "typography": 15, "imagery": 15, "colors": 10,
@@ -72,12 +72,33 @@ def smoke(page, name, device):
             page.get_by_role("button", name="Reset filters").click()
             expect(search).to_have_value("")
             checks.append("sports search and filter reset")
+    if name == "gallery":
+        button = page.get_by_role("button", name="Enlarge Main room and TV screens")
+        button.click()
+        dialog = page.get_by_role("dialog", name="SeaDrift photo viewer")
+        expect(dialog).to_be_visible()
+        page.get_by_role("button", name="Next photo").click()
+        expect(dialog.get_by_text("2 /", exact=False)).to_be_visible()
+        page.keyboard.press("Escape")
+        expect(dialog).not_to_be_visible()
+        expect(button).to_be_focused()
+        checks.append("photo viewer, next photo, Escape and return focus")
+    if name in ("specials", "entertainment"):
+        copy = page.get_by_role("button", name="Copy link").first
+        copy.click()
+        expect(page.get_by_text("Link copied.", exact=True).or_(page.get_by_text("Copy this link manually.", exact=True))).to_be_visible()
+        checks.append("share link copy or manual fallback")
+    if name == "home":
+        assert page.locator("video").first.get_attribute("src") is None, "Reduced-motion preview requested video"
+        checks.append("poster-only reduced-motion fallback")
     if name == "home" and device == "iphone-viewport":
         menu = page.get_by_role("button", name="Open menu")
         menu.click()
         expect(page.get_by_role("button", name="Close menu")).to_have_attribute("aria-expanded", "true")
         expect(page.locator("#mnav a[href='/specials']")).to_be_visible()
-        page.get_by_role("button", name="Close menu").click()
+        page.keyboard.press("Escape")
+        expect(menu).to_have_attribute("aria-expanded", "false")
+        expect(menu).to_be_focused()
         checks.append("mobile navigation drawer")
     return checks
 
@@ -132,6 +153,7 @@ def main():
                       await Promise.race([Promise.all([...document.images].map(i =>
                         i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 5000))]);
                     }""")
+                    record["timing"] = page.evaluate("""() => ({navigationMs: Math.round(performance.getEntriesByType('navigation')[0]?.duration || 0), resourceTransferBytes: Math.round(performance.getEntriesByType('resource').reduce((sum,e)=>sum+(e.transferSize||0),0)), note:'Lab capture; cross-origin/cache entries may report zero, not field Core Web Vitals.'})""")
                     record["checks"] = page.evaluate("""() => ({
                        title: document.title,
                        main: !!document.querySelector('main'),

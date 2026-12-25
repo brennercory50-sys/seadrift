@@ -5,6 +5,7 @@ import styles from "@/components/broadcast/broadcast.module.css";
 import pages from "@/components/broadcast/pages.module.css";
 import { Explore } from "@/components/broadcast/Explore";
 import { Faq } from "@/components/broadcast/Faq";
+import { ShareActions } from "@/components/broadcast/ShareActions";
 import { PageHero } from "@/components/broadcast/PageHero";
 import { PartyBand } from "@/components/broadcast/PartyBand";
 import { SectionHead } from "@/components/broadcast/SectionHead";
@@ -174,6 +175,7 @@ export default function EventsPage() {
               </p>
             </SectionHead>
             <DayStrip />
+            <ShareActions path="/events#schedule" title="SeaDrift weekly entertainment" text="See the current weekly entertainment schedule at SeaDrift." />
           </div>
         </section>
 
@@ -185,7 +187,7 @@ export default function EventsPage() {
               </SectionHead>
               <ul className={pages.cards}>
                 {calendar.map((event) => (
-                  <li className={pages.card} key={event.id}>
+                  <li className={pages.card} id={"event-"+encodeURIComponent(event.id)} key={event.id}>
                     {event.photo && (
                       // eslint-disable-next-line @next/next/no-img-element -- owner upload, already resized
                       <img className={pages.cardPhoto} src={event.photo} alt="" loading="lazy" />
@@ -199,6 +201,7 @@ export default function EventsPage() {
                       <li>{KIND[event.category]}</li>
                       {event.channel && <li>{event.channel}</li>}
                     </ul>
+                    <ShareActions path={"/events#event-"+encodeURIComponent(event.id)} title={event.title} text={`${event.title} · ${shortDateLabel(event.date)} · ${rangeLabel(event.start,event.end)} at SeaDrift. Confirm with the venue before visiting.`} />
                   </li>
                 ))}
               </ul>

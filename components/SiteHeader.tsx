@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -19,6 +19,7 @@ const NAV_LINKS = [
   { href: "/events", label: "Entertainment" },
   { href: "/shop", label: "Merch" },
   { href: "/about", label: "About" },
+  { href: "/gallery", label: "Photos" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -30,6 +31,22 @@ export function SiteHeader() {
   const isHome = pathname === "/";
   const [menuOpen, setMenuOpen] = useState(false);
   const [stuck, setStuck] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if(event.key === "Escape"){setMenuOpen(false);toggleRef.current?.focus();}
+    };
+    const onPointer = (event: PointerEvent) => {
+      const target=event.target;
+      if(target instanceof Node && !drawerRef.current?.contains(target) && !toggleRef.current?.contains(target)) setMenuOpen(false);
+    };
+    window.addEventListener("keydown",onKey);
+    document.addEventListener("pointerdown",onPointer);
+    return ()=>{window.removeEventListener("keydown",onKey);document.removeEventListener("pointerdown",onPointer);};
+  },[menuOpen]);
 
   useEffect(() => {
     if (!isHome) return;
@@ -122,6 +139,8 @@ export function SiteHeader() {
           )}
           <CartButton />
           <button
+            type="button"
+            ref={toggleRef}
             className="burger"
             aria-expanded={menuOpen}
             aria-controls="mnav"
@@ -131,8 +150,10 @@ export function SiteHeader() {
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d={menuOpen ? "M5 5l14 14M19 5 5 19" : "M3 5h18M3 12h18M3 19h18"} /></svg>
           </button>
         </div>
-        <div id="mnav" className={menuOpen ? "open" : undefined}>
+        <div id="mnav" ref={drawerRef} hidden={!menuOpen} className={menuOpen ? "open" : undefined}>
           <div className="wrap">
+            <div className="drawer-quick"><Link href="/menu" onClick={()=>setMenuOpen(false)}>View menu</Link><Link href="/game-day" onClick={()=>setMenuOpen(false)}>Live sports</Link><a href={settings.directionsUrl}>Directions</a></div>
+            <nav aria-label="All pages" className="drawer-links">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
@@ -143,6 +164,7 @@ export function SiteHeader() {
                 {link.label}
               </Link>
             ))}
+            </nav>
           </div>
         </div>
       </header>
