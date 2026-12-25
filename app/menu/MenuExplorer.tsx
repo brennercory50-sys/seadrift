@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { CoastalIcon } from "@/components/broadcast/CoastalIcon";
 import { AddToCart } from "@/components/AddToCart";
+import { filterMenuSections } from "@/lib/content/menu-filter";
 import { formatItemPrice, formatPrice } from "@/lib/menu";
 import type { MenuItemDoc, MenuSectionDoc } from "@/lib/content/types";
 import styles from "./page.module.css";
@@ -33,13 +34,12 @@ function MenuItemRow({ item }: { item: MenuItemDoc }) {
 export function MenuExplorer({ sections }: { sections: MenuSectionDoc[] }) {
   const [category, setCategory] = useState("all");
   const [query, setQuery] = useState("");
+  const [availableOnly, setAvailableOnly] = useState(false);
+  const [popularOnly, setPopularOnly] = useState(false);
   const all = sections.flatMap((section) => section.items);
   const favorites = FAVORITES.map((id) => all.find((item) => item.id === id)).filter((item): item is MenuItemDoc => !!item && !item.soldOut);
   const term = query.trim().toLowerCase();
-  const visible = sections.filter((section) => category === "all" || category === section.id).map((section) => ({
-    ...section,
-    items: section.items.filter((item) => !term || [item.name, item.desc, section.title].some((value) => value?.toLowerCase().includes(term))),
-  })).filter((section) => section.items.length > 0);
+  const visible = filterMenuSections(sections, {query, category, availableOnly, popularOnly});
   const count = visible.reduce((sum, section) => sum + section.items.length, 0);
 
   function choose(id: string) {
@@ -64,9 +64,14 @@ export function MenuExplorer({ sections }: { sections: MenuSectionDoc[] }) {
           <input type="search" aria-label="Search the food menu" placeholder="What are you craving?" value={query} onChange={(event) => setQuery(event.target.value)} />
           {query && <button type="button" onClick={() => setQuery("")} aria-label="Clear menu search">Clear</button>}
         </div>
-        {(term || category !== "all") && <p className={styles.results} role="status">{count} menu {count === 1 ? "item" : "items"}</p>}
+        <div className={styles.filterBar} aria-label="Menu filters">
+          <label><input type="checkbox" checked={availableOnly} onChange={e => setAvailableOnly(e.target.checked)} /> Available now</label>
+          <label><input type="checkbox" checked={popularOnly} onChange={e => setPopularOnly(e.target.checked)} /> Popular picks</label>
+          {(term || category !== "all" || availableOnly || popularOnly) && <button type="button" onClick={() => {setCategory("all");setQuery("");setAvailableOnly(false);setPopularOnly(false);}}>Reset filters</button>}
+        </div>
+        {(term || category !== "all" || availableOnly || popularOnly) && <p className={styles.results} role="status">{count} menu {count === 1 ? "item" : "items"}</p>}
 
-        {!term && category === "all" && favorites.length > 0 && (
+        {!term && category === "all" && !availableOnly && !popularOnly && favorites.length > 0 && (
           <section className={styles.favorites} aria-labelledby="favorites-title">
             <div className={styles.sectionHeading}>
               <div><p className={styles.eyebrow}>The crowd picks</p><h2 id="favorites-title">Fan <em>favorites.</em></h2></div>
@@ -88,7 +93,7 @@ export function MenuExplorer({ sections }: { sections: MenuSectionDoc[] }) {
         )}
 
         <div id="full-menu" className={styles.fullMenu}>
-          {!visible.length && <div className={styles.empty}><h2>No matching dishes</h2><p>Try a different search or browse the full menu.</p><button type="button" onClick={() => { setQuery(""); setCategory("all"); }}>Show all dishes</button></div>}
+          {!visible.length && <div className={styles.empty}><h2>No matching dishes</h2><p>Try a different search or browse the full menu.</p><button type="button" onClick={() => { setQuery(""); setCategory("all"); setAvailableOnly(false); setPopularOnly(false); }}>Show all dishes</button></div>}
           {visible.map((section) => (
             <section className={styles.msec} id={section.id} key={section.id}>
               <div className={styles.msecHead}>

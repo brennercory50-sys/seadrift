@@ -1,17 +1,7 @@
 name: Cloudflare preview verification
+# Archived alternative; Railway is the selected host. No automatic Cloudflare builds.
 on:
-  push:
-    branches: [redesign/pixel-perfect]
-    paths:
-      - 'wrangler.jsonc'
-      - 'scripts/cloudflare-preview-build.sh'
-      - '.github/workflows/cloudflare-preview.yml'
-      - 'app/**'
-      - 'components/**'
-      - 'lib/**'
-      - 'next.config.ts'
-      - 'proxy.ts'
-      - 'public/**'
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:

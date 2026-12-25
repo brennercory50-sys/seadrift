@@ -8,7 +8,7 @@ import {
   getDrinks,
   getMenu,
   getMessages,
-  specialsOn,
+  dailyOffers,
   today,
   tonightOn,
   upcomingEvents,
@@ -32,11 +32,11 @@ export default async function Overview({ searchParams }: { searchParams: Promise
   const program = programFor(weekdayOf(day), cfg);
   const closure = closureFor(day, cfg);
   const post = tonightOn(day);
-  const specials = specialsOn(day);
+  const specials = dailyOffers(day);
   const events = upcomingEvents(day);
   const todaysEvents = events.filter((event) => event.date === day);
   const unread = getMessages().filter((m) => m.status === "new").length;
-  const soldOut = [...getMenu(), ...getDrinks()].flatMap((s) => s.items).filter((i) => i.soldOut && !i.hidden);
+  const soldOut = [...getMenu(), ...getDrinks()].filter(s=>!s.hidden).flatMap((s) => s.items).filter((i) => i.soldOut && !i.hidden);
   const storage = storageStatus();
   const audit = getAudit().slice(0, 8);
 
@@ -86,6 +86,12 @@ export default async function Overview({ searchParams }: { searchParams: Promise
       </div>
 
       <section className={styles.card}>
+        <h2>Quick actions</h2>
+        <div className={styles.quickLinks}>
+          <Link href="/admin/tonight">Post today’s specials</Link><Link href="/admin/menu">Update food availability</Link><Link href="/admin/drinks">Update drink availability</Link><Link href="/admin/events">Manage events</Link><Link href="/admin/messages">Review inquiries</Link>{user.role === "owner" && <Link href="/admin/hours">Set hours or closures</Link>}
+        </div>
+      </section>
+      <section className={styles.card}>
         <h2>Today on the website</h2>
         <p className={styles.hint}>What customers see for today. It changes over by itself at 5 AM.</p>
         <table className={styles.table}>
@@ -104,6 +110,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
                 )}
               </td>
             </tr>
+            {closure?.closed ? <tr><th scope="row">Public offers</th><td>Suppressed for this closed bar day.</td></tr> : <>
             <tr>
               <th scope="row">All day</th>
               <td>{program.allDay ? `${program.allDay.title}${program.allDay.detail ? ` · ${program.allDay.detail}` : ""}` : "—"}</td>
@@ -128,8 +135,9 @@ export default async function Overview({ searchParams }: { searchParams: Promise
             </tr>
             <tr>
               <th scope="row">Specials</th>
-              <td>{specials.length ? specials.map((s) => s.title).join(", ") : "—"}</td>
+              <td>{specials.length ? specials.map((s) => s.name).join(", ") : "—"}</td>
             </tr>
+            </>}
             <tr>
               <th scope="row">Events</th>
               <td>

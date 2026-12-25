@@ -10,6 +10,7 @@ import {
   DEFAULT_STAFF,
   DEFAULT_WEEK,
 } from "@/lib/content/defaults";
+import { collectDailyOffers } from "@/lib/content/offers";
 import { buildConfig, type BarConfig } from "@/lib/content/program";
 import { barDate, inRange } from "@/lib/content/time";
 import type {

@@ -7,9 +7,9 @@ import { PageHero } from "@/components/broadcast/PageHero";
 import { SectionHead } from "@/components/broadcast/SectionHead";
 import { fontVariables } from "@/components/broadcast/fonts";
 import styles from "@/components/broadcast/broadcast.module.css";
-import { getBarConfig, specialsOn, tonightOn, upcomingEvents, today } from "@/lib/server/content";
+import { getBarConfig, dailyOffers, upcomingEvents, today } from "@/lib/server/content";
 import { closureFor, DAY_NAMES, barTimeLabel } from "@/lib/schedule";
-import { shortDateLabel, rangeLabel, timeLabel, weekdayOf } from "@/lib/content/time";
+import { shortDateLabel, rangeLabel, timeLabel, weekdayOf, addDays } from "@/lib/content/time";
 import { pageMetadata } from "@/lib/seo";
 import tacos from "@/public/photos/tacos.jpg";
 import cards from "./page.module.css";
@@ -23,14 +23,7 @@ export default function SpecialsPage() {
   const day = today();
   const config = getBarConfig();
   const closed = closureFor(day, config)?.closed;
-  const current = config.week.find(entry => entry.day === weekdayOf(day));
-  const tonight = tonightOn(day);
-  const offers = closed ? [] : [
-    ...specialsOn(day).map(s => ({ name: s.title, detail: s.detail, price: s.price })),
-    ...(tonight?.foodSpecials ?? []),
-    ...(tonight?.drinkSpecials ?? []),
-    ...(current?.allDay ? [{name:current.allDay.title, detail:current.allDay.detail, price:undefined}] : [])
-  ];
+  const offers = dailyOffers(day);
   const events = upcomingEvents(day).slice(0, 4);
   return (
     <main id="main" className={`${styles.home} ${fontVariables}`}>
@@ -45,12 +38,16 @@ export default function SpecialsPage() {
           <div className={cards.week}>
             {([1,2,3,4,5,6,0] as const).map(n => {
               const entry = config.week.find(e => e.day === n);
+              const date = addDays(day, (n - weekdayOf(day) + 7) % 7);
+              const closure = closureFor(date, config);
               return <article key={n} className={cards.card} data-today={n === weekdayOf(day) || undefined}>
                 <h3>{DAY_NAMES[n]}</h3>
                 <div className={cards.weekArt}>{/taco/i.test(entry?.allDay?.title ?? "") ? <Image src={tacos} alt="" fill sizes="180px" /> : /pool/i.test(entry?.allDay?.title ?? "") ? <Image src={pool} alt="" fill sizes="180px" /> : <CoastalIcon name={/music|entertainment/i.test(entry?.night?.title ?? "") ? "music" : /karaoke/i.test(entry?.night?.title ?? "") ? "mic" : /fish|food/i.test(entry?.allDay?.title ?? "") ? "food" : "drinks"} />}</div>
+                {closure?.closed ? <><b>Closed · {closure.label}</b>{closure.note && <p>{closure.note}</p>}</> : <>
+                {closure && <p>{closure.label}{closure.note ? ` · ${closure.note}` : ""}</p>}
                 {entry?.allDay && <><b>{entry.allDay.title}</b><p>{entry.allDay.detail}</p></>}
                 {entry?.night && <><b>{entry.night.title}</b><p>{entry.night.detail}</p>{entry.stage && !entry.stage.approximate && <p>{barTimeLabel(entry.stage.from)} – {barTimeLabel(entry.stage.to)}</p>}</>}
-                <p>{n === 0 && config.happyHourAllDaySunday ? "All-day happy hour" : config.labels.happyHour}</p>
+                <p>{n === 0 && config.happyHourAllDaySunday ? "All-day happy hour" : config.labels.happyHour}</p></>
               </article>;
             })}
           </div>
@@ -61,8 +58,8 @@ export default function SpecialsPage() {
           <SectionHead id="offers-title" title="Featured" accent="promotions" kick="Today at Seadrift" />
           <div className={cards.offers}>
             {closed ? <p>Closed today. Check back for our next specials.</p> :
-              offers.map((s,i) => <article className={cards.card} key={i}><h3>{s.name}</h3><p>{s.detail}</p>{s.price && <strong>{s.price}</strong>}</article>)}
-            {!closed && <article className={cards.card}><div className={cards.offerArt}><Image src={bar} alt="" fill sizes="360px" /></div><h3>Happy hour</h3><p>{config.happyHourDeal}</p><Link href="/happy-hour">View happy hour</Link></article>}
+              offers.map((s,i) => <article className={cards.card} key={i}><h3>{s.name}</h3><small>{s.kind === "venue" ? "At SeaDrift" : s.kind === "food" ? "Food special" : "Drink special"}</small><p>{s.detail}</p>{s.price && <strong>{s.price}</strong>}</article>)}
+            {!closed && <article className={cards.card}><div className={cards.offerArt}><Image src={bar} alt="" fill sizes="360px" /></div><h3>Happy hour</h3><p>{config.happyHourDeal} · {weekdayOf(day) === 0 && config.happyHourAllDaySunday ? "All day" : config.labels.happyHour}</p><Link href="/happy-hour">View happy hour</Link></article>}
           </div>
         </div>
       </section>

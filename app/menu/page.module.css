@@ -154,3 +154,5 @@
 .favoriteArt{background:radial-gradient(ellipse at 75% 0,#18afbc55,transparent 65%),linear-gradient(135deg,#092f3a,#02090d)}
 @media(min-width:1050px){.fullMenu{gap:12px}.fullMenu .msec{padding:16px}.msecHead{margin-bottom:7px}.item{padding:.65rem 0;gap:.65rem}.item p{font-size:.88rem;line-height:1.4;margin-top:.25rem}.itemAction{gap:.25rem}.item h3{font-size:1.12rem}.favoriteArt{min-height:54px}}
 @media(min-width:1250px){.itemAction{flex-direction:row;align-items:center}.itemAction .price{font-size:1.08rem}}
+
+.filterBar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 0;color:#d7ecef}.filterBar label{display:inline-flex;align-items:center;gap:8px;font-weight:650;min-height:44px;cursor:pointer}.filterBar input{width:18px;height:18px;accent-color:#22dce4}.filterBar button{min-height:44px;color:#9ffcff;background:#09242c;border:1px solid #389ca3;border-radius:9px;padding:6px 14px;cursor:pointer;font:inherit}.filterBar button:focus-visible,.filterBar input:focus-visible{outline:2px solid #87ffff;outline-offset:3px}

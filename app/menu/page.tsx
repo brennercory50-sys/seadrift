@@ -3,10 +3,9 @@ import Link from "next/link";
 import styles from "./page.module.css";
 import { MenuExplorer } from "./MenuExplorer";
 import { fontVariables } from "@/components/broadcast/fonts";
-import type { MenuSectionDoc, SpecialLine } from "@/lib/content/types";
-import { getBarConfig, getMenu, publicSections, today, tonightOn, specialsOn } from "@/lib/server/content";
+import type { MenuSectionDoc } from "@/lib/content/types";
+import { getBarConfig, getMenu, publicSections, today, dailyOffers } from "@/lib/server/content";
 import { closureFor } from "@/lib/schedule";
-import { weekdayOf } from "@/lib/content/time";
 import { facts } from "@/lib/server/facts";
 import { pageMetadata } from "@/lib/seo";
 
@@ -68,14 +67,7 @@ export default function MenuPage() {
   const cfg = getBarConfig();
   const day = today();
   const closure = closureFor(day, cfg);
-  const weekly = cfg.week.find((entry) => entry.day === weekdayOf(day));
-  const foodSpecials: SpecialLine[] = [
-    ...(tonightOn(day)?.foodSpecials ?? []),
-    ...specialsOn(day).filter((special) => special.kind === "food").map((special) => ({ name: special.title, detail: special.detail, price: special.price })),
-  ];
-  if (weekly?.allDay && weekly.special && weekly.special.to === cfg.kitchenCloses) {
-    foodSpecials.push({ name: weekly.allDay.title, detail: weekly.allDay.detail });
-  }
+  const foodSpecials = dailyOffers(day).filter(offer => offer.kind === "food");
   const showSpecials = !closure?.closed && foodSpecials.length > 0;
   return (
     <>

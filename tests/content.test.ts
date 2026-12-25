@@ -2,6 +2,8 @@
    dashboard's automation depends on. Pure modules only: no server needed. */
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { collectDailyOffers } from "../lib/content/offers.ts";
+import { filterMenuSections } from "../lib/content/menu-filter.ts";
 import { buildConfig } from "../lib/content/program.ts";
 import { addDays, barDate, inRange, rangeLabel, timeLabel, toBarMinutes, weekdayOf } from "../lib/content/time.ts";
 import type { Hours } from "../lib/content/types.ts";
@@ -77,4 +79,25 @@ test("login attempts are throttled", () => {
   for (let i = 0; i < 3; i++) t.hit("ip");
   assert.ok(t.blocked("ip"));
   assert.ok(!t.blocked("other"));
+});
+
+test("daily offers honor closure, expiry and exact duplicate priority", () => {
+  const weekly = [{ day: 5 as const, allDay: { title:"Fish Friday", lane:"kitchen" as const } }];
+  const dated = [{id:"d",title:"Taco deal",price:"$5",kind:"food" as const,startDate:"2026-12-17",endDate:"2026-12-18"}];
+  const tonight = {date:"2026-12-18",headline:"Today",foodSpecials:[{name:"Taco deal",price:"$5"}],drinkSpecials:[],bartenders:[]};
+  const offers = collectDailyOffers("2026-12-18",HOURS,weekly,dated,tonight);
+  assert.deepEqual(offers.map(o=>[o.name,o.source]),[["Taco deal","tonight"],["Fish Friday","weekly"]]);
+  assert.equal(collectDailyOffers("2026-12-19",HOURS,weekly,dated,tonight).length,0);
+  assert.equal(collectDailyOffers("2026-12-25",HOURS,weekly,dated,tonight).length,0);
+});
+test("menu filtering matches tokens and respects owner availability and hidden items", () => {
+  const sections = [{id:"burgers",title:"Burgers",items:[
+    {id:"a",name:"Swiss burger",desc:"Mushrooms",priceCents:1200,hot:true},
+    {id:"b",name:"Double burger",priceCents:1500,soldOut:true,hot:true},
+    {id:"c",name:"Secret burger",priceCents:900,hidden:true}
+  ]}];
+  assert.equal(filterMenuSections(sections,{query:"burger mushrooms"})[0].items[0].id,"a");
+  assert.equal(filterMenuSections(sections,{query:"burger",availableOnly:true})[0].items.length,1);
+  assert.equal(filterMenuSections(sections,{query:"burger",popularOnly:true})[0].items.length,1);
+  assert.equal(filterMenuSections(sections,{query:"secret"}).length,0);
 });

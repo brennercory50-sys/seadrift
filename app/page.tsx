@@ -26,7 +26,7 @@ import { TOUCHTUNES_URL } from "@/lib/links";
 import { CountUp } from "@/components/broadcast/CountUp";
 import { DayStrip } from "@/components/broadcast/DayStrip";
 import { DAY_NAMES, barTimeLabel, weeklyShow } from "@/lib/schedule";
-import { getBarConfig, specialsOn, tonightOn, today } from "@/lib/server/content";
+import { getBarConfig, dailyOffers, today } from "@/lib/server/content";
 import { closureFor } from "@/lib/schedule";
 import { weekdayOf } from "@/lib/content/time";
 import aerial from "@/public/photos/aerial.jpg";
@@ -83,12 +83,7 @@ export default async function Home() {
   const day = today();
   const closed = closureFor(day, cfg)?.closed;
   const weekly = cfg.week.find(entry => entry.day === weekdayOf(day));
-  const tonight = tonightOn(day);
-  const daily = closed ? [] : [
-    ...specialsOn(day).map(s => ({ name: s.title, detail: s.detail, price: s.price })),
-    ...(tonight?.foodSpecials ?? []), ...(tonight?.drinkSpecials ?? []),
-    ...(weekly?.allDay ? [{ name: weekly.allDay.title, detail: weekly.allDay.detail, price: undefined }] : [])
-  ];
+  const daily = dailyOffers(day);
   const show = weeklyShow(cfg);
   const recurring = cfg.week.flatMap(entry => {
     const slot = entry.night ?? entry.allDay;

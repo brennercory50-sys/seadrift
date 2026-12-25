@@ -765,3 +765,5 @@
   white-space: nowrap;
   border: 0;
 }
+
+.quickLinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-top:12px}.quickLinks a{display:flex;align-items:center;min-height:52px;padding:12px;border:1px solid #b8cbd0;border-radius:8px;color:#12515c;background:#f1fafb;font-weight:700}.quickLinks a:hover,.quickLinks a:focus-visible{outline:2px solid #168c97;outline-offset:2px}

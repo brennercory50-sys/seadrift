@@ -17,7 +17,7 @@ const data = mkdtempSync(join(tmpdir(), "seadrift-owner-demo-"));
 const env = Object.fromEntries(Object.entries(process.env).filter(([key]) =>
   /^(PATH|HOME|USERPROFILE|SYSTEMROOT|WINDIR|COMSPEC|PATHEXT|TEMP|TMP|TMPDIR|LANG|LC_.*)$/i.test(key)));
 Object.assign(env, {
-  NODE_ENV: "production", DATA_DIR: data, NEXT_TELEMETRY_DISABLED: "1",
+  NODE_ENV: "production", DATA_DIR: data, NEXT_TELEMETRY_DISABLED: "1", SEADRIFT_PREVIEW_ONLY: "1",
   RESEND_API_KEY: "", NOTIFY_EMAIL: "", ADMIN_EMAIL: "", ADMIN_PASSWORD: "",
   ADMIN_RESET: "", RAILWAY_VOLUME_MOUNT_PATH: "", SESSION_SECRET: randomBytes(32).toString("hex")
 });

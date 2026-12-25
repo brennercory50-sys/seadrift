@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./page.module.css";
-import { formatDrinkPrice } from "@/lib/drinks";
+import { DrinksExplorer } from "./DrinksExplorer";
 import type { MenuSectionDoc } from "@/lib/content/types";
-import { getBarConfig, getDrinks, publicSections } from "@/lib/server/content";
+import { getBarConfig, getDrinks, publicSections, dailyOffers, today } from "@/lib/server/content";
 import { facts } from "@/lib/server/facts";
-import { weeklyShow } from "@/lib/schedule";
+import { closureFor, weeklyShow } from "@/lib/schedule";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -49,6 +49,9 @@ export default function DrinksPage() {
   const cfg = getBarConfig();
   const poolDays = cfg.week.filter((entry) => entry.freePool).map((entry) => DAY_PLURAL[entry.day]);
   const show = weeklyShow(cfg);
+  const day = today();
+  const closure = closureFor(day,cfg);
+  const offers = dailyOffers(day).filter(offer=>offer.kind==="drink");
   return (
     <>
       <script
@@ -74,7 +77,7 @@ export default function DrinksPage() {
             </h1>
             <p>
               Draft beer, bottles and cans, seltzers, cocktails and shots.
-              Pouring every day from 11AM till 2AM — come watch the game with
+              During regular hours ({HOURS.open}) — come watch the game with
               something cold in your hand.
             </p>
           </div>
@@ -98,52 +101,16 @@ export default function DrinksPage() {
           </div>
         </div>
 
-        <nav className={styles.jump} aria-label="Drink categories">
-          <div className="wrap">
-            {DRINKS.map((section) => (
-              <a key={section.id} href={`#${section.id}`}>
-                {section.title}
-              </a>
-            ))}
-          </div>
-        </nav>
-
-        {DRINKS.map((section) => (
-          <section className={styles.dsec} id={section.id} key={section.id}>
-            <div className="wrap">
-              <div className={styles.dsecHead}>
-                <h2>{section.title}</h2>
-                {section.blurb && <p>{section.blurb}</p>}
-              </div>
-              <div className={styles.items}>
-                {section.items.map((item) => (
-                  <div
-                    className={`${styles.item}${item.hot && !item.soldOut ? ` ${styles.itemHot}` : ""}${item.soldOut ? ` ${styles.itemOut}` : ""}`}
-                    key={item.id}
-                  >
-                    <div className={styles.top}>
-                      <h3>{item.name}</h3>
-                      <span className={styles.dots} />
-                      <span className={styles.price}>
-                        {formatDrinkPrice(item.priceCents)}
-                      </span>
-                    </div>
-                    {item.desc && <p>{item.desc}</p>}
-                    {item.soldOut && <span className={styles.outTag}>Out right now</span>}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-        ))}
+        {closure && <div className={`wrap ${styles.drinkNotice}`} role="status">{closure.label}{closure.closed ? " · Closed today" : closure.note ? ` · ${closure.note}` : ""}</div>}
+        {offers.length > 0 && <section className={styles.dsec}><div className="wrap"><div className={styles.dsecHead}><h2>Today&apos;s drink specials</h2></div><div className={styles.items}>{offers.map((offer,i)=><article key={i} className={styles.item}><div className={styles.top}><h3>{offer.name}</h3>{offer.price && <span className={styles.price}>{offer.price}</span>}</div>{offer.detail && <p>{offer.detail}</p>}</article>)}</div></div></section>}
+        <DrinksExplorer sections={DRINKS} />
 
         <section className={styles.cta}>
           <div className="wrap">
             <h2>Drinks Are Bar &amp; Table Service</h2>
             <p>
               Drinks aren&apos;t available for online order — grab a seat and
-              we&apos;ll take care of you. Food can be ordered ahead from the
-              menu.
+              we&apos;ll take care of you. For food pickup availability, call the bar.
             </p>
             <div className={styles.acts}>
               <Link className="btn btn-brand" href="/menu">

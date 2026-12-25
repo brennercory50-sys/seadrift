@@ -39,6 +39,19 @@ def smoke(page, name, device):
             buttons.first.click()
             expect(buttons.first).to_have_attribute("aria-pressed", "true")
         checks.append("menu search and category filtering")
+        available = page.get_by_role("checkbox", name="Available now")
+        available.check()
+        expect(available).to_be_checked()
+        page.get_by_role("button", name="Reset filters").click()
+        expect(available).not_to_be_checked()
+        checks.append("food availability filter")
+    if name == "drinks":
+        search = page.get_by_role("searchbox", name="Find a drink")
+        search.fill("pixel-perfect-no-drink-123456")
+        expect(page.get_by_role("heading", name="No matching drinks")).to_be_visible()
+        page.get_by_role("button", name="Reset filters").click()
+        expect(search).to_have_value("")
+        checks.append("drinks search and reset")
     if name == "contact":
         assert page.locator("main form").count() >= 2, "Missing inquiry forms"
         assert page.locator("main a[href^='tel:']").count() > 0, "Missing phone action"
