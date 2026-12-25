@@ -1,3 +1,4 @@
+import { JsonLd } from "@/components/JsonLd";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./page.module.css";
@@ -54,12 +55,7 @@ export default function DrinksPage() {
   const offers = dailyOffers(day).filter(offer=>offer.kind==="drink");
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd(DRINKS)).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={jsonLd(DRINKS)} />
 
       <main id="main">
         <section className={styles.phead}>
@@ -126,3 +122,6 @@ export default function DrinksPage() {
     </>
   );
 }
+
+// Date-sensitive information must not serve yesterday’s cached HTML.
+export const dynamic = "force-dynamic";

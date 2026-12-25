@@ -49,12 +49,12 @@ function siteData(): SiteData {
       facebookUrl: f.FACEBOOK_URL,
       instagramUrl: f.INSTAGRAM_URL,
       orderOnlineUrl: settings.orderOnlineUrl,
-      showBartendersTonight: settings.showBartendersTonight,
+      showBartendersTonight: process.env.SEADRIFT_STAFF_PUBLIC === "1" && process.env.SEADRIFT_PREVIEW_ONLY === "0" && settings.showBartendersTonight,
       backdrops: settings.backdrops,
     },
     announcement: activeAnnouncement(settings),
-    tonight: tonightOn(),
-    staffNames: Object.fromEntries(getStaff().map((member) => [member.id, member.name])),
+    tonight: (() => { const entry = tonightOn(); return entry && !(process.env.SEADRIFT_STAFF_PUBLIC === "1" && process.env.SEADRIFT_PREVIEW_ONLY === "0") ? { ...entry, bartenders: [] } : entry; })(),
+    staffNames: process.env.SEADRIFT_STAFF_PUBLIC === "1" && process.env.SEADRIFT_PREVIEW_ONLY === "0" ? Object.fromEntries(getStaff().map((member) => [member.id, member.name])) : {},
     food,
   };
 }

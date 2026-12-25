@@ -361,3 +361,6 @@ export default function Home() {
     </>
   );
 }
+
+// Date-sensitive information must not serve yesterday’s cached HTML.
+export const dynamic = "force-dynamic";

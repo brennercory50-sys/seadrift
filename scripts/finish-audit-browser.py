@@ -37,7 +37,7 @@ def inspect(browser,engine,path,width,axe=False,shot=False):
         record["headers"]={k:response.headers.get(k) for k in ["x-robots-tag","x-content-type-options","x-frame-options","referrer-policy","content-security-policy","permissions-policy"]}
         check(record,all(record["headers"].values()),"Missing baseline headers")
         record["metrics"]=page.evaluate("""() => ({viewport:innerWidth,width:document.documentElement.scrollWidth, title:document.title,h1:[...document.querySelectorAll('main h1')].map(e=>e.textContent.trim()),description:document.querySelector('meta[name=description]')?.content??null,canonical:document.querySelector('link[rel=canonical]')?.href??null,main:document.querySelectorAll('main').length,robots:document.querySelector('meta[name=robots]')?.content??null,links:[...new Set([...document.querySelectorAll('a[href]')].filter(e=>e.getClientRects().length).map(e=>e.href))],headings:[...document.querySelectorAll('main h1,main h2,main h3,main h4,main h5,main h6')].map(e=>[e.tagName,e.textContent.trim().slice(0,100)]),overflow:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+2&&e.getBoundingClientRect().width>0&&getComputedStyle(e).position!=='fixed').slice(0,12).map(e=>({tag:e.tagName,className:String(e.className).slice(0,100),right:Math.round(e.getBoundingClientRect().right)}))})""")
-        m=record["metrics"]; check(record,m["width"]<=width+1,"Horizontal overflow");check(record,m["main"]==1 and len(m["h1"])==1,"Main/H1 count");check(record,bool(m["title"] and m["description"]),"Missing metadata")
+        m=record["metrics"]; check(record,m["width"]<=width+1,"Horizontal overflow");check(record,m["main"]==1 and len(m["h1"])==1,"Main/H1 count");check(record,bool(m["title"] and m["description"]),"Missing metadata");check(record,page.locator('script[type="application/ld+json"]').count()==0,"Structured data exposed on preview")
         check(record,not any(urlsplit(x).path in ("/shop","/order","/careers-demo.html") for x in m["links"] if urlsplit(x).hostname=="127.0.0.1"),"Commerce/demo link exposed")
         for link in m["links"]:
             u=urlsplit(link)
@@ -74,7 +74,7 @@ def scenario(browser):
     run("Menu search/no-results/clear",menu)
     def nav():
         page.goto(BASE);button=page.get_by_role("button",name="Open menu");button.click()
-        expect(button).to_have_attribute("aria-expanded","true")
+        expect(page.get_by_role("button",name="Close menu")).to_have_attribute("aria-expanded","true")
         page.keyboard.press("Escape");expect(button).to_have_attribute("aria-expanded","false");expect(button).to_be_focused()
     run("Keyboard mobile navigation",nav)
     def games():

@@ -30,7 +30,7 @@ export function TonightBoard() {
     ...(post?.drinkSpecials ?? []),
     ...specials.filter((s) => s.kind === "drink").map((s) => ({ name: s.title, detail: s.detail, price: s.price })),
   ];
-  const showStaff = getSettings().showBartendersTonight && post?.bartenders.length;
+  const showStaff = process.env.SEADRIFT_STAFF_PUBLIC === "1" && process.env.SEADRIFT_PREVIEW_ONLY === "0" && getSettings().showBartendersTonight && post?.bartenders.length;
   const names = showStaff
     ? getStaff()
         .filter((member) => member.active && post?.bartenders.includes(member.id))

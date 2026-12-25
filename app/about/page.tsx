@@ -170,14 +170,14 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className={styles.section} aria-labelledby="crew-title">
+        {process.env.SEADRIFT_STAFF_PUBLIC === "1" && process.env.SEADRIFT_PREVIEW_ONLY === "0" && (<section className={styles.section} aria-labelledby="crew-title">
           <div className="wrap">
             <SectionHead id="crew-title" kick="The crew" title="Behind the" accent="bar">
               <p>The bartenders who keep Seadrift running.</p>
             </SectionHead>
             <Lineup />
           </div>
-        </section>
+        </section>)}
 
         <section className={styles.section} id="visit" aria-labelledby="visit-title">
           <div className="wrap">

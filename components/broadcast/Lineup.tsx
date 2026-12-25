@@ -7,6 +7,7 @@ import styles from "./broadcast.module.css";
  * works.
  */
 export function Lineup() {
+  if (!(process.env.SEADRIFT_STAFF_PUBLIC === "1" && process.env.SEADRIFT_PREVIEW_ONLY === "0")) return null;
   const crew = getStaff().filter((member) => member.active);
   if (crew.length === 0) return null;
   return (

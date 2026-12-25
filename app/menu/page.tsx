@@ -1,3 +1,4 @@
+import { JsonLd } from "@/components/JsonLd";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./page.module.css";
@@ -71,12 +72,7 @@ export default function MenuPage() {
   const showSpecials = !closure?.closed && foodSpecials.length > 0;
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd(MENU)).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={jsonLd(MENU)} />
 
       <main id="main" className={`${styles.menuPage} ${fontVariables}`}>
         <section className={styles.phead} aria-labelledby="menu-title">
@@ -130,3 +126,6 @@ export default function MenuPage() {
     </>
   );
 }
+
+// Date-sensitive information must not serve yesterday’s cached HTML.
+export const dynamic = "force-dynamic";
