@@ -1,0 +1,47 @@
+name: Cloudflare preview verification
+on:
+  push:
+    branches: [redesign/pixel-perfect]
+    paths:
+      - 'wrangler.jsonc'
+      - 'scripts/cloudflare-preview-build.sh'
+      - '.github/workflows/cloudflare-preview.yml'
+      - 'app/**'
+      - 'components/**'
+      - 'lib/**'
+      - 'next.config.ts'
+      - 'proxy.ts'
+      - 'public/**'
+permissions:
+  contents: read
+concurrency:
+  group: seadrift-cloudflare-preview
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Adapt existing Next.js build
+        run: bash scripts/cloudflare-preview-build.sh
+      - name: Check Cloudflare packaging without publishing
+        run: npx --no-install wrangler deploy --dry-run --outdir /tmp/seadrift-worker
+      - name: Verify local Workers preview
+        run: |
+          npx --no-install wrangler dev --local --ip 127.0.0.1 --port 8787 > /tmp/seadrift-worker.log 2>&1 &
+          trap 'cat /tmp/seadrift-worker.log' EXIT
+          for i in $(seq 1 45); do
+            if curl -fsS --max-time 15 http://127.0.0.1:8787/ -o /tmp/seadrift-home.html; then break; fi
+            sleep 2
+          done
+          grep -q 'Owner demonstration' /tmp/seadrift-home.html
+          for route in /menu /drinks /game-day /specials /events /contact; do
+            curl -fsS --max-time 30 "http://127.0.0.1:8787$route" -o /dev/null
+          done
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8787/admin/login)" = "403"
+          curl -fsS http://127.0.0.1:8787/robots.txt | grep -q 'Disallow: /'
