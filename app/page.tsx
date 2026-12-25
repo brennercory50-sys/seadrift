@@ -108,7 +108,7 @@ export default async function Home() {
     <>
       <JsonLd data={jsonLd()} />
 
-      <main id="main" className={`${styles.home} ${fontVariables}`}>
+      <main id="main" className={`${styles.home} ${styles.homeFinal} ${fontVariables}`}>
         <section className={styles.hero} aria-labelledby="hero-title">
           <HeroVideo />
 
@@ -174,6 +174,7 @@ export default async function Home() {
             <div className={styles.specialPreviewGrid}>
               {closed ? <p>Closed today. See the weekly lineup for upcoming specials.</p> : <>
                 {daily.slice(0,2).map((offer,index) => <Link href="/specials" className={styles.specialPreviewCard} key={index}>
+                  {/taco/i.test(offer.name) ? <Image src={tacos} alt="" fill sizes="(max-width: 760px) 90vw, 300px" /> : /pool/i.test(offer.name) ? <Image src={poolPhoto} alt="" fill sizes="(max-width: 760px) 90vw, 300px" /> : <CoastalIcon name={/draft|drink|beer/i.test(offer.name) ? "drinks" : "food"} className={styles.offerIcon} />}
                   <b>{offer.name}</b>{offer.detail && <small>{offer.detail}</small>}{offer.price && <strong>{offer.price}</strong>}
                 </Link>)}
                 <Link href="/happy-hour" className={styles.specialPreviewCard}>
@@ -251,6 +252,14 @@ export default async function Home() {
               </span>
               <i aria-hidden="true">›</i>
             </a>
+          </div>
+        </section>
+
+        <section className={styles.section} aria-labelledby="menu-showcase-title">
+          <div className={`wrap ${styles.menuShowcase}`}>
+            <Link href="/menu" className={styles.menuShowcasePhoto} aria-label="Explore the food menu"><Image src={tacos} alt="Tacos from the existing SeaDrift photo collection" fill sizes="(max-width: 760px) 92vw, 420px" /></Link>
+            <Link href="/drinks" className={styles.menuShowcasePhoto} aria-label="Explore the drinks menu"><Image src={barPhoto} alt="SeaDrift bar interior" fill sizes="(max-width: 760px) 92vw, 420px" /></Link>
+            <div className={styles.menuShowcaseCopy}><h2 id="menu-showcase-title">Our <em>menu</em></h2><p>Burgers · wings · seafood · sandwiches &amp; more</p><Link href="/menu" className={`${styles.btn} ${styles.btnTeal}`}>Browse the menu</Link></div>
           </div>
         </section>
 
