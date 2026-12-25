@@ -22,6 +22,9 @@ jobs:
         with:
           node-version: "22"
           cache: npm
+      - name: Verify resolved dependency snapshot
+        run: |
+          node -e 'const fs=require("node:fs"),crypto=require("node:crypto");const hash=crypto.createHash("sha256").update(JSON.stringify(JSON.parse(fs.readFileSync("package-lock.json","utf8")))).digest("hex");if(hash!=="0ddbcb4ac880d600b2f9526cb3b7b455799ab9306f813fa2d181620505d10d0a")throw Error("Unexpected lockfile digest: "+hash)'
       - run: npm ci
       - name: Inspect installed Next.js documentation
         run: |
@@ -36,6 +39,9 @@ jobs:
           npm audit --omit=dev --audit-level=high --json > audit-evidence/npm-audit.json || result=$?
           node -e 'const a=require("./audit-evidence/npm-audit.json"); console.log(JSON.stringify({metadata:a.metadata,vulnerabilities:a.vulnerabilities},null,2))'
           exit "$result"
+        continue-on-error: true
+      - name: Full dependency audit (including development)
+        run: npm audit --audit-level=high
         continue-on-error: true
       - name: Install isolated QA utilities
         run: npm install --no-save --package-lock=false axe-core@4.10.3
@@ -70,6 +76,9 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true; rm -rf "$DATA_DIR"' EXIT
           for i in $(seq 1 40); do curl -fsS http://127.0.0.1:3000/ >/dev/null && break; sleep 1; done
           python scripts/owner-dashboard-smoke.py http://127.0.0.1:3000 audit-evidence
+      - name: Enforce release dependency gate
+        if: always()
+        run: npm audit --audit-level=high --package-lock-only
       - uses: actions/upload-artifact@v4
         if: always()
         with:
