@@ -9,7 +9,9 @@ for (const route of ["/", "/menu", "/contact", "/game-day", "/drinks"]) {
   assert.doesNotMatch(html, /href="\/(shop|order)(?:[?"#\/]|$)/, route);
   if (route === "/contact") {
     assert.doesNotMatch(html, /<form\b/i);
-    assert.match(html, /Please call 386-333-9786/);
+    // React may separate adjacent text nodes with HTML comment markers.
+    assert.match(html.replace(/<!--[\s\S]*?-->/g, ""), /Please call\s+386-333-9786/);
+    assert.match(html, /href="tel:\+13863339786"/);
   }
 }
 for (const route of ["/shop", "/order"]) {
