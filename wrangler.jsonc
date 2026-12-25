@@ -1,0 +1,17 @@
+{
+  // Separate demonstration worker; do not assign the restaurant's production domain.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "seadrift-owner-preview",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-24",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "vars": {
+    "SEADRIFT_PREVIEW_ONLY": "1",
+    "SEADRIFT_CLOUDFLARE_PREVIEW": "1",
+    "DATA_DIR": "/tmp/seadrift-preview",
+    "NEXT_TELEMETRY_DISABLED": "1"
+  },
+  "observability": { "enabled": false }
+}
