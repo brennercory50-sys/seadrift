@@ -24,7 +24,7 @@ export function SiteFooter() {
           </Link>
 
           <div>
-            <h4>Quick Links</h4>
+            <h2>Quick Links</h2>
             <ul>
               <li>
                 <Link href="/">Home</Link>
@@ -46,16 +46,13 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h4>Seadrift</h4>
+            <h2>Seadrift</h2>
             <ul>
               <li>
                 <Link href="/events">Events</Link>
               </li>
               <li>
                 <Link href="/about">About</Link>
-              </li>
-              <li>
-                <Link href="/shop">Merch</Link>
               </li>
               <li>
                 <Link href="/sports-bar-ormond-beach">Sports Bar in Ormond Beach</Link>
@@ -68,7 +65,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h4>Contact Us</h4>
+            <h2>Contact Us</h2>
             <ul className="fcontact">
               <li>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -96,7 +93,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h4>Follow Us</h4>
+            <h2>Follow Us</h2>
             <div style={{ display: "flex", gap: ".6rem" }}>
               <a
                 className="soc"

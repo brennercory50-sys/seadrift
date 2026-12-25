@@ -6,7 +6,6 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { MobileDock } from "@/components/MobileDock";
 import { CartProvider } from "@/components/CartProvider";
-import { CartDrawer } from "@/components/CartDrawer";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { PublicOnly } from "@/components/PublicOnly";
 import { SiteDataProvider, type SiteData } from "@/components/SiteData";
@@ -119,7 +118,6 @@ export default function RootLayout({
             <PublicOnly>
               <SiteFooter />
               <MobileDock />
-              <CartDrawer />
             </PublicOnly>
           </CartProvider>
         </SiteDataProvider>

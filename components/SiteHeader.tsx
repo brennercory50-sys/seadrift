@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CartButton } from "./CartButton";
 import { useSiteData } from "./SiteData";
 import logo from "@/public/brand/seadrift-logo-on-dark.png";
 
@@ -17,7 +16,6 @@ const NAV_LINKS = [
   { href: "/game-day", label: "Sports" },
   { href: "/specials", label: "Specials" },
   { href: "/events", label: "Entertainment" },
-  { href: "/shop", label: "Merch" },
   { href: "/about", label: "About" },
   { href: "/gallery", label: "Photos" },
   { href: "/contact", label: "Contact" },
@@ -128,16 +126,7 @@ export function SiteHeader() {
               </Link>
             ))}
           </nav>
-          {settings.orderOnlineUrl ? (
-            <a className="btn btn-brand btn-sm" href={settings.orderOnlineUrl} rel="noopener">
-              Order Online
-            </a>
-          ) : (
-            <Link className="btn btn-brand btn-sm" href="/menu">
-              View menu
-            </Link>
-          )}
-          <CartButton />
+          <Link className="btn btn-brand btn-sm" href="/menu">View menu</Link>
           <button
             type="button"
             ref={toggleRef}
