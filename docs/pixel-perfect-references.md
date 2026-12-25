@@ -35,3 +35,18 @@ Current limitations: browser access to Railway blocked by environment; GitHub gi
 Verified baseline: commit a9783d637c23af8129eac2f8f81cda77e4382018, GitHub Actions run 50225039049. Eight unit tests passed, lint and build passed; 28 route/viewport records, zero blocked or flagged. Evidence artifact 17195706320, with 28 full-page PNGs and evidence.json. Chromium viewport emulation only, not physical iPhone Safari testing. The screenshots and six originals were visually inspected. No numeric fidelity score is warranted: original mockup photography, metallic logo and dense compositions still materially differ.
 
 Phase 3 visual refinements: original venue interior poster, four illustrated homepage features, compact homepage scoreboard, weekly entertainment cards sourced from the owner schedule, larger original logo, centered inner masthead, per-page hero composition, category icons, photo/icon-led weekly specials and entertainment, three sports destination photo cards, contact detail icons and aerial fallback with actual map and directions links. Photo directory verified: aerial, bar, beach, main-room, pool, tacos. No invented food, event or venue images. Decorative icon component is hand-authored; no extra paid dependencies. Browser verification must be repeated against this phase's final commit. No deployment/merge.
+
+
+## Final owner-review pass — December 24
+Verified checkpoint: 61801244381fd84118a2c8968a4c8a7bbc67e5a4, run 51157669295. Eight unit tests passed, lint/build succeeded, all 28 captures passed their automated checks, and the offline gallery was built. Actual latest desktop screenshots were opened and reviewed. This is not a 95% visual match: the originals use invented cinematic venue/food photography and a different chrome logo, while the implementation uses the existing venue assets and original logo. The actual pages are also longer because they preserve full menu descriptions, live games, owner data, accessibility and inquiry controls.
+
+| Reference | Actual alignment | Material remaining gap |
+| --- | --- | --- |
+| Home | Three-line hero, four feature icons, specials, sports, recurring entertainment, menu/venue imagery | Full visual density and reference-specific bar/pool lighting |
+| Menu | Metallic title, category rail, two-column complete menu, cart controls | Category-specific dish photographs unavailable |
+| Sports | Centered hero, live cards, schedule and channel columns, three destination cards | No team logos or invented sports fixture graphics |
+| Specials | Seven owner-driven day cards and current promotions | Missing dish/drink photography; no invented offers |
+| Entertainment | Illustrated cards, recurring schedule, optional dated calendar | No fabricated concert photos or event dates |
+| Contact | Coastal hero, true exterior and aerial photo, directions/map, contact and party forms | Original logo instead of sample chrome sign; no fabricated reservations or SMS service |
+
+Final refinements: real photo food/drink showcase, offer-specific artwork, more compact menu rows, layered coastal photo header/footer and textured original wave SVG. These are decorative adjustments on the existing source. No new paid services, no production change, no invented venue photographs. Re-run full browser checks before accepting this checkpoint. Owner approval, persistent data storage/backup and actual device checks remain separate release gates. Do not treat the prototype or screenshot gallery as a live owner-approved launch.
