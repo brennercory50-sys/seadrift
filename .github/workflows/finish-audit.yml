@@ -76,6 +76,30 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true; rm -rf "$DATA_DIR"' EXIT
           for i in $(seq 1 40); do curl -fsS http://127.0.0.1:3000/ >/dev/null && break; sleep 1; done
           python scripts/owner-dashboard-smoke.py http://127.0.0.1:3000 audit-evidence
+      - name: Isolated owner writes, staff permissions and inquiry recovery
+        if: always()
+        run: |
+          set -euo pipefail
+          export DATA_DIR="$(mktemp -d)" ADMIN_EMAIL="owner-demo@example.invalid" ADMIN_PASSWORD="$(openssl rand -hex 24)9a" STAFF_TEST_PASSWORD="$(openssl rand -hex 24)9a" SESSION_SECRET="$(openssl rand -hex 32)" SEADRIFT_PREVIEW_ONLY="0" SEADRIFT_INQUIRIES_ENABLED="1"
+          export RESEND_API_KEY="fixture-not-real" NOTIFY_EMAIL="owner-demo@example.invalid" NOTIFY_FROM="TEST <sender@example.invalid>" SEADRIFT_TEST_MAIL_URL="http://127.0.0.1:3002/emails"
+          echo "::add-mask::$ADMIN_PASSWORD"
+          echo "::add-mask::$STAFF_TEST_PASSWORD"
+          echo "::add-mask::$SESSION_SECRET"
+          echo '[{"id":"test","title":"TEST menu section","items":[{"id":"test-item","name":"TEST fixture dish","priceCents":1234,"desc":"Local fixture only"}]}]' > "$DATA_DIR/menu.json"
+          mkdir -p audit-evidence
+          node scripts/audit-mail-fixture.mjs > /tmp/mail-fixture.log 2>&1 &
+          fixture=$!
+          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3000 >/tmp/seadrift-write.log 2>&1 &
+          server=$!
+          trap 'kill "$server" "$fixture" 2>/dev/null || true; rm -rf "$DATA_DIR"' EXIT
+          for i in $(seq 1 40); do curl -fsS http://127.0.0.1:3000/ >/dev/null && break; sleep 1; done
+          python scripts/owner-dashboard-write-smoke.py audit-evidence write
+          kill "$server"
+          wait "$server" || true
+          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3000 >/tmp/seadrift-restart.log 2>&1 &
+          server=$!
+          for i in $(seq 1 40); do curl -fsS http://127.0.0.1:3000/ >/dev/null && break; sleep 1; done
+          python scripts/owner-dashboard-write-smoke.py audit-evidence restart
       - name: Enforce release dependency gate
         if: always()
         run: npm audit --audit-level=high --package-lock-only
