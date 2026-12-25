@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import styles from "./admin.module.css";
 import { ActionForm, QuickAction } from "./ui";
 import { centsToInput } from "@/lib/admin/form";
@@ -205,8 +208,32 @@ function Section({ section, kind, first, last }: { section: MenuSectionDoc; kind
 }
 
 export function MenuEditor({ kind, sections }: { kind: Kind; sections: MenuSectionDoc[] }) {
+  const [query,setQuery] = useState("");
+  const [status,setStatus] = useState<"all"|"soldOut"|"hidden">("all");
+  const searching = query.trim().length > 0 || status !== "all";
+  const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const matches = sections.flatMap(section => section.items.filter(item =>
+    words.every(word => [item.name,item.desc ?? "",section.title].join(" ").toLowerCase().includes(word)) &&
+    (status === "all" || (status === "soldOut" ? item.soldOut : item.hidden || section.hidden))
+  ).map(item => ({item,section})));
   return (
     <>
+      <section className={styles.card}>
+        <h2>Find menu items</h2>
+        <div className={styles.grid2}>
+          <label className={styles.field}><span>Search items</span><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Name, category or description" /></label>
+          <label className={styles.field}><span>Item status</span><select value={status} onChange={e=>setStatus(e.target.value as typeof status)}><option value="all">All items</option><option value="soldOut">Sold out</option><option value="hidden">Hidden</option></select></label>
+        </div>
+        <div className={styles.row}><span role="status">{matches.length} matching item{matches.length===1?"":"s"}</span>{searching && <button type="button" className={styles.btnGhost} onClick={()=>{setQuery("");setStatus("all");}}>Reset search</button>}</div>
+        {searching && <div className={styles.searchResults}>
+          {matches.length===0 && <p className={styles.empty}>No matching items.</p>}
+          {matches.map(({item,section})=><div className={styles.searchResult} key={section.id+":"+item.id}>
+            <span><b>{item.name}</b><small>{section.title} · {money(item.priceCents)}{section.hidden||item.hidden?" · Hidden":""}</small></span>
+            <QuickAction action={toggleSoldOut} fields={{id:item.id,kind}} label={item.soldOut?"Back on":"Sold out"} on={item.soldOut}/>
+          </div>)}
+          <p className={styles.hint}>Use the full sections below to change prices, descriptions, or item order.</p>
+        </div>}
+      </section>
       <ul className={styles.list}>
         {sections.map((section, index) => (
           <li key={section.id}>

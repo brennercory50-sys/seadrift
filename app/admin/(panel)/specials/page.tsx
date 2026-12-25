@@ -3,7 +3,7 @@ import { ActionForm, QuickAction } from "@/components/admin/ui";
 import { shortDateLabel } from "@/lib/content/time";
 import type { DatedSpecial } from "@/lib/content/types";
 import { requireUser } from "@/lib/server/auth";
-import { getSpecials, today } from "@/lib/server/content";
+import { getSpecials, today, getHours } from "@/lib/server/content";
 import { addSpecial, deleteSpecial, updateSpecial } from "../../actions";
 
 function Fields({ special }: { special?: DatedSpecial }) {
@@ -50,7 +50,8 @@ export default async function SpecialsPage() {
   await requireUser();
   const day = today();
   const all = getSpecials();
-  const current = all.filter((s) => s.endDate >= day);
+  const closedToday = getHours().closures.some(c=>c.date===day && c.closed);
+  const current = all.filter((s) => s.endDate >= day).sort((a,b)=>a.startDate.localeCompare(b.startDate));
   const past = all.filter((s) => s.endDate < day).slice(-10).reverse();
 
   return (
@@ -66,6 +67,7 @@ export default async function SpecialsPage() {
         </div>
       </div>
 
+      {closedToday && <p className={styles.notice}>Today is marked closed. Daily offers are hidden from public menus for today.</p>}
       <section className={styles.card}>
         <h2>Add a special</h2>
         <ActionForm action={addSpecial} submit="Add special" resetOnSuccess>
@@ -91,7 +93,7 @@ export default async function SpecialsPage() {
                         {special.price && ` · ${special.price}`}
                       </small>
                     </span>
-                    {special.startDate <= day && <span className={styles.tag}>On today</span>}
+                    <span className={styles.tag}>{special.startDate > day ? "Scheduled" : closedToday ? "Paused today" : "On today"}</span>
                   </summary>
                   <div className={styles.itemBody}>
                     <ActionForm action={updateSpecial}>

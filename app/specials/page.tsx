@@ -47,7 +47,7 @@ export default function SpecialsPage() {
                 {closure && <p>{closure.label}{closure.note ? ` · ${closure.note}` : ""}</p>}
                 {entry?.allDay && <><b>{entry.allDay.title}</b><p>{entry.allDay.detail}</p></>}
                 {entry?.night && <><b>{entry.night.title}</b><p>{entry.night.detail}</p>{entry.stage && !entry.stage.approximate && <p>{barTimeLabel(entry.stage.from)} – {barTimeLabel(entry.stage.to)}</p>}</>}
-                <p>{n === 0 && config.happyHourAllDaySunday ? "All-day happy hour" : config.labels.happyHour}</p></>
+                <p>{n === 0 && config.happyHourAllDaySunday ? "All-day happy hour" : config.labels.happyHour}</p></>}
               </article>;
             })}
           </div>

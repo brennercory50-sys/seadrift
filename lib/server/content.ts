@@ -121,6 +121,11 @@ export function tonightOn(day = today()): Tonight | null {
   return post && post.date === day ? post : null;
 }
 
+/** The same daily offers on every public page and the owner overview. */
+export function dailyOffers(day = today()) {
+  return collectDailyOffers(day, getHours(), getWeek(), getSpecials(), getTonight());
+}
+
 export function getMessages(): Message[] {
   return (readDoc<Message[]>("messages") ?? []).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }

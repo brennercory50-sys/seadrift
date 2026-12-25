@@ -17,7 +17,7 @@ export function DrinksExplorer({ sections }: { sections: MenuSectionDoc[] }) {
     <div className={`wrap ${styles.drinkFilters}`}>
       <label>Find a drink<input type="search" value={query} placeholder="Beer, cocktail, brand…" onChange={e=>setQuery(e.target.value)}/></label>
       <label>Category<select value={category} onChange={e=>setCategory(e.target.value)}><option value="all">All drinks</option>{sections.map(s=><option key={s.id} value={s.id}>{s.title}</option>)}</select></label>
-      <label className={styles.available}><input type="checkbox" checked={availableOnly} onChange={e=>setAvailableOnly(e.target.checked)}/> Available now</label>
+      <label className={styles.available}><input type="checkbox" checked={availableOnly} onChange={e=>setAvailableOnly(e.target.checked)}/> In stock</label>
       <button type="button" onClick={reset}>Reset filters</button>
       <p className={styles.filterCount} role="status">{count} matching {count===1?"drink":"drinks"}</p>
     </div>

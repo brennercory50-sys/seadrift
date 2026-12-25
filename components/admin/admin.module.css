@@ -767,3 +767,5 @@
 }
 
 .quickLinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-top:12px}.quickLinks a{display:flex;align-items:center;min-height:52px;padding:12px;border:1px solid #b8cbd0;border-radius:8px;color:#12515c;background:#f1fafb;font-weight:700}.quickLinks a:hover,.quickLinks a:focus-visible{outline:2px solid #168c97;outline-offset:2px}
+
+.searchResults{display:grid;gap:8px;margin-top:14px}.searchResult{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:10px 0}.searchResult span{min-width:0;overflow-wrap:anywhere}.searchResult small{display:block;color:var(--muted)}.searchResult form{flex-shrink:0}@media(max-width:380px){.searchResult{align-items:flex-start;flex-wrap:wrap}}

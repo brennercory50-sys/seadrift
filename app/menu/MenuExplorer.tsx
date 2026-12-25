@@ -65,7 +65,7 @@ export function MenuExplorer({ sections }: { sections: MenuSectionDoc[] }) {
           {query && <button type="button" onClick={() => setQuery("")} aria-label="Clear menu search">Clear</button>}
         </div>
         <div className={styles.filterBar} aria-label="Menu filters">
-          <label><input type="checkbox" checked={availableOnly} onChange={e => setAvailableOnly(e.target.checked)} /> Available now</label>
+          <label><input type="checkbox" checked={availableOnly} onChange={e => setAvailableOnly(e.target.checked)} /> In stock</label>
           <label><input type="checkbox" checked={popularOnly} onChange={e => setPopularOnly(e.target.checked)} /> Popular picks</label>
           {(term || category !== "all" || availableOnly || popularOnly) && <button type="button" onClick={() => {setCategory("all");setQuery("");setAvailableOnly(false);setPopularOnly(false);}}>Reset filters</button>}
         </div>

@@ -39,7 +39,7 @@ def smoke(page, name, device):
             buttons.first.click()
             expect(buttons.first).to_have_attribute("aria-pressed", "true")
         checks.append("menu search and category filtering")
-        available = page.get_by_role("checkbox", name="Available now")
+        available = page.get_by_role("checkbox", name="In stock")
         available.check()
         expect(available).to_be_checked()
         page.get_by_role("button", name="Reset filters").click()
