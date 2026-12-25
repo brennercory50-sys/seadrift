@@ -704,3 +704,9 @@ footer#contact{background:linear-gradient(180deg,#02090d50,#02090df2 55%),url("/
  .site-header.is-transparent:not(.is-stuck) .logo-img{height:76px}
 }
 @media(max-width:560px){.site-header .logo .logo-img{height:52px}}
+
+/* Retain the authentic logo; use the photograph and layered lighting around it. */
+footer#contact{background:linear-gradient(180deg,#02090d18 0%,#02090dbd 24%,#02090df8 52%),url("/photos/beach.jpg") center 36%/cover no-repeat,#02090d;position:relative;isolation:isolate;overflow:hidden}
+footer#contact::before{content:"";position:absolute;inset:0 0 auto;height:clamp(70px,10vw,140px);background:url("/pixel-perfect/wave-edge.svg") top center/100% 100% no-repeat;pointer-events:none;z-index:-1}
+.site-header:not(.is-transparent){background:radial-gradient(ellipse at 48% 5%,#0a363e80,transparent 63%),linear-gradient(90deg,#02090de8,#02090df5 34%,#02090deb),url("/photos/beach.jpg") center 40%/cover}
+.site-header .logo-img{filter:drop-shadow(0 1px 0 #d6ffff60) drop-shadow(0 3px 1px #00191e) drop-shadow(0 0 11px #00d9e54d)}
