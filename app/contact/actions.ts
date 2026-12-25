@@ -26,6 +26,9 @@ function looksLikeBot(form: FormData): boolean {
 }
 
 async function receive(form: FormData, kind: Message["kind"]): Promise<ActionState> {
+  if (process.env.SEADRIFT_PREVIEW_ONLY === "1") {
+    return fail("Owner demonstration only. No inquiry has been sent or stored.");
+  }
   const sender = await ip();
   if (looksLikeBot(form)) {
     // Pretend it worked so bots don't learn anything.
