@@ -65,6 +65,7 @@ export function SiteFooter() {
               <li>
                 <Link href="/contact">Contact &amp; Parties</Link>
               </li>
+              {process.env.SEADRIFT_PREVIEW_ONLY === "1" && <li><a href="/careers-demo.html">Join Our Team (demo)</a></li>}
               {hasGallery && (
                 <li>
                   <Link href="/gallery">Photos</Link>
