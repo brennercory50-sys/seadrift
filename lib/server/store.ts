@@ -1,8 +1,9 @@
 import "server-only";
 
 import { randomBytes } from "node:crypto";
-import { promises as fs, mkdirSync, readFileSync, statSync } from "node:fs";
+import { promises as fs, mkdirSync, readFileSync, statSync, accessSync, constants, realpathSync } from "node:fs";
 import path from "node:path";
+import { insideVolume } from "../content/storage-policy";
 
 /* ---------------------------------------------------------------
    The content store: one JSON file per document in DATA_DIR.
@@ -115,18 +116,23 @@ export function newId(): string {
 
 export type StorageStatus = {
   dir: string;
-  /** DATA_DIR or a Railway volume is configured. */
+  /** Railway storage is persistent only if its actual data path is within the configured volume mount. Outside Railway this is a configured path, not a durability guarantee. */
   persistent: boolean;
   writable: boolean;
 };
 
 export function storageStatus(): StorageStatus {
-  const persistent = Boolean(process.env.DATA_DIR || process.env.RAILWAY_VOLUME_MOUNT_PATH);
+  const mount = process.env.RAILWAY_VOLUME_MOUNT_PATH;
+  const railway = Boolean(process.env.RAILWAY_PROJECT_ID || process.env.RAILWAY_ENVIRONMENT_ID || process.env.RAILWAY_SERVICE_ID || mount);
+  let persistent = !railway && Boolean(process.env.DATA_DIR);
   let writable = true;
   try {
     mkdirSync(DATA_DIR, { recursive: true });
+    accessSync(DATA_DIR, constants.R_OK | constants.W_OK);
+    if (railway && mount) persistent = insideVolume(realpathSync(DATA_DIR), realpathSync(mount));
   } catch {
     writable = false;
+    persistent = false;
   }
   return { dir: DATA_DIR, persistent, writable };
 }

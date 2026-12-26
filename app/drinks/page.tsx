@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
   path: "/drinks",
   title: "Drinks: Draft Beer & Cocktails in Ormond Beach | Seadrift",
   description:
-    "The Seadrift drink menu: draft beer, bottles and cans, seltzers, cocktails, shots and wine. $5 drafts at happy hour, 11AM to 7PM. Open daily till 2AM.",
+    "Browse SeaDrift’s draft beer, cocktails, seltzers, wine and current drink specials in Ormond Beach. Check the current menu and hours."
   shareTitle: "Drinks at Seadrift: draft beer, cocktails and shots",
 });
 
@@ -64,11 +64,12 @@ export default function DrinksPage() {
       <main id="main">
         <section className={styles.phead}>
           <Image
-            src="/seadrift-exterior.jpg"
+            src="/photos/bar.jpg"
             alt=""
             aria-hidden="true"
             fill
             sizes="100vw"
+            preload
           />
           <div className="wrap">
             <h1>

@@ -197,10 +197,10 @@ export function eventNodes(): Node[] {
     const end = event.end ?? undefined;
     nodes.push({
       "@type": "Event",
-      "@id": `${SITE_URL}/events#${event.id}`,
+      "@id": `${SITE_URL}/events#event-${encodeURIComponent(event.id)}`,
       name: event.title,
       description: event.description || `${event.title} at Seadrift Sports Bar & Grill in Ormond Beach.`,
-      url: `${SITE_URL}/events`,
+      url: `${SITE_URL}/events#event-${encodeURIComponent(event.id)}`,
       startDate: wallTimeIso(event.date, event.start),
       // Times before 5 AM land on the next calendar day (see wallTimeIso).
       ...(end ? { endDate: wallTimeIso(event.date, end) } : {}),
@@ -300,6 +300,7 @@ export function pageMetadata({
 }): Metadata {
   return {
     title: { absolute: title },
+    ...(process.env.SEADRIFT_PREVIEW_ONLY === "1" ? { robots: { index: false, follow: false } } : {}),
     description,
     alternates: { canonical: path },
     openGraph: {

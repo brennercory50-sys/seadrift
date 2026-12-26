@@ -58,10 +58,10 @@ export default async function Overview({ searchParams }: { searchParams: Promise
         </p>
       )}
 
+      {!storage.writable && <p className={styles.notice} role="alert"><strong>Storage unavailable.</strong> Contact your developer before saving content.</p>}
       {!storage.persistent && process.env.NODE_ENV === "production" && (
         <p className={styles.notice}>
-          <strong>Changes aren&apos;t permanent yet.</strong> The website saves your changes, but they&apos;ll be
-          lost the next time the site is updated, until a storage volume is attached on Railway. Contact your web developer before redeploying or attaching storage so existing records can be preserved.
+          <strong>Changes aren&apos;t permanent yet.</strong> A Railway volume is not confirmed for the active data path. Changes may be lost on a redeploy. Contact your web developer before redeploying or attaching storage so existing records can be preserved.
         </p>
       )}
 

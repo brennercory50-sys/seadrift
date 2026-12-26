@@ -2616,3 +2616,9 @@
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.featureStrip a:hover{transform:perspective(750px) rotateX(4deg) translateY(-3px);box-shadow:0 6px 15px #0006}.specialPreviewCard:hover,.menuShowcasePhoto:hover{transform:perspective(900px) rotateX(2deg) rotateY(-2deg) translateY(-5px);box-shadow:0 14px 28px #0009,0 0 18px #00dce74d}}
 @media(prefers-reduced-motion:no-preference){.featureStrip a:active,.specialPreviewCard:active{transform:translateY(2px)}}
 @media(prefers-reduced-motion:reduce){.featureStrip a,.specialPreviewCard,.menuShowcasePhoto,.heroVideo{transition:none!important;transform:none!important}}
+
+/* Reference refinement: three intentional headline lines and stronger coastal highlights. */
+@media(min-width:1000px){.homeFinal .hero .copy{max-width:min(780px,100%)}.homeFinal .hero h1{font-size:clamp(55px,6.1vw,91px)}.homeFinal .hero .h1Script{white-space:nowrap;font-size:.93em;line-height:1.12}.homeFinal .heroBody{padding-top:20px}.homeFinal .hero{min-height:clamp(570px,46vw,680px)}}
+.homeFinal .hero .h1Line{background-image:linear-gradient(180deg,#fff 4%,#e2e9ec 22%,#a1aeb7 42%,#faffff 47%,#677782 53%,#dae5eb 72%,#eff7fa 82%,#a7b4bc 100%);filter:drop-shadow(0 2px 0 #647683) drop-shadow(0 4px 0 #263944) drop-shadow(0 7px 8px #000)}
+.homeFinal .heroLocation{border-top:1px solid #4be2e9;padding-top:10px;width:max-content;max-width:100%}.homeFinal .heroLocation svg{filter:drop-shadow(0 0 5px #05deec)}.head h2 em{text-shadow:0 2px 0 #0a6971,0 0 14px #08cbd744}
+@media(max-width:760px){.homeFinal .hero .h1Line{filter:drop-shadow(0 2px 0 #647683) drop-shadow(0 4px 4px #000)}.homeFinal .heroLocation{padding-top:7px}}

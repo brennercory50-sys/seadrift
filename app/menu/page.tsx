@@ -7,14 +7,14 @@ import type { MenuSectionDoc } from "@/lib/content/types";
 import { getBarConfig, getMenu, publicSections, today, dailyOffers } from "@/lib/server/content";
 import { closureFor } from "@/lib/schedule";
 import { facts } from "@/lib/server/facts";
-import { pageMetadata } from "@/lib/seo";
+import { businessNode, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   path: "/menu",
   title: "Menu: Wings, Burgers & Bar Food in Ormond Beach | Seadrift",
   description:
-    "The full Seadrift menu: wings, burgers, handhelds, pizza, starters, salads and dessert, served 11AM till 1AM every day in Ormond Beach. Call ahead for pickup.",
-  shareTitle: "The Seadrift menu: wings, burgers and bar food till 1AM",
+    "Browse SeaDrift’s wings, burgers, handhelds, pizza, starters, salads and current food specials in Ormond Beach. Check current prices and kitchen hours."
+  shareTitle: "The Seadrift menu: wings, burgers and bar food",
 });
 
 function jsonLd(MENU: MenuSectionDoc[]) {
@@ -34,29 +34,16 @@ function jsonLd(MENU: MenuSectionDoc[]) {
           "@type": "MenuItem",
           name: item.name,
           ...(item.desc ? { description: item.desc } : {}),
-          offers: {
+          ...(item.variablePrice ? {} : { offers: {
             "@type": "Offer",
             price: (item.priceCents / 100).toFixed(2),
             priceCurrency: "USD",
-          },
+            availability: item.soldOut ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
+          } }),
         })),
       })),
     },
-    {
-      "@type": ["BarOrPub", "Restaurant"],
-      "@id": "https://www.seadriftobs.com/#bar",
-      name: "Seadrift Sports Bar & Grill",
-      hasMenu: { "@id": "https://www.seadriftobs.com/menu#menu" },
-      telephone: "+1-386-333-9786",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "1368 Ocean Shore Blvd",
-        addressLocality: "Ormond Beach",
-        addressRegion: "FL",
-        postalCode: "32176",
-        addressCountry: "US",
-      },
-    },
+    businessNode(),
   ],
   };
 }
@@ -81,7 +68,7 @@ export default function MenuPage() {
       <main id="main" className={`${styles.menuPage} ${fontVariables}`}>
         <section className={styles.phead} aria-labelledby="menu-title">
           <div className={styles.heroPhoto} aria-hidden="true">
-            <Image src="/photos/tacos.jpg" alt="" fill preload quality={90} sizes="(max-width: 760px) 100vw, 65vw" />
+            <Image src="/photos/tacos.jpg" alt="" fill preload quality={75} sizes="(max-width: 760px) 100vw, 65vw" />
           </div>
           <div className={`wrap ${styles.heroCopy}`}>
             <p className={styles.eyebrow}>Straight from the kitchen</p>
