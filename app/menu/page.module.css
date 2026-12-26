@@ -156,3 +156,13 @@
 @media(min-width:1250px){.itemAction{flex-direction:row;align-items:center}.itemAction .price{font-size:1.08rem}}
 
 .filterBar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 0;color:#d7ecef}.filterBar label{display:inline-flex;align-items:center;gap:8px;font-weight:650;min-height:44px;cursor:pointer}.filterBar input{width:18px;height:18px;accent-color:#22dce4}.filterBar button{min-height:44px;color:#9ffcff;background:#09242c;border:1px solid #389ca3;border-radius:9px;padding:6px 14px;cursor:pointer;font:inherit}.filterBar button:focus-visible,.filterBar input:focus-visible{outline:2px solid #87ffff;outline-offset:3px}
+
+/* Menu uses fonts already loaded by the shared layout instead of a second
+   broadcast font bundle. Chrome headings still use the existing serif. */
+.menuPage{--font-display:var(--font-oswald);--font-text:var(--font-barlow)}
+.menuPage .heroCopy h1{letter-spacing:-.055em}
+.msecHead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px}
+.msecHead>.eyebrow,.msecHead>p:not(.eyebrow){grid-column:1/-1}
+.msecHead>svg{grid-column:2;grid-row:2;width:36px;height:36px;color:#73f8ff;filter:drop-shadow(0 0 6px #00dce755)}
+@media(min-width:1050px){.phead{min-height:clamp(320px,30vw,420px)}.heroCopy{padding-block:45px 55px}.fullMenu .msec{border-radius:12px}.itemCopy h3{letter-spacing:.015em}.msecHead h2{max-width:none;overflow-wrap:anywhere}}
+@media(max-width:760px){.favorites::before,.specials,.cta{background:linear-gradient(155deg,#092d37,#04131b 75%)}.favoriteArt{background:radial-gradient(ellipse at 75% 0,#18afbc55,transparent 65%),linear-gradient(135deg,#092f3a,#02090d)}.msecHead>svg{width:29px;height:29px}.msecHead h2{max-width:100%;overflow-wrap:anywhere}.heroCopy h1{font-size:clamp(3rem,12.5vw,5rem)}}

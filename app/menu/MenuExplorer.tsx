@@ -2,12 +2,15 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CoastalIcon } from "@/components/broadcast/CoastalIcon";
+import { CoastalIcon, type CoastalIconName } from "@/components/broadcast/CoastalIcon";
 import { AddToCart } from "@/components/AddToCart";
 import { filterMenuSections } from "@/lib/content/menu-filter";
 import { formatItemPrice, formatPrice } from "@/lib/menu";
 import type { MenuItemDoc, MenuSectionDoc } from "@/lib/content/types";
 import styles from "./page.module.css";
+
+const CATEGORY_ICONS: Record<string, CoastalIconName> = { starters: "plate", burgers: "food", salads: "salad", pizza: "pizza", soup: "soup", desserts: "dessert" };
+const categoryIcon = (id: string): CoastalIconName => CATEGORY_ICONS[id] ?? "food";
 
 const WING_FLAVORS = ["Mild", "Medium", "Hot", "Suicide", "Lemon Pepper", "Cajun", "Teriyaki", "BBQ", "Garlic Parm"];
 const FAVORITES = ["touchdown-wings", "swiss-burger", "seadrift-sampler", "gator-bites"];
@@ -52,7 +55,7 @@ export function MenuExplorer({ sections }: { sections: MenuSectionDoc[] }) {
         <div className={`wrap ${styles.categoryRail}`}>
           <button type="button" aria-pressed={category === "all"} onClick={() => choose("all")}><CoastalIcon name="food" />All menu</button>
           {sections.map((section) => (
-            <button key={section.id} type="button" aria-pressed={category === section.id} onClick={() => choose(section.id)}><CoastalIcon name="food" />{section.title}</button>
+            <button key={section.id} type="button" aria-pressed={category === section.id} onClick={() => choose(section.id)}><CoastalIcon name={categoryIcon(section.id)} />{section.title}</button>
           ))}
           <Link className={styles.categoryLink} href="/drinks"><CoastalIcon name="drinks" />Drinks ↗</Link>
         </div>
@@ -99,6 +102,7 @@ export function MenuExplorer({ sections }: { sections: MenuSectionDoc[] }) {
               <div className={styles.msecHead}>
                 <p className={styles.eyebrow}>From the kitchen</p>
                 <h2>{section.title}</h2>
+                <CoastalIcon name={categoryIcon(section.id)} />
                 {section.blurb && <p>{section.blurb}</p>}
               </div>
               {section.id === "starters" && section.items.some((item) => item.id === "touchdown-wings") && (

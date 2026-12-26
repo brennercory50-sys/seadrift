@@ -28,3 +28,21 @@ test("offline backup verifies copied fixture and refuses an existing destination
     assert.equal(readFileSync(path.join(data,"menu.json"),"utf8"),'[{"id":"fixture"}]');
   }finally{rmSync(root,{recursive:true,force:true});}
 });
+
+test("verified snapshot restores to a fresh directory and rejects tampering",()=>{
+  const root=mkdtempSync(path.join(tmpdir(),"sd-restore-"));
+  try{
+    const data=path.join(root,"data"),backup=path.join(root,"snapshot"),restored=path.join(root,"restored");
+    mkdirSync(data);mkdirSync(path.join(data,"uploads"));
+    writeFileSync(path.join(data,"menu.json"),'[{"id":"fixture"}]');
+    writeFileSync(path.join(data,"uploads","sample.bin"),Buffer.from([1,2,3]));
+    const run=(script:string,...args:string[])=>spawnSync(process.execPath,[script,...args],{encoding:"utf8"});
+    const first=run("scripts/backup-owner-data.mjs",data,backup);assert.equal(first.status,0,first.stderr);
+    const next=run("scripts/restore-owner-snapshot.mjs",backup,restored);assert.equal(next.status,0,next.stderr);
+    assert.equal(readFileSync(path.join(restored,"menu.json"),"utf8"),'[{"id":"fixture"}]');
+    assert.deepEqual(readFileSync(path.join(restored,"uploads","sample.bin")),Buffer.from([1,2,3]));
+    assert.notEqual(run("scripts/restore-owner-snapshot.mjs",backup,restored).status,0);
+    writeFileSync(path.join(backup,"menu.json"),"[]");
+    assert.notEqual(run("scripts/restore-owner-snapshot.mjs",backup,path.join(root,"tampered")).status,0);
+  }finally{rmSync(root,{recursive:true,force:true});}
+});

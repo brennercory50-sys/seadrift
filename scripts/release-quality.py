@@ -58,7 +58,7 @@ with sync_playwright() as p:
             ctx=browser.new_context(viewport={"width":390,"height":844},is_mobile=True,has_touch=True,reduced_motion="reduce")
             local_only(ctx)
             page=ctx.new_page()
-            page.add_init_script("""window.__sdLab={lcp:null,cls:0};try{new PerformanceObserver(list=>{for(const e of list.getEntries())window.__sdLab.lcp=e.startTime}).observe({type:'largest-contentful-paint',buffered:true});new PerformanceObserver(list=>{for(const e of list.getEntries())if(!e.hadRecentInput)window.__sdLab.cls+=e.value}).observe({type:'layout-shift',buffered:true})}catch{}""")
+            page.add_init_script("""window.__sdLab={lcp:null,lcpElement:null,cls:0};try{new PerformanceObserver(list=>{for(const e of list.getEntries()){window.__sdLab.lcp=e.startTime;window.__sdLab.lcpElement={tag:e.element?.tagName||null,id:e.element?.id||null,url:e.url?new URL(e.url,location.href).pathname:null}}}).observe({type:'largest-contentful-paint',buffered:true});new PerformanceObserver(list=>{for(const e of list.getEntries())if(!e.hadRecentInput)window.__sdLab.cls+=e.value}).observe({type:'layout-shift',buffered:true})}catch{}""")
             cdp=ctx.new_cdp_session(page)
             cdp.send("Network.enable")
             cdp.send("Network.setCacheDisabled",{"cacheDisabled":True})
@@ -66,7 +66,7 @@ with sync_playwright() as p:
             cdp.send("Emulation.setCPUThrottlingRate",{"rate":4})
             page.goto(base+path,wait_until="load",timeout=60000)
             page.wait_for_timeout(1800)
-            samples.append(page.evaluate("""() => ({...window.__sdLab,transferBytes:Math.round(performance.getEntriesByType('resource').reduce((sum,e)=>sum+(e.transferSize||0),0)),loadMs:performance.getEntriesByType('navigation')[0]?.loadEventEnd||0})"""))
+            samples.append(page.evaluate("""() => ({...window.__sdLab,transferBytes:Math.round(performance.getEntriesByType('resource').reduce((sum,e)=>sum+(e.transferSize||0),0)),loadMs:performance.getEntriesByType('navigation')[0]?.loadEventEnd||0,largestResources:performance.getEntriesByType('resource').filter(e=>e.transferSize>0).sort((a,b)=>b.transferSize-a.transferSize).slice(0,10).map(e=>({path:new URL(e.name,location.href).pathname,bytes:e.transferSize,initiator:e.initiatorType}))})"""))
             ctx.close()
         lcp=[s["lcp"] for s in samples if s["lcp"] is not None]
         report["performance"].append({"route":path,"profile":"cold browser; 150ms latency, 1.6Mbps down, 4x CPU, reduced motion, external browser requests blocked", "samples":samples,"medianLcpMs":statistics.median(lcp) if lcp else None,"medianTransferBytes":statistics.median(s["transferBytes"] for s in samples),"maxObservedCls":max(s["cls"] for s in samples)})
@@ -75,5 +75,7 @@ with sync_playwright() as p:
 failures=[r for r in report["webkit"] if not r["http_status"] or r["http_status"]>=400 or r["overflow"] or r["errors"]]
 semantic=[r for r in report["seo_accessibility"] if not r["title"] or not r["description"] or not r["canonical"] or r["h1"]!=1 or r["invalidJsonLd"] or not r["lang"] or r["missingAlt"] or r["unnamedControls"] or not r["skipLink"]]
 print(f"WebKit: {len(report['webkit'])} emulated checks, {len(failures)} failures. Semantic metadata: {len(semantic)} flagged routes. Performance: {len(report['performance'])} measured routes.")
+for row in report["performance"]:
+    print(f"Lab {row['route']}: median LCP {row['medianLcpMs']}ms; median resource transfer {row['medianTransferBytes']} bytes; max CLS {row['maxObservedCls']:.5f}")
 print("Review unnamed controls, contrast, real devices and measured budgets separately.")
 raise SystemExit(bool(failures or semantic))

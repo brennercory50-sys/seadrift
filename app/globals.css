@@ -719,3 +719,6 @@ main [id]{scroll-margin-top:24px;scroll-margin-bottom:90px}.dock a[aria-current=
 
 /* On phones, avoid downloading full-resolution decorative photos behind the actual optimized hero. Owner-selected backdrops remain intact. */
 @media(max-width:760px){.backdrop[data-built-in=true]{background-image:radial-gradient(ellipse at 15% 0%,#0e4b5266,transparent 55%),linear-gradient(#030b10,#061b24)!important}.site-header:not(.is-transparent){background:radial-gradient(ellipse at 48% 5%,#0a363e80,transparent 63%),#02090d}footer#contact{background:linear-gradient(180deg,#072830,#02090d 55%)}}
+
+/* More prominent authentic brand and illuminated navigation, without a logo replacement. */
+@media(min-width:1081px){.site-header:not(.is-transparent)>.wrap>.logo .logo-img{height:108px;max-width:340px;object-fit:contain}.site-header:not(.is-transparent)>.wrap>nav.main{margin-top:9px;padding-block:12px}.site-header nav.main a[aria-current=page]{position:relative}.site-header nav.main a[aria-current=page]::after{box-shadow:0 0 7px #00e6ed,0 0 16px #00e6ed88}}

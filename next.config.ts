@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
   images: {
     // The free Cloudflare demo serves original assets without a paid image binding.
     unoptimized: process.env.SEADRIFT_CLOUDFLARE_PREVIEW === "1",
-    qualities: [75, 90],
+    qualities: [60, 75, 90],
     remotePatterns: [
       {
         protocol: "https",

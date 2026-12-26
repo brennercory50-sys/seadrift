@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "./page.module.css";
 import { MenuExplorer } from "./MenuExplorer";
-import { fontVariables } from "@/components/broadcast/fonts";
+import tacosPhoto from "@/public/photos/tacos.jpg";
 import type { MenuSectionDoc } from "@/lib/content/types";
 import { getBarConfig, getMenu, publicSections, today, dailyOffers } from "@/lib/server/content";
 import { closureFor } from "@/lib/schedule";
@@ -65,10 +65,10 @@ export default function MenuPage() {
         }}
       />
 
-      <main id="main" className={`${styles.menuPage} ${fontVariables}`}>
+      <main id="main" className={styles.menuPage}>
         <section className={styles.phead} aria-labelledby="menu-title">
           <div className={styles.heroPhoto} aria-hidden="true">
-            <Image src="/photos/tacos.jpg" alt="" fill preload quality={75} sizes="(max-width: 760px) 100vw, 65vw" />
+            <Image src={tacosPhoto} alt="" fill preload quality={60} sizes="(max-width: 760px) 100vw, 65vw" />
           </div>
           <div className={`wrap ${styles.heroCopy}`}>
             <p className={styles.eyebrow}>Straight from the kitchen</p>
