@@ -40,6 +40,7 @@ function siteData(): SiteData {
     }
   }
   return {
+    previewOnly: process.env.SEADRIFT_PREVIEW_ONLY === "1",
     config: getBarConfig(),
     settings: {
       phone: f.PHONE,
@@ -49,7 +50,7 @@ function siteData(): SiteData {
       directionsUrl: f.DIRECTIONS_URL,
       facebookUrl: f.FACEBOOK_URL,
       instagramUrl: f.INSTAGRAM_URL,
-      orderOnlineUrl: settings.orderOnlineUrl,
+      orderOnlineUrl: process.env.SEADRIFT_PREVIEW_ONLY === "1" ? "" : settings.orderOnlineUrl,
       showBartendersTonight: settings.showBartendersTonight,
       backdrops: settings.backdrops,
     },
@@ -119,7 +120,7 @@ export default function RootLayout({
             <PublicOnly>
               <SiteFooter />
               <MobileDock />
-              <CartDrawer />
+              {process.env.SEADRIFT_PREVIEW_ONLY !== "1" && <CartDrawer />}
             </PublicOnly>
           </CartProvider>
         </SiteDataProvider>

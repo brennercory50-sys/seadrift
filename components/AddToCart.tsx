@@ -1,5 +1,6 @@
 "use client";
 
+import { useSiteData } from "./SiteData";
 import { useCart } from "./CartProvider";
 import styles from "./cart.module.css";
 
@@ -17,6 +18,8 @@ export function AddToCart({
   label?: string;
 }) {
   const { add } = useCart();
+  const { previewOnly } = useSiteData();
+  if (previewOnly) return null;
   const fullName = variant ? `${name}, ${variant}` : name;
 
   return (

@@ -10,11 +10,11 @@ import { useSiteData } from "./SiteData";
    follows the owner's order link when one is set in the dashboard, the
    same as the header's Order Online button; otherwise it opens the menu. */
 export function MobileDock() {
-  const { settings } = useSiteData();
+  const { settings, previewOnly } = useSiteData();
   const pathname = usePathname();
   const { count, subtotalCents, openDrawer } = useCart();
 
-  if (pathname === "/menu" && count > 0) {
+  if (!previewOnly && pathname === "/menu" && count > 0) {
     return (
       <div className="dock" style={{ paddingBottom: "max(.65rem, env(safe-area-inset-bottom))" }}>
         <button type="button" className="btn btn-brand" onClick={openDrawer} aria-label={`View order, ${count} items, subtotal ${formatPrice(subtotalCents)}`} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: ".5rem", minHeight: 48 }}>

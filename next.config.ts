@@ -9,6 +9,9 @@ const nextConfig: NextConfig = {
     // proxy.ts guards /admin, so uploads pass through it as well.
     proxyClientMaxBodySize: "40mb",
   },
+  async headers() {
+    return process.env.SEADRIFT_PREVIEW_ONLY === "1" ? [{source: "/:path*", headers: [{key: "X-Robots-Tag", value: "noindex, nofollow"}]}] : [];
+  },
   images: {
     // The free Cloudflare demo serves original assets without a paid image binding.
     unoptimized: process.env.SEADRIFT_CLOUDFLARE_PREVIEW === "1",

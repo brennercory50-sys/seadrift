@@ -43,6 +43,7 @@ function jsonLd() {
 }
 
 export default function ContactPage() {
+  const previewOnly = process.env.SEADRIFT_PREVIEW_ONLY === "1";
   const { PHONE, TEL, EMAIL, ADDRESS, DIRECTIONS_URL, MAP_URL, MAP_EMBED_URL, HOURS } = facts();
   return (
     <>
@@ -55,8 +56,7 @@ export default function ContactPage() {
           accent="us."
           intro={
             <>
-              Planning a birthday, a watch party or a night out with the crew? Tell us about it and we&apos;ll get
-              back to you. For anything today, calling is quickest.
+              Planning a birthday, a watch party or a night out with the crew? {previewOnly ? "This demonstration does not collect inquiries. Please call the venue directly." : "Tell us about it and we’ll get back to you. For anything today, calling is quickest."}
             </>
           }
           ctas={
@@ -113,13 +113,13 @@ export default function ContactPage() {
         <section className={styles.section} id="party" aria-labelledby="party-form-title">
           <div className="wrap">
             <SectionHead id="party-form-title" kick="Parties" title="Plan a" accent="party">
-              <p>Birthdays, game days, work parties: send the details and a manager will be in touch.</p>
+              <p>{previewOnly ? "Online inquiries are disabled in this demonstration." : "Birthdays, game days, work parties: send the details and a manager will be in touch."}</p>
             </SectionHead>
             <div className={pages.contactGrid}>
               <div className={pages.formCard}>
                 <h2>Party inquiry</h2>
                 <p>The more you tell us, the better we can set it up.</p>
-                <PartyForm />
+                {previewOnly ? <p role="note">Demo only. <a href={TEL}>Call {PHONE}</a> to speak with the venue.</p> : <PartyForm />}
               </div>
               <div className={pages.formCard} id="message">
                 <h2>Send a message</h2>
@@ -127,7 +127,7 @@ export default function ContactPage() {
                   Questions, feedback or anything else. Or email{" "}
                   <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
                 </p>
-                <ContactForm />
+                {previewOnly ? <p role="note">No personal information is collected here. <a href={TEL}>Call {PHONE}</a>.</p> : <ContactForm />}
               </div>
             </div>
           </div>

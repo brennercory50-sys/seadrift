@@ -29,6 +29,7 @@ export type PublicSettings = {
 };
 
 export type SiteData = {
+  previewOnly: boolean;
   config: BarConfig;
   settings: PublicSettings;
   announcement: Announcement | null;
@@ -39,6 +40,7 @@ export type SiteData = {
 };
 
 const fallback: SiteData = {
+  previewOnly: false,
   config: buildConfig(DEFAULT_HOURS, DEFAULT_WEEK),
   settings: {
     phone: DEFAULT_SETTINGS.phone,

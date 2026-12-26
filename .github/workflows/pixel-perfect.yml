@@ -45,6 +45,19 @@ jobs:
           python scripts/release-quality.py http://127.0.0.1:3000 pixel-evidence
       - name: Package offline owner preview from successful captures
         run: python scripts/owner-demo-gallery.py pixel-evidence pixel-evidence/owner-demo.html --commit "$GITHUB_SHA"
+      - name: Verify read-only Railway demo mode (isolated build)
+        env:
+          SEADRIFT_PREVIEW_ONLY: "1"
+        run: |
+          export DATA_DIR="$(mktemp -d)" RESEND_API_KEY="" NOTIFY_EMAIL=""
+          npm run build
+          npm run start -- --hostname 127.0.0.1 --port 3001 > /tmp/seadrift-preview.log 2>&1 &
+          trap 'rm -rf "$DATA_DIR"' EXIT
+          for i in $(seq 1 45); do
+            if curl -fsS http://127.0.0.1:3001/ -o /dev/null; then break; fi
+            sleep 2
+          done
+          python scripts/railway-preview-smoke.py http://127.0.0.1:3001
       - uses: actions/upload-artifact@v4
         if: always()
         with:

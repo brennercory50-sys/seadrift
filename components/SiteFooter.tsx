@@ -54,9 +54,7 @@ export function SiteFooter() {
               <li>
                 <Link href="/about">About</Link>
               </li>
-              <li>
-                <Link href="/shop">Merch</Link>
-              </li>
+              {process.env.SEADRIFT_PREVIEW_ONLY !== "1" && <li><Link href="/shop">Merch</Link></li>}
               <li>
                 <Link href="/sports-bar-ormond-beach">Sports Bar in Ormond Beach</Link>
               </li>
@@ -135,7 +133,7 @@ export function SiteFooter() {
             {`© ${new Date().getFullYear()} Seadrift Sports Bar & Grill. All rights reserved.`}
           </p>
           <p className="credit">
-            Website by{" "}
+            {process.env.SEADRIFT_PREVIEW_ONLY === "1" ? "Demonstration by " : "Website by "}
             <a href={STUDIO_URL} target="_blank" rel="noopener">
               NXT Level Builds
             </a>

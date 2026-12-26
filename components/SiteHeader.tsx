@@ -27,7 +27,7 @@ const PRIMARY_LINKS = NAV_LINKS.filter(link => ["/", "/menu", "/game-day", "/spe
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const { settings } = useSiteData();
+  const { settings, previewOnly } = useSiteData();
   const isHome = pathname === "/";
   const [menuOpen, setMenuOpen] = useState(false);
   const [stuck, setStuck] = useState(false);
@@ -137,7 +137,7 @@ export function SiteHeader() {
               View menu
             </Link>
           )}
-          <CartButton />
+          {!previewOnly && <CartButton />}
           <button
             type="button"
             ref={toggleRef}
@@ -154,7 +154,7 @@ export function SiteHeader() {
           <div className="wrap">
             <div className="drawer-quick"><Link href="/menu" onClick={()=>setMenuOpen(false)}>View menu</Link><Link href="/game-day" onClick={()=>setMenuOpen(false)}>Live sports</Link><a href={settings.directionsUrl}>Directions</a></div>
             <nav aria-label="All pages" className="drawer-links">
-            {NAV_LINKS.map((link) => (
+            {NAV_LINKS.filter(link => !previewOnly || link.href !== "/shop").map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
