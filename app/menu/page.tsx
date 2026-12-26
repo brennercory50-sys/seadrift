@@ -13,7 +13,7 @@ export const metadata = pageMetadata({
   path: "/menu",
   title: "Menu: Wings, Burgers & Bar Food in Ormond Beach | Seadrift",
   description:
-    "Browse SeaDrift’s wings, burgers, handhelds, pizza, starters, salads and current food specials in Ormond Beach. Check current prices and kitchen hours."
+    "Browse SeaDrift’s wings, burgers, handhelds, pizza, starters, salads and current food specials in Ormond Beach. Check current prices and kitchen hours.",
   shareTitle: "The Seadrift menu: wings, burgers and bar food",
 });
 

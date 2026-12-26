@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
   path: "/drinks",
   title: "Drinks: Draft Beer & Cocktails in Ormond Beach | Seadrift",
   description:
-    "Browse SeaDrift’s draft beer, cocktails, seltzers, wine and current drink specials in Ormond Beach. Check the current menu and hours."
+    "Browse SeaDrift’s draft beer, cocktails, seltzers, wine and current drink specials in Ormond Beach. Check the current menu and hours.",
   shareTitle: "Drinks at Seadrift: draft beer, cocktails and shots",
 });
 
@@ -31,11 +31,12 @@ function jsonLd(DRINKS: MenuSectionDoc[]) {
       "@type": "MenuItem",
       name: item.name,
       ...(item.desc ? { description: item.desc } : {}),
-      offers: {
+      ...(item.variablePrice ? {} : { offers: {
         "@type": "Offer",
         price: (item.priceCents / 100).toFixed(2),
         priceCurrency: "USD",
-      },
+        availability: item.soldOut ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
+      } }),
     })),
   })),
   };
