@@ -716,3 +716,6 @@ footer#contact::before{content:"";position:absolute;inset:0 0 auto;height:clamp(
 
 /* Make deep links and keyboard focus work above the fixed mobile controls. */
 main [id]{scroll-margin-top:24px;scroll-margin-bottom:90px}.dock a[aria-current=page]{border-color:#86ffff}.site-header #mnav a:focus-visible{outline-offset:-3px}@media(max-width:760px){html{scroll-padding-top:110px;scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
+
+/* On phones, avoid downloading full-resolution decorative photos behind the actual optimized hero. Owner-selected backdrops remain intact. */
+@media(max-width:760px){.backdrop[data-built-in=true]{background-image:radial-gradient(ellipse at 15% 0%,#0e4b5266,transparent 55%),linear-gradient(#030b10,#061b24)!important}.site-header:not(.is-transparent){background:radial-gradient(ellipse at 48% 5%,#0a363e80,transparent 63%),#02090d}footer#contact{background:linear-gradient(180deg,#072830,#02090d 55%)}}

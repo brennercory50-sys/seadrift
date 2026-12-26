@@ -27,13 +27,14 @@ with sync_playwright() as p:
             expect(page.locator("main").first).to_be_visible()
             page.evaluate("document.fonts.ready")
             page.screenshot(path=str(out/f"webkit-{size[0]}-{path.strip('/').replace('/','-') or 'home'}.png"))
-            overflow=page.evaluate("document.documentElement.scrollWidth > innerWidth + 1")
+            dimensions=page.evaluate("""() => ({viewport:innerWidth, documentWidth:document.documentElement.scrollWidth, offenders:[...document.querySelectorAll("body *")].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.right>innerWidth+1||r.left< -1)&&!e.closest("[aria-hidden=true]")}).slice(0,30).map(e=>({tag:e.tagName,id:e.id,classes:typeof e.className==="string"?e.className:"",left:Math.round(e.getBoundingClientRect().left),right:Math.round(e.getBoundingClientRect().right)}))})""")
+            overflow=dimensions["documentWidth"]>dimensions["viewport"]+1
             if path=="/" and size[0]<size[1]:
                 button=page.get_by_role("button",name="Open menu")
                 button.click();expect(page.locator("#mnav a[href='/specials']")).to_be_visible()
                 page.keyboard.press("Escape")
                 expect(button).to_have_attribute("aria-expanded","false")
-            report["webkit"].append({"route":path,"viewport":size,"http_status":response.status if response else None,"overflow":overflow,"errors":errors})
+            report["webkit"].append({"route":path,"viewport":size,"http_status":response.status if response else None,"overflow":overflow,"dimensions":dimensions,"errors":errors})
             page.close()
         ctx.close()
     webkit.close()
@@ -72,7 +73,7 @@ with sync_playwright() as p:
     browser.close()
 (out/"release-quality.json").write_text(json.dumps(report,indent=2))
 failures=[r for r in report["webkit"] if not r["http_status"] or r["http_status"]>=400 or r["overflow"] or r["errors"]]
-semantic=[r for r in report["seo_accessibility"] if not r["title"] or not r["description"] or not r["canonical"] or r["h1"]!=1 or r["invalidJsonLd"] or not r["lang"]]
+semantic=[r for r in report["seo_accessibility"] if not r["title"] or not r["description"] or not r["canonical"] or r["h1"]!=1 or r["invalidJsonLd"] or not r["lang"] or r["missingAlt"] or r["unnamedControls"] or not r["skipLink"]]
 print(f"WebKit: {len(report['webkit'])} emulated checks, {len(failures)} failures. Semantic metadata: {len(semantic)} flagged routes. Performance: {len(report['performance'])} measured routes.")
 print("Review unnamed controls, contrast, real devices and measured budgets separately.")
 raise SystemExit(bool(failures or semantic))

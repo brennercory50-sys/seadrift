@@ -34,6 +34,7 @@ export function PageBackdrop() {
   return (
     <div
       className="backdrop"
+      data-built-in={chosen ? undefined : "true"}
       aria-hidden="true"
       style={{
         backgroundImage: `radial-gradient(ellipse at 15% 0%, rgba(0, 229, 223, 0.18), transparent 55%), linear-gradient(rgba(3, 11, 16, 0.45), rgba(6, 27, 36, 0.72)), url("${photo.src}")`,

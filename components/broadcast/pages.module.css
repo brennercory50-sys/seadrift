@@ -1066,3 +1066,5 @@
 .hero[data-page="/events"] .heroMedia::after{background:linear-gradient(0deg,#02090de8,transparent 72%),radial-gradient(ellipse,#02090d15,#02090d70)}
 @media(min-width:1000px){.hero[data-page="/contact"],.hero[data-page="/events"],.hero[data-page="/game-day"]{min-height:clamp(390px,34vw,500px)}}
 @media(max-width:760px){.hero[data-page="/contact"] .title>span:not(:first-child){display:inline-block;margin-right:.14em}.hero[data-page="/contact"] .title,.hero[data-page="/events"] .title{line-height:1.13}.hero[data-page="/contact"] .title>span:last-child{font-size:1em}}
+
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats>div{min-width:0;padding:12px 10px;overflow-wrap:anywhere}.stats dd{font-size:clamp(20px,5.8vw,28px);transform:none}.stats dt{letter-spacing:.1em}.heroBody,.title{min-width:0;max-width:93vw}.boardRow dd{min-width:0;overflow-wrap:anywhere}.sportsLinks a{min-width:0}.sportsLinks b{min-width:0;overflow-wrap:anywhere}}
