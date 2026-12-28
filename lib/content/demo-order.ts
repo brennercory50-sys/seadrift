@@ -33,6 +33,9 @@ const HANDHELDS: Record<string,string[]> = {
   "seaside-pastrami":["Swiss cheese","Dijon mustard"],
   "sailors-club":["Turkey","Ham","Bacon","Swiss cheese","Provolone","Lettuce","Tomato","Red onion","Mayo"],
   "buffalo-chicken-caesar":["Romaine","Caesar dressing","Parmesan"],
+  "fishermans-sandwich":["Lettuce","Tomato","Red onion","Pickles","Tartar sauce"],
+  "shrimp-boat-sandwich":["Lettuce","Tomato","Onion","Cajun sauce"],
+  "gator-shore-sandwich":["Lettuce","Tomato","Onion","Chipotle cream"],
   "veggie-sandwich":["Lettuce","Tomato","Onion","Cucumber","Carrots","Feta cheese","Green peppers"]
 };
 /** Explicit printed-menu choices; notes cover unconfirmed substitutions without guessing prices. */
@@ -57,6 +60,24 @@ export function demoGroups(item: MenuItemDoc, section: string): DemoGroup[] {
     if(item.id==="philly-sandwich") groups.push(group("protein","Choose protein",options(["Steak","Chicken"]),true));
     if(item.id==="chicken-sandwich") groups.push(group("preparation","Preparation",options(["Grilled","Blackened"]),true));
   }
+  if(item.id==="quesadilla") {
+    groups.push(group("filling","Choose filling",[...options(["Cheese"]),...options(["Beef","Chicken","Shrimp"],200)],true));
+    groups.push(group("remove","Leave off",options(["Salsa","Sour cream","Chips"])));
+  }
+  if(item.id==="steamed-shrimp-baskets") groups.push(group("portion","Portion",[...options(["Half pound"]),...options(["One pound"],800)],true));
+  if(item.id==="fish-n-chips" || item.id==="fishermans-sandwich") groups.push(group("preparation","Preparation",options(["Fried","Grilled","Blackened"]),true));
+  if(item.id==="fish-n-chips") groups.push(group("remove","Leave off",options(["Fries","Tartar sauce"])));
+  if(item.id==="shrimp-boat-sandwich" || item.id==="gator-shore-sandwich") {
+    groups.push(group("remove","Leave off",options(HANDHELDS[item.id])));
+    groups.push(group("side","Side choice",[...options(["Chips"]),...options(["French fries","Onion rings","Tater kegs","Coleslaw"],200)],true));
+    groups.push(group("wrap","Make it a wrap",options(["Wrap"],200)));
+    if(item.id==="shrimp-boat-sandwich") groups.push(group("preparation","Preparation",options(["Fried","Firecracker"]),true));
+  }
+  if(["italian-stallion","ham-blaster","chicken-tenders"].includes(item.id) && item.addLabel && item.addPriceCents!==undefined) groups.push(group("extras","Add on",options([item.addLabel],item.addPriceCents)));
+  if(item.id==="drifters-breakfast-sandwich") groups.push(group("protein","Choose protein",options(["Ham","Bacon"]),true));
+  if(item.id==="reef-reuben") groups.push(group("protein","Choose meat",options(["Corned beef","Pastrami"]),true));
+  if(item.id==="loaded-beach-skins") groups.push(group("remove","Leave off",options(["Bacon","Cheddar","Green onions","Sour cream"])));
+  if(item.id==="italian-stallion") groups.push(group("remove","Leave off",options(["Salami","Ham","Pepperoni","Provolone","Lettuce","Tomato"])));
   if(item.id==="touchdown-wings") groups.push(group("flavor","Wing flavor",options(["Mild","Medium","Hot","Suicide","Lemon Pepper","Cajun","Teriyaki","BBQ","Garlic Parm"]),true));
   if(item.id==="shrimp-skewers") groups.push(group("preparation","Preparation",options(["Grilled","Blackened"]),true));
   if(item.id==="homemade-chili" || item.id==="soup-of-the-day") {

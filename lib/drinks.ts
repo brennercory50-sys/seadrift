@@ -98,14 +98,14 @@ export const DRINKS: DrinkSection[] = [
   },
   {
     id: "nonalcoholic",
-    title: "Non-Alcoholic",
+    title: "Soft Drinks & Warm Comforts",
     items: [
-      { id: "fountain-soda", name: "Fountain Soda", desc: "Free refills.", priceCents: 300 },
-      { id: "iced-tea", name: "Iced Tea", desc: "Sweet or unsweet.", priceCents: 300 },
-      { id: "lemonade", name: "Lemonade", priceCents: 300 },
-      { id: "coffee", name: "Coffee", priceCents: 300 },
-      { id: "red-bull", name: "Red Bull", priceCents: 450 },
-      { id: "bottled-water", name: "Bottled Water", priceCents: 250 },
+      { id: "fountain-soda", name: "Soft Drinks", desc: "Coca-Cola, Diet Coke, Sprite, Dr. Pepper or root beer.", priceCents: 250 },
+      { id: "iced-tea", name: "Iced Tea", desc: "Sweet or unsweetened.", priceCents: 250 },
+      { id: "lemonade", name: "Lemonade", priceCents: 250 },
+      { id: "coffee", name: "Fresh-brewed Coffee", desc: "Regular or decaf.", priceCents: 350 },
+      { id: "hot-cocoa", name: "Hot Cocoa", desc: "With whipped cream.", priceCents: 350 },
+      { id: "hot-tea", name: "Hot Tea", desc: "Herbal or classic.", priceCents: 350 },
     ],
   },
 ];

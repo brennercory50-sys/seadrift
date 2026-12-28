@@ -68,7 +68,11 @@ export function getMenu(): MenuSectionDoc[] {
 }
 
 export function getDrinks(): MenuSectionDoc[] {
-  return readDoc<MenuSectionDoc[]>("drinks") ?? structuredClone(DEFAULT_DRINKS);
+  const saved = readDoc<MenuSectionDoc[]>("drinks");
+  if (saved) return saved;
+  // Never present invented default alcohol prices in the public owner demo.
+  const defaults = process.env.SEADRIFT_PREVIEW_ONLY === "1" ? DEFAULT_DRINKS.filter(s => s.id === "nonalcoholic") : DEFAULT_DRINKS;
+  return structuredClone(defaults);
 }
 
 /** The menu as the public sees it: hidden sections and items removed. */

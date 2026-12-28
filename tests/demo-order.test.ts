@@ -22,3 +22,10 @@ test("pizza layers follow selections and preset removals",()=>{
  assert.deepEqual(pizzaVisualIngredients("hawaiian-pizza",{remove:["Pineapple"]}),["Ham"]);
  assert.equal(pizzaHasCheese("classic-cheese-pizza",{remove:["Cheese"]}),false);
 });
+test("printed menu seafood portions and quesadilla choices",()=>{
+  const shrimp={id:"steamed-shrimp-baskets",name:"Steamed Shrimp Baskets",priceCents:1599};
+  assert.equal(demoUnitCents(shrimp,"seafood",{portion:["One pound"]}),2399);
+  const quesadilla={id:"quesadilla",name:"Quesadilla",priceCents:1095};
+  for(const filling of ["Beef","Chicken","Shrimp"]) assert.equal(demoUnitCents(quesadilla,"starters",{filling:[filling]}),1295);
+  assert.equal(demoUnitCents(quesadilla,"starters",{filling:["Cheese"]}),1095);
+});

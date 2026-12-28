@@ -105,6 +105,7 @@ export default function DrinksPage() {
 
         {closure && <div className={`wrap ${styles.drinkNotice}`} role="status">{closure.label}{closure.closed ? " · Closed today" : closure.note ? ` · ${closure.note}` : ""}</div>}
         {offers.length > 0 && <section className={styles.dsec}><div className="wrap"><div className={styles.dsecHead}><h2>Today&apos;s drink specials</h2></div><div className={styles.items}>{offers.map((offer,i)=><article key={i} className={styles.item}><div className={styles.top}><h3>{offer.name}</h3>{offer.price && <span className={styles.price}>{offer.price}</span>}</div>{offer.detail && <p>{offer.detail}</p>}</article>)}</div></div></section>}
+        {process.env.SEADRIFT_PREVIEW_ONLY === "1" && <p className={`wrap ${styles.drinkNotice}`} role="note">Soft drink and hot beverage prices are from the photographed menu. Ask the bar for the current beer, wine and cocktail selection and prices.</p>}
         <DrinksExplorer sections={DRINKS} />
 
         <section className={styles.cta}>
