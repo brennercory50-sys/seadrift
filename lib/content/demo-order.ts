@@ -6,20 +6,33 @@ const options = (labels: string[], cents = 0): DemoOption[] => labels.map(label 
 const group = (id: string,label: string,choices: DemoOption[],single = false): DemoGroup => ({id,label,options:choices,single});
 export const PIZZA_TOPPINGS = ["Ham","Beef","Steak","Chicken","Bacon","Pepperoni","Onions","Olives","Tomatoes","Jalapeños","Spinach","Mushrooms","Peppers","Banana pepper","Pineapple","Extra cheese","Feta cheese","Parmesan"];
 const PIZZA_INGREDIENTS: Record<string,string[]> = {
-  "meat-lovers-pizza":["Pepperoni","Ham","Beef","Chicken","Steak"],
-  "veggie-supreme-pizza":["Peppers","Onions","Mushrooms","Black olives","Tomatoes"],
-  "hawaiian-pizza":["Ham","Pineapple"], "pepperoni-pizza":["Pepperoni"],
+  "meat-lovers-pizza":["Pepperoni","Ham","Beef","Chicken","Steak","Cheese"],
+  "veggie-supreme-pizza":["Peppers","Onions","Mushrooms","Black olives","Tomatoes","Cheese"],
+  "hawaiian-pizza":["Ham","Pineapple","Cheese"], "pepperoni-pizza":["Pepperoni","Cheese"],
   "bbq-chicken-pizza":["Chicken","BBQ sauce","Onions","Mozzarella"],
   "classic-cheese-pizza":["Cheese"], "build-your-own-pizza":["Cheese"]
 };
 export function pizzaVisualIngredients(itemId:string,selections:DemoSelections):string[]{
- const removed=selections.remove??[];
- const extras=(selections.toppings??[]).filter(x=>PIZZA_TOPPINGS.includes(x));
+ const removed=(selections.remove??[]).filter(x=>(PIZZA_INGREDIENTS[itemId]??[]).includes(x));
+ const extras=(itemId==="build-your-own-pizza"||itemId==="classic-cheese-pizza")?(selections.toppings??[]).filter(x=>PIZZA_TOPPINGS.includes(x)):[];
  return [...new Set([...(PIZZA_INGREDIENTS[itemId]??[]).filter(x=>!removed.includes(x)),...extras])].filter(x=>!["Cheese","Mozzarella","BBQ sauce"].includes(x));
 }
 export function pizzaHasCheese(itemId:string,selections:DemoSelections):boolean{
- return !(selections.remove??[]).includes(itemId==="bbq-chicken-pizza"?"Mozzarella":"Cheese");
+ const cheese=itemId==="bbq-chicken-pizza"?"Mozzarella":"Cheese";
+ return !(PIZZA_INGREDIENTS[itemId]?.includes(cheese) && (selections.remove??[]).includes(cheese));
 }
+export function pizzaSauce(itemId:string,selections:DemoSelections):"bbq"|"tomato"|"none"{
+ return itemId==="bbq-chicken-pizza" ? ((selections.remove??[]).includes("BBQ sauce")?"none":"bbq") : "tomato";
+}
+export const SALAD_DRESSINGS=["Blue cheese","Ranch","Italian","Oil and vinegar","Greek","Balsamic","Thousand Island","Caesar"];
+const SALADS:Record<string,string[]>={
+ "house-shore":["Lettuce","Tomato","Onion","Cucumber","Cheddar","Croutons"],
+ "side-salad":["Lettuce","Tomato","Onion","Cucumber","Cheddar","Croutons"],
+ "caesar-salad":["Romaine","Parmesan","Croutons","Caesar dressing"],
+ "side-caesar":["Romaine","Parmesan","Croutons","Caesar dressing"],
+ "greek-island":["Romaine","Cucumber","Green pepper","Tomatoes","Red onion","Feta","Pepperoncini","Kalamata olives"],
+ "harbor-chef":["Turkey","Ham","Provolone","Black olives","Cherry tomatoes","Red onion","Cucumber","Bell pepper","Feta","Croutons"]
+};
 const HANDHELDS: Record<string,string[]> = {
   "classic-american-burger":["American cheese","Lettuce","Tomato","Red onion","Pickles"],
   "swiss-burger":["Bacon","Swiss cheese","Lettuce","Tomato","Red onion","Pickles"],
@@ -59,6 +72,16 @@ export function demoGroups(item: MenuItemDoc, section: string): DemoGroup[] {
     if(item.id==="bacon-bleu") groups.push(group("protein","Choose protein",options(["Burger","Fried chicken"]),true));
     if(item.id==="philly-sandwich") groups.push(group("protein","Choose protein",options(["Steak","Chicken"]),true));
     if(item.id==="chicken-sandwich") groups.push(group("preparation","Preparation",options(["Grilled","Blackened"]),true));
+  }
+  if(section==="salads"){
+    const ingredients=SALADS[item.id];
+    if(ingredients)groups.push(group("remove","Leave off",options(ingredients)));
+    groups.push(group("dressing","Dressing choice",options([...SALAD_DRESSINGS,"No dressing"]),true));
+    groups.push(group("extra-dressing","Extra dressing",options(SALAD_DRESSINGS,75),true));
+  }
+  if(item.id==="surfside-fries"){
+    groups.push(group("seasoning","Seasoning",options(["Salt","Cajun"]),true));
+    groups.push(group("fries-upgrade","Add chili or cheese",options(["Chili","Cheese"],item.addPriceCents??400),true));
   }
   if(item.id==="quesadilla") {
     groups.push(group("filling","Choose filling",[...options(["Cheese"]),...options(["Beef","Chicken","Shrimp"],200)],true));

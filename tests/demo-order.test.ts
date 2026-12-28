@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
-import {demoGroups,demoUnitCents,PIZZA_TOPPINGS,pizzaVisualIngredients,pizzaHasCheese} from "../lib/content/demo-order.ts";
+import {demoGroups,demoUnitCents,PIZZA_TOPPINGS,pizzaVisualIngredients,pizzaHasCheese,pizzaSauce,SALAD_DRESSINGS} from "../lib/content/demo-order.ts";
 test("printed pizza base plus unique $1 toppings; ignores unknowns",()=>{
   const item={id:"build-your-own-pizza",name:"Build Your Own Pizza",priceCents:1295};
   assert.equal(PIZZA_TOPPINGS.length,18);
@@ -28,4 +28,18 @@ test("printed menu seafood portions and quesadilla choices",()=>{
   const quesadilla={id:"quesadilla",name:"Quesadilla",priceCents:1095};
   for(const filling of ["Beef","Chicken","Shrimp"]) assert.equal(demoUnitCents(quesadilla,"starters",{filling:[filling]}),1295);
   assert.equal(demoUnitCents(quesadilla,"starters",{filling:["Cheese"]}),1095);
+});
+test("pizza preview follows valid charged choices and does not substitute tomato for removed BBQ sauce",()=>{
+ assert.equal(pizzaSauce("bbq-chicken-pizza",{remove:["BBQ sauce"]}),"none");
+ assert.equal(pizzaSauce("bbq-chicken-pizza",{}),"bbq");
+ assert.equal(pizzaHasCheese("pepperoni-pizza",{remove:["Cheese"]}),false);
+ assert.deepEqual(pizzaVisualIngredients("pepperoni-pizza",{toppings:["Mushrooms"]}),["Pepperoni"]);
+});
+test("official menu fries and dressing upgrades use integer cents and mutually exclusive choices",()=>{
+ const fries={id:"surfside-fries",name:"Surfside Fries",priceCents:795,addPriceCents:400};
+ assert.equal(demoUnitCents(fries,"starters",{"fries-upgrade":["Chili","Cheese"],seasoning:["Cajun"]}),1195);
+ const salad={id:"house-shore",name:"House Shore",priceCents:1095};
+ assert.equal(SALAD_DRESSINGS.length,8);
+ assert.equal(demoUnitCents(salad,"salads",{dressing:["Ranch"],"extra-dressing":["Caesar"]}),1170);
+ assert.equal(demoUnitCents(salad,"salads",{"extra-dressing":["Fake"]}),1095);
 });

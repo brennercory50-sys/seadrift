@@ -1,6 +1,6 @@
 "use client";
 import {useId} from "react";
-import {pizzaHasCheese,pizzaVisualIngredients,type DemoSelections} from "@/lib/content/demo-order";
+import {pizzaHasCheese,pizzaSauce,pizzaVisualIngredients,type DemoSelections} from "@/lib/content/demo-order";
 import styles from "./demo-order.module.css";
 const seed=(n:number)=>{const x=Math.sin(n*127.1+311.7)*43758.5453123;return x-Math.floor(x);};
 function spots(label:string,count:number,radius=110){
@@ -32,10 +32,10 @@ function Ingredient({name}:{name:string}){
 }
 export function PizzaPreview({itemId,selections}:{itemId:string;selections:DemoSelections}){
  const id=useId().replace(/:/g,""),layers=pizzaVisualIngredients(itemId,selections),cheese=pizzaHasCheese(itemId,selections);
- const bbq=itemId==="bbq-chicken-pizza"&&!(selections.remove??[]).includes("BBQ sauce");
+ const sauce=pizzaSauce(itemId,selections),bbq=sauce==="bbq";
  return <section className={styles.pizzaStudio} aria-label="Live pizza builder">
  <div className={styles.pizzaStage}>
- <svg viewBox="0 0 320 320" role="img" aria-label={["Illustrated pizza",cheese?"cheese":"no cheese",...layers].join(", ")} className={styles.pizzaSvg}>
+ <svg viewBox="0 0 320 320" role="img" aria-label={["Illustrated pizza",cheese?"cheese":"no cheese",sauce==="none"?"no sauce":sauce+" sauce",...layers].join(", ")} className={styles.pizzaSvg}>
  <defs>
  <radialGradient id={id+"crust"}><stop offset=".72" stopColor="#af6c32"/><stop offset=".84" stopColor="#eeb774"/><stop offset=".93" stopColor="#c5833d"/><stop offset="1" stopColor="#63321a"/></radialGradient>
  <radialGradient id={id+"cheese"} cx=".37" cy=".31"><stop stopColor="#fff1b6"/><stop offset=".68" stopColor="#eec86a"/><stop offset="1" stopColor="#c98030"/></radialGradient>
@@ -48,15 +48,15 @@ export function PizzaPreview({itemId,selections}:{itemId:string;selections:DemoS
  <circle cx="160" cy="165" r="141" fill="#50301d"/>
  <circle cx="160" cy="160" r="141" fill={"url(#"+id+"crust)"}/>
  {Array.from({length:96},(_,i)=>{const a=i*Math.PI*2/96,r=130+seed(i+12)*9;return <ellipse key={i} cx={160+Math.cos(a)*r} cy={160+Math.sin(a)*r} rx={1+seed(i+1)*3.6} ry={.6+seed(i+4)*1.7} fill={i%4===0?"#4d2817":"#b3783e"} opacity={.28+seed(i+9)*.45}/>;})}
- <circle cx="160" cy="160" r="127" fill={"url(#"+id+"sauce)"}/>
+ {sauce!=="none"&&<circle cx="160" cy="160" r="127" fill={"url(#"+id+"sauce)"}/>}
  {cheese&&<circle cx="160" cy="160" r="122" fill={"url(#"+id+"cheese)"}/>}
  <g clipPath={"url(#"+id+"surface)"}>
- {spots("baked surface",128,122).map((p,i)=><ellipse key={i} cx={p.x} cy={p.y} rx={1.2+seed(i+122)*4.7} ry={.7+seed(i+129)*2.7} fill={cheese?(i%3===0?"#b36927":"#ffedb1"):"#8f2f20"} opacity={.19+seed(i+123)*.46}/>)}
+ {spots("baked surface",128,122).map((p,i)=><ellipse key={i} cx={p.x} cy={p.y} rx={1.2+seed(i+122)*4.7} ry={.7+seed(i+129)*2.7} fill={cheese?(i%3===0?"#b36927":"#ffedb1"):sauce==="none"?"#ab753e":"#8f2f20"} opacity={.19+seed(i+123)*.46}/>)}
  {layers.map(name=><g key={name} data-pizza-layer={name} className={styles.pizzaLayer}>
  {spots(name,["Parmesan","Extra cheese","Feta cheese"].includes(name)?22:name==="Pepperoni"?15:12).map((p,i)=><g key={i} transform={"translate("+p.x+" "+p.y+") rotate("+p.rot+")"}><ellipse cy="2" rx="9" ry="7" fill="#351b10" opacity=".24"/><Ingredient name={name}/></g>)}
  </g>)}
  </g></svg><span className={styles.pizzaTag}>LIVE BUILD · ILLUSTRATION</span>
  </div>
- <div className={styles.pizzaReadout}><b>Watch your pizza come together.</b><span>{layers.length?layers.join(" · "):cheese?"Classic cheese":"Sauce base"}{!cheese&&" · No cheese"}</span><small>Visual guide only; actual preparation may vary.</small></div>
+ <div className={styles.pizzaReadout}><b>Watch your pizza come together.</b><span>{layers.length?layers.join(" · "):cheese?"Cheese":sauce==="none"?"Crust":"Sauce base"}{!cheese&&" · No cheese"}{sauce==="none"&&" · No sauce"}</span><small>Visual guide only; actual preparation may vary.</small></div>
  </section>;
 }
