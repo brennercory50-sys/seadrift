@@ -1,0 +1,328 @@
+{
+  "version": "2.0-recovery",
+  "project": "SeaDrift × NXT Level Builds",
+  "stage": "G0",
+  "ownerAgreement": "not accepted",
+  "source": "20 core workflows reconstructed from recovered skill names and project instructions; 11 original 3D files preserved byte-for-byte",
+  "routing": {
+    "maxPrimary": 3,
+    "loadDependencies": true,
+    "mandatory": [
+      "AGENTS.md",
+      "REGISTRY.json"
+    ],
+    "reportApplied": true
+  },
+  "skills": [
+    {
+      "id": "partnership-close",
+      "title": "Partnership Closing",
+      "path": ".agents/skills/partnership-close/SKILL.md",
+      "gate": "G0",
+      "trigger": "Owner pitch, offer, objections, meeting",
+      "provenance": "reconstructed-core-v2",
+      "dependencies": []
+    },
+    {
+      "id": "demo-experience",
+      "title": "Demo Experience",
+      "path": ".agents/skills/demo-experience/SKILL.md",
+      "gate": "G0",
+      "trigger": "Owner demo, QR mockup, interactive prototype",
+      "provenance": "reconstructed-core-v2",
+      "dependencies": []
+    },
+    {
+      "id": "hospitality-growth",
+      "title": "Hospitality Growth",
+      "path": ".agents/skills/hospitality-growth/SKILL.md",
+      "gate": "G0",
+      "trigger": "Restaurant customer experience, operations, conversion",
+      "provenance": "reconstructed-core-v2",
+      "dependencies": []
+    },
+    {
+      "id": "nxt-brand-exposure",
+      "title": "NXT Brand Exposure",
+      "path": ".agents/skills/nxt-brand-exposure/SKILL.md",
+      "gate": "G0",
+      "trigger": "Logo, attribution, coasters, exposure, brand consistency",
+      "provenance": "reconstructed-core-v2",
+      "dependencies": []
+    },
+    {
+      "id": "coastal-frontend",
+      "title": "Coastal Frontend",
+      "path": ".agents/skills/coastal-frontend/SKILL.md",
+      "gate": "G0",
+      "trigger": "Layout, visual design, responsive website, food imagery",
+      "provenance": "reconstructed-core-v2",
+      "dependencies": []
+    },
+    {
+      "id": "repository-preservation",
+      "title": "Repository Preservation",
+      "path": ".agents/skills/repository-preservation/SKILL.md",
+      "gate": "G0",
+      "trigger": "Repository inspection, engineering, changes",
+      "provenance": "reconstructed-core-v2",
+      "dependencies": []
+    },
+    {
+      "id": "menu-specials",
+      "title": "Menu & Specials",
+      "path": ".agents/skills/menu-specials/SKILL.md",
+      "gate": "G0",
+      "trigger": "Menu, prices, ingredients, toppings, cart, food photos",
+      "provenance": "reconstructed-core-v2",
+      "dependencies": []
+    },
+    {
+      "id": "sports-events",
+      "title": "Sports & Events",
+      "path": ".agents/skills/sports-events/SKILL.md",
+      "gate": "G0",
+      "trigger": "Sports scores, schedules, TV channels, daily entertainment",
+      "provenance": "reconstructed-core-v2",
+      "dependencies": []
+    },
+    {
+      "id": "local-discovery",
+      "title": "Local Discovery",
+      "path": ".agents/skills/local-discovery/SKILL.md",
+      "gate": "G0",
+      "trigger": "SEO, maps, listings, social links, business information",
+      "provenance": "reconstructed-core-v2",
+      "dependencies": []
+    },
+    {
+      "id": "owner-dashboard",
+      "title": "Owner Dashboard",
+      "path": ".agents/skills/owner-dashboard/SKILL.md",
+      "gate": "G0",
+      "trigger": "Admin UX, settings, storage, access",
+      "provenance": "reconstructed-core-v2",
+      "dependencies": []
+    },
+    {
+      "id": "quality-release",
+      "title": "Quality & Release",
+      "path": ".agents/skills/quality-release/SKILL.md",
+      "gate": "G0",
+      "trigger": "Audit, testing, release, regression",
+      "provenance": "reconstructed-core-v2",
+      "dependencies": []
+    },
+    {
+      "id": "analytics-attribution",
+      "title": "Analytics",
+      "path": ".agents/skills/analytics-attribution/SKILL.md",
+      "gate": "G0",
+      "trigger": "Analytics, attribution, measurement",
+      "provenance": "reconstructed-core-v2",
+      "dependencies": []
+    },
+    {
+      "id": "partnership-economics",
+      "title": "Partnership Economics",
+      "path": ".agents/skills/partnership-economics/SKILL.md",
+      "gate": "G0",
+      "trigger": "Cost, exchange, recurring service, pricing",
+      "provenance": "reconstructed-core-v2",
+      "dependencies": []
+    },
+    {
+      "id": "signage-pilot",
+      "title": "Digital Signage",
+      "path": ".agents/skills/signage-pilot/SKILL.md",
+      "gate": "G1",
+      "trigger": "TV display, QR table signage, physical pilot",
+      "provenance": "reconstructed-core-v2",
+      "dependencies": []
+    },
+    {
+      "id": "advertiser-network",
+      "title": "Advertiser Network",
+      "path": ".agents/skills/advertiser-network/SKILL.md",
+      "gate": "G2",
+      "trigger": "Local advertiser sales, network expansion",
+      "provenance": "reconstructed-core-v2",
+      "dependencies": []
+    },
+    {
+      "id": "spoton-integration",
+      "title": "SpotOn Integration",
+      "path": ".agents/skills/spoton-integration/SKILL.md",
+      "gate": "G2",
+      "trigger": "QR order/pay, kitchen routing, POS integration",
+      "provenance": "reconstructed-core-v2",
+      "dependencies": []
+    },
+    {
+      "id": "campaign-creative",
+      "title": "Campaign Creative",
+      "path": ".agents/skills/campaign-creative/SKILL.md",
+      "gate": "G0",
+      "trigger": "Commercial, brochure, mockups, marketing assets",
+      "provenance": "reconstructed-core-v2",
+      "dependencies": []
+    },
+    {
+      "id": "case-study-referrals",
+      "title": "Case Studies & Referrals",
+      "path": ".agents/skills/case-study-referrals/SKILL.md",
+      "gate": "G2",
+      "trigger": "Portfolio, testimonials, referral requests",
+      "provenance": "reconstructed-core-v2",
+      "dependencies": []
+    },
+    {
+      "id": "project-continuity",
+      "title": "Project Continuity",
+      "path": ".agents/skills/project-continuity/SKILL.md",
+      "gate": "G0",
+      "trigger": "Resume, checkpoint, handoff, task prioritization",
+      "provenance": "reconstructed-core-v2",
+      "dependencies": []
+    },
+    {
+      "id": "skill-governance",
+      "title": "Skill Governance",
+      "path": ".agents/skills/skill-governance/SKILL.md",
+      "gate": "G0",
+      "trigger": "Skill recovery, routing, activation, audit",
+      "provenance": "reconstructed-core-v2",
+      "dependencies": []
+    },
+    {
+      "id": "seadrift-3d-asset-optimization",
+      "title": "3D asset-optimization",
+      "path": ".agents/skills/seadrift-3d-asset-optimization/SKILL.md",
+      "gate": "G0",
+      "trigger": "seadrift 3d asset optimization",
+      "provenance": "exact-original-git",
+      "originalBlob": "6accbf3249c6587bf51655047aa4a7cb0e8a518a",
+      "dependencies": [
+        "seadrift-3d-quality"
+      ]
+    },
+    {
+      "id": "seadrift-3d-cinematic",
+      "title": "3D cinematic",
+      "path": ".agents/skills/seadrift-3d-cinematic/SKILL.md",
+      "gate": "G0",
+      "trigger": "seadrift 3d cinematic",
+      "provenance": "exact-original-git",
+      "originalBlob": "f5b13b0e8a7dd66e24d845b5e9186b3997e4e13b",
+      "dependencies": [
+        "seadrift-3d-quality"
+      ]
+    },
+    {
+      "id": "seadrift-3d-creative",
+      "title": "3D creative",
+      "path": ".agents/skills/seadrift-3d-creative/SKILL.md",
+      "gate": "G0",
+      "trigger": "seadrift 3d creative",
+      "provenance": "exact-original-git",
+      "originalBlob": "d7f3c99aa0c597a006a391e15b65976d853322c9",
+      "dependencies": [
+        "seadrift-3d-quality"
+      ]
+    },
+    {
+      "id": "seadrift-3d-modeling",
+      "title": "3D modeling",
+      "path": ".agents/skills/seadrift-3d-modeling/SKILL.md",
+      "gate": "G0",
+      "trigger": "seadrift 3d modeling",
+      "provenance": "exact-original-git",
+      "originalBlob": "9aa7a6e05fc159db005a7b9f1635944848ee1801",
+      "dependencies": [
+        "seadrift-3d-quality"
+      ]
+    },
+    {
+      "id": "seadrift-3d-physics",
+      "title": "3D physics",
+      "path": ".agents/skills/seadrift-3d-physics/SKILL.md",
+      "gate": "G0",
+      "trigger": "seadrift 3d physics",
+      "provenance": "exact-original-git",
+      "originalBlob": "de4f86b527acca7a488d7e713e3d78096d3f6d48",
+      "dependencies": [
+        "seadrift-3d-quality"
+      ]
+    },
+    {
+      "id": "seadrift-3d-quality",
+      "title": "3D quality",
+      "path": ".agents/skills/seadrift-3d-quality/SKILL.md",
+      "gate": "G0",
+      "trigger": "seadrift 3d quality",
+      "provenance": "exact-original-git",
+      "originalBlob": "1413adf236b9479dd10d73e3d0932c74ab89e6c4",
+      "dependencies": []
+    },
+    {
+      "id": "seadrift-3d-rendering",
+      "title": "3D rendering",
+      "path": ".agents/skills/seadrift-3d-rendering/SKILL.md",
+      "gate": "G0",
+      "trigger": "seadrift 3d rendering",
+      "provenance": "exact-original-git",
+      "originalBlob": "d96e5cc37e8b7a67a32eff2f06f381e56474c37b",
+      "dependencies": [
+        "seadrift-3d-quality"
+      ]
+    },
+    {
+      "id": "seadrift-3d-scroll",
+      "title": "3D scroll",
+      "path": ".agents/skills/seadrift-3d-scroll/SKILL.md",
+      "gate": "G0",
+      "trigger": "seadrift 3d scroll",
+      "provenance": "exact-original-git",
+      "originalBlob": "72a50b49431dad22d669c24249275cb9f57c4885",
+      "dependencies": [
+        "seadrift-3d-quality"
+      ]
+    },
+    {
+      "id": "seadrift-3d-shaders",
+      "title": "3D shaders",
+      "path": ".agents/skills/seadrift-3d-shaders/SKILL.md",
+      "gate": "G0",
+      "trigger": "seadrift 3d shaders",
+      "provenance": "exact-original-git",
+      "originalBlob": "bd4043cd81e6817627665c7fd60c491284696cdd",
+      "dependencies": [
+        "seadrift-3d-quality"
+      ]
+    },
+    {
+      "id": "seadrift-3d-spatial-ui",
+      "title": "3D spatial-ui",
+      "path": ".agents/skills/seadrift-3d-spatial-ui/SKILL.md",
+      "gate": "G0",
+      "trigger": "seadrift 3d spatial ui",
+      "provenance": "exact-original-git",
+      "originalBlob": "a2f96fc4c9a9decf0fc868e49f90d400a0a75b5f",
+      "dependencies": [
+        "seadrift-3d-quality"
+      ]
+    },
+    {
+      "id": "seadrift-3d-web",
+      "title": "3D web",
+      "path": ".agents/skills/seadrift-3d-web/SKILL.md",
+      "gate": "G0",
+      "trigger": "seadrift 3d web",
+      "provenance": "exact-original-git",
+      "originalBlob": "542e0bb264622f2e62167c0c5c5372024fa39920",
+      "dependencies": [
+        "seadrift-3d-quality"
+      ]
+    }
+  ]
+}
