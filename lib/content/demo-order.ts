@@ -12,6 +12,14 @@ const PIZZA_INGREDIENTS: Record<string,string[]> = {
   "bbq-chicken-pizza":["Chicken","BBQ sauce","Onions","Mozzarella"],
   "classic-cheese-pizza":["Cheese"], "build-your-own-pizza":["Cheese"]
 };
+export function pizzaVisualIngredients(itemId:string,selections:DemoSelections):string[]{
+ const removed=selections.remove??[];
+ const extras=(selections.toppings??[]).filter(x=>PIZZA_TOPPINGS.includes(x));
+ return [...new Set([...(PIZZA_INGREDIENTS[itemId]??[]).filter(x=>!removed.includes(x)),...extras])].filter(x=>!["Cheese","Mozzarella","BBQ sauce"].includes(x));
+}
+export function pizzaHasCheese(itemId:string,selections:DemoSelections):boolean{
+ return !(selections.remove??[]).includes(itemId==="bbq-chicken-pizza"?"Mozzarella":"Cheese");
+}
 const HANDHELDS: Record<string,string[]> = {
   "classic-american-burger":["American cheese","Lettuce","Tomato","Red onion","Pickles"],
   "swiss-burger":["Bacon","Swiss cheese","Lettuce","Tomato","Red onion","Pickles"],

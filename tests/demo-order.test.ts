@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
-import {demoGroups,demoUnitCents,PIZZA_TOPPINGS} from "../lib/content/demo-order.ts";
+import {demoGroups,demoUnitCents,PIZZA_TOPPINGS,pizzaVisualIngredients,pizzaHasCheese} from "../lib/content/demo-order.ts";
 test("printed pizza base plus unique $1 toppings; ignores unknowns",()=>{
   const item={id:"build-your-own-pizza",name:"Build Your Own Pizza",priceCents:1295};
   assert.equal(PIZZA_TOPPINGS.length,18);
@@ -15,4 +15,10 @@ test("printed sandwich upgrades and removals",()=>{
 test("printed dessert size and soup add-on",()=>{
   assert.equal(demoUnitCents({id:"lava-overload",name:"Lava Overload",priceCents:795},"desserts",{size:["Large"]}),1195);
   assert.equal(demoUnitCents({id:"homemade-chili",name:"Chili",priceCents:795,addLabel:"Add grilled cheese",addPriceCents:200},"soup",{extras:["Add grilled cheese"]}),995);
+});
+
+test("pizza layers follow selections and preset removals",()=>{
+ assert.deepEqual(pizzaVisualIngredients("build-your-own-pizza",{toppings:["Pepperoni","Mushrooms","Unknown"]}),["Pepperoni","Mushrooms"]);
+ assert.deepEqual(pizzaVisualIngredients("hawaiian-pizza",{remove:["Pineapple"]}),["Ham"]);
+ assert.equal(pizzaHasCheese("classic-cheese-pizza",{remove:["Cheese"]}),false);
 });
