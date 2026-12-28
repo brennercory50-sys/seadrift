@@ -84,10 +84,11 @@ export const MENU: MenuSection[] = [
     title: "Pizza",
     blurb: "Signature crust, house-made sauce and a blend of cheeses on every pie.",
     items: [
-      { id: "meat-lovers-pizza", name: "Meat Lovers Pizza", desc: "Pepperoni, sausage, bacon, ham and Italian sausage on a classic pizza base.", priceCents: 1795 },
-      { id: "veggie-supreme-pizza", name: "Veggie Supreme Pizza", desc: "Mushrooms, black olives, onions, green peppers, broccoli, pepperoni and sausage.", priceCents: 1795 },
+      { id: "meat-lovers-pizza", name: "Meat Lovers Pizza", desc: "Pepperoni, ham, beef, chicken and steak.", priceCents: 1795 },
+      { id: "veggie-supreme-pizza", name: "Veggie Supreme Pizza", desc: "Peppers, onions, mushrooms, black olives and tomatoes.", priceCents: 1795 },
       { id: "hawaiian-pizza", name: "Hawaiian Pizza", desc: "Ham, pineapple and cheese on a tomato pizza sauce base.", priceCents: 1495 },
       { id: "pepperoni-pizza", name: "Pepperoni Pizza", desc: "A savory combination of melted cheese, zesty tomato sauce and crispy pepperoni slices.", priceCents: 1395 },
+      { id: "bbq-chicken-pizza", name: "BBQ Chicken Pizza", desc: "Grilled chicken, tangy BBQ sauce, onions and mozzarella.", priceCents: 1595 },
       { id: "classic-cheese-pizza", name: "Classic Cheese Pizza", desc: "House-made tomato sauce and a blend of cheeses on a classic crust.", priceCents: 1295 },
       { id: "build-your-own-pizza", name: "Build Your Own Pizza", desc: "Build your own with your choice of toppings, starting with our signature crust, sauce and cheese.", priceCents: 1295, variablePrice: true },
     ],

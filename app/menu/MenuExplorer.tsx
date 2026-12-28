@@ -4,6 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { CoastalIcon, type CoastalIconName } from "@/components/broadcast/CoastalIcon";
 import { AddToCart } from "@/components/AddToCart";
+import { useSiteData } from "@/components/SiteData";
+import { DemoFoodOrder, DemoCustomize } from "./DemoFoodOrder";
 import { filterMenuSections } from "@/lib/content/menu-filter";
 import { formatItemPrice, formatPrice } from "@/lib/menu";
 import type { MenuItemDoc, MenuSectionDoc } from "@/lib/content/types";
@@ -15,7 +17,8 @@ const categoryIcon = (id: string): CoastalIconName => CATEGORY_ICONS[id] ?? "foo
 const WING_FLAVORS = ["Mild", "Medium", "Hot", "Suicide", "Lemon Pepper", "Cajun", "Teriyaki", "BBQ", "Garlic Parm"];
 const FAVORITES = ["touchdown-wings", "swiss-burger", "seadrift-sampler", "gator-bites"];
 
-function MenuItemRow({ item }: { item: MenuItemDoc }) {
+function MenuItemRow({ item, section }: { item: MenuItemDoc; section: string }) {
+  const { previewOnly } = useSiteData();
   return (
     <article className={`${styles.item} ${item.soldOut ? styles.itemOut : ""}`}>
       <div className={styles.itemCopy}>
@@ -28,13 +31,18 @@ function MenuItemRow({ item }: { item: MenuItemDoc }) {
       </div>
       <div className={styles.itemAction}>
         <span className={styles.price}>{formatItemPrice(item)}</span>
-        {item.soldOut ? <span className={styles.outTag}>Sold out</span> : <AddToCart itemId={item.id} name={item.name} />}
+        {item.soldOut ? <span className={styles.outTag}>Sold out</span> : (previewOnly ? <DemoCustomize item={item} section={section} /> : <AddToCart itemId={item.id} name={item.name} />)}
       </div>
     </article>
   );
 }
 
-export function MenuExplorer({ sections }: { sections: MenuSectionDoc[] }) {
+export function MenuExplorer({sections}: {sections: MenuSectionDoc[]}) {
+  const {previewOnly}=useSiteData();
+  return previewOnly ? <DemoFoodOrder><MenuExplorerContent sections={sections}/></DemoFoodOrder> : <MenuExplorerContent sections={sections}/>;
+}
+function MenuExplorerContent({ sections }: { sections: MenuSectionDoc[] }) {
+  const {previewOnly}=useSiteData();
   const [category, setCategory] = useState("all");
   const [query, setQuery] = useState("");
   const [availableOnly, setAvailableOnly] = useState(false);
@@ -87,7 +95,7 @@ export function MenuExplorer({ sections }: { sections: MenuSectionDoc[] }) {
                   <div className={styles.favoriteBody}>
                     <h3>{item.name}</h3>
                     {item.desc && <p>{item.desc}</p>}
-                    <div className={styles.favoriteBottom}><b className={styles.price}>{formatItemPrice(item)}</b><AddToCart itemId={item.id} name={item.name} /></div>
+                    <div className={styles.favoriteBottom}><b className={styles.price}>{formatItemPrice(item)}</b>{previewOnly ? <DemoCustomize item={item} section={sections.find(s=>s.items.some(i=>i.id===item.id))?.id ?? ""}/> : <AddToCart itemId={item.id} name={item.name} />}</div>
                   </div>
                 </article>
               ))}
@@ -108,7 +116,7 @@ export function MenuExplorer({ sections }: { sections: MenuSectionDoc[] }) {
               {section.id === "starters" && section.items.some((item) => item.id === "touchdown-wings") && (
                 <details className={styles.flavors}><summary>Touchdown wing flavors</summary><ul>{WING_FLAVORS.map((flavor) => <li key={flavor}>{flavor}</li>)}</ul></details>
               )}
-              <div className={styles.items}>{section.items.map((item) => <MenuItemRow item={item} key={item.id} />)}</div>
+              <div className={styles.items}>{section.items.map((item) => <MenuItemRow item={item} section={section.id} key={item.id} />)}</div>
             </section>
           ))}
         </div>

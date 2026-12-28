@@ -1,0 +1,4 @@
+# Interactive food ordering demonstration
+The preview menu has its own client-only cart, isolated from normal cart and checkout. It does not send orders, customer notes, payment, or contact data to a server. No POS connection. Cart resets on reload. Owner authorization is required before enabling real ordering.
+Printed menu photos supplied December 26: cheese base $12.95, 18 toppings $1 each, sandwich side and wrap upgrades $2, Swiss Burger mushrooms $1, Lava Overload small $7.95/large $11.95, soup grilled cheese $2. Preset pizza descriptions and BBQ chicken default updated from printed menu. Owner menu overrides remain authoritative; any other customization rules and price discrepancies need owner confirmation. Free-text requests are illustrative, not guaranteed. Totals exclude taxes, fees and unpriced requests.
+Test via local CI preview mode; production remains pinned until separate deployment approval.
