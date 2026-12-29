@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Barlow, Oswald, Permanent_Marker } from "next/font/google";
 import "./globals.css";
 import { PageBackdrop } from "@/components/PageBackdrop";
+import { PoolTableIntro } from "@/components/PoolTableIntro";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { MobileDock } from "@/components/MobileDock";
@@ -107,6 +108,7 @@ export default function RootLayout({
       <body>
         <SiteDataProvider value={siteData()}>
           <CartProvider>
+            <PoolTableIntro />
             <a className="skip" href="#main">
               Skip to main content
             </a>
