@@ -4,5 +4,8 @@
     "startCommand": "npm run start",
     "restartPolicyType": "ON_FAILURE",
     "restartPolicyMaxRetries": 10
+  },
+  "build": {
+    "buildCommand": "test \"$SEADRIFT_PREVIEW_ONLY\" = 1 && npm test && npm run lint && npm run build"
   }
 }
