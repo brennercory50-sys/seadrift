@@ -9,6 +9,33 @@ concurrency:
   group: seadrift-pixel-perfect-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  dependency-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Audit exact committed dependency graph
+        run: |
+          mkdir -p dependency-evidence
+          npm audit --audit-level=high --json > dependency-evidence/audit.json
+      - name: Prepare compatible lockfile remediation candidate (no force, no lifecycle scripts)
+        if: failure()
+        run: |
+          npm audit fix --package-lock-only --ignore-scripts --no-fund --audit-level=high || true
+          git diff -- package.json package-lock.json > dependency-evidence/compatible-fix.patch
+          npm audit --audit-level=high --json > dependency-evidence/candidate-audit.json || true
+          node -e 'for(const file of ["audit","candidate-audit"]){const a=require("./dependency-evidence/"+file+".json");console.log(file,JSON.stringify(a.metadata?.vulnerabilities));for(const [n,v] of Object.entries(a.vulnerabilities||{})){if(["high","critical"].includes(v.severity))console.log(JSON.stringify({name:n,severity:v.severity,via:v.via,fixAvailable:v.fixAvailable}));}}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dependency-audit-evidence
+          path: dependency-evidence/
+          retention-days: 14
   verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 35

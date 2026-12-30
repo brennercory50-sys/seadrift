@@ -35,6 +35,15 @@ with sync_playwright() as p:
                 response = page.goto(base + path, wait_until="domcontentloaded", timeout=30000)
                 item["http"] = response.status if response else None
                 item["noindex"] = "noindex" in (response.headers.get("x-robots-tag", "") if response else "")
+                if response:
+                    headers = response.headers
+                    item["securityHeaders"] = {
+                        "nosniff": headers.get("x-content-type-options") == "nosniff",
+                        "frameProtection": headers.get("x-frame-options") == "SAMEORIGIN",
+                        "referrerPolicy": headers.get("referrer-policy") == "strict-origin-when-cross-origin",
+                        "cspFrameAncestors": "frame-ancestors 'self'" in headers.get("content-security-policy", ""),
+                        "noPoweredBy": not headers.get("x-powered-by"),
+                    }
                 page.evaluate("document.fonts.ready")
                 item["checks"] = page.evaluate("""() => ({
                     width: innerWidth,
@@ -51,6 +60,7 @@ with sync_playwright() as p:
                     (out / (name + ".txt")).write_text(page.locator("body").inner_text(), encoding="utf-8")
                 c = item["checks"]
                 assert item["http"] == 200 and item["noindex"]
+                assert all(item["securityHeaders"].values()), "Security header regression"
                 assert c["documentWidth"] <= c["width"] + 1 and c["main"] and c["demoNotice"]
                 assert not c["blockedCommerceLinks"] and not c["introVisible"]
                 if path == "/contact":
@@ -64,6 +74,13 @@ with sync_playwright() as p:
                 page.close()
                 report.write_text(json.dumps({"scope": "Chromium emulation; not physical devices or complete accessibility certification", "records": records}, indent=2))
         context.close()
+    icon_context = browser.new_context()
+    for path in ["/apple-touch-icon.png", "/apple-touch-icon-precomposed.png"]:
+        response = icon_context.request.get(base + path)
+        assert response.status == 200, (path, response.status)
+        assert response.headers.get("content-type", "").startswith("image/png"), path
+        assert response.body().startswith(b"\x89PNG\r\n\x1a\n"), path
+    icon_context.close()
     browser.close()
 failures = [r for r in records if r["status"] != "passed" or r["errors"]]
 print(f"OMEGA preview: {len(records)} route/viewport records; {len(failures)} failures")

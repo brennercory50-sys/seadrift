@@ -9,8 +9,20 @@ const nextConfig: NextConfig = {
     // proxy.ts guards /admin, so uploads pass through it as well.
     proxyClientMaxBodySize: "40mb",
   },
+  poweredByHeader: false,
   async headers() {
-    return process.env.SEADRIFT_PREVIEW_ONLY === "1" ? [{source: "/:path*", headers: [{key: "X-Robots-Tag", value: "noindex, nofollow"}]}] : [];
+    return [{
+      source: "/:path*",
+      headers: [
+        { key: "X-Content-Type-Options", value: "nosniff" },
+        { key: "X-Frame-Options", value: "SAMEORIGIN" },
+        { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        { key: "Content-Security-Policy", value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'" },
+        ...(process.env.SEADRIFT_PREVIEW_ONLY === "1"
+          ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]
+          : []),
+      ],
+    }];
   },
   images: {
     // The free Cloudflare demo serves original assets without a paid image binding.
