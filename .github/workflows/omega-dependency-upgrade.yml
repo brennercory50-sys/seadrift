@@ -1,0 +1,47 @@
+name: Prepare pinned security upgrade
+on:
+  push:
+    branches: [audit/omega-v20-seadrift-2026-12-29]
+    paths: ['.github/workflows/omega-dependency-upgrade.yml']
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Resolve explicit patched packages without lifecycle scripts
+        run: |
+          npm install --package-lock-only --ignore-scripts --save-exact next@16.5.3 sharp@0.35.5
+          npm install --package-lock-only --ignore-scripts --save-dev --save-exact eslint-config-next@16.5.3
+          npm audit fix --package-lock-only --ignore-scripts --no-fund --audit-level=high || true
+      - name: Verify candidate audit and clean build
+        run: |
+          npm ci
+          npm audit --audit-level=high
+          npm test
+          npm run lint
+          npm run build
+      - name: Export verified dependency files for reviewed commit
+        run: |
+          for file in package.json package-lock.json; do
+            echo "OMEGA_FILE_SHA $file $(git hash-object "$file")"
+            base64 -w 2048 "$file" | sed "s/^/OMEGA_FILE_DATA $file /"
+            echo "OMEGA_FILE_END $file"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pinned-dependency-candidate
+          path: |
+            package.json
+            package-lock.json
+          retention-days: 7

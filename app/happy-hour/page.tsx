@@ -61,7 +61,7 @@ const FAQS: FaqItem[] = [
   },
   {
     q: "Are there food specials during the week?",
-    a: "Yes. Every Tuesday is Taco Tuesday, with tacos all day, and every Friday is Fish Friday: fish & chips for $13.95, fried, grilled or blackened.",
+    a: "Yes. Every Tuesday is Taco Tuesday, with tacos all day, and every Friday is Fish Friday. Ask the bar about the current special and price.",
   },
   {
     q: "Where is Seadrift?",
@@ -84,8 +84,8 @@ const SPECIALS = [
   {
     when: "Every Friday",
     title: "Fish Friday",
-    text: "Fish & chips for $13.95 every Friday: fried, grilled or blackened.",
-    tags: ["$13.95"],
+    text: "Fish Friday is a weekly tradition. Ask the bar about the current special and price.",
+    tags: ["Call for details"],
   },
   {
     when: "Every Sunday · open to close",

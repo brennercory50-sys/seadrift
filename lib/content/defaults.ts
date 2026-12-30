@@ -76,7 +76,7 @@ export const DEFAULT_WEEK: DayPlan[] = [
   },
   {
     day: 5,
-    allDay: { title: "Fish Friday $13.95", detail: "Fried, grilled or blackened", lane: "kitchen" },
+    allDay: { title: "Fish Friday", detail: "Ask the bar about this week’s special", lane: "kitchen" },
     night: { title: "Live entertainment", detail: "Dance floor", timesTba: true },
   },
   {
