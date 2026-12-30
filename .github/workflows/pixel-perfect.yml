@@ -22,8 +22,12 @@ jobs:
       - name: Audit exact committed dependency graph
         run: |
           mkdir -p dependency-evidence
-          npm audit --audit-level=low --json > dependency-evidence/audit.json
-          npm audit --omit=dev --audit-level=low --json > dependency-evidence/production-audit.json
+          full=0; prod=0
+          npm audit --audit-level=low --json > dependency-evidence/audit.json || full=$?
+          npm audit --omit=dev --audit-level=low --json > dependency-evidence/production-audit.json || prod=$?
+          printf 'Full audit exit: %s; production audit exit: %s\n' "$full" "$prod"
+          node -e 'for(const file of ["audit","production-audit"]){const a=require("./dependency-evidence/"+file+".json");console.log(file,JSON.stringify(a.metadata?.vulnerabilities));if(a.metadata?.vulnerabilities?.total!==0)process.exitCode=1;}'
+          test "$full" = 0 && test "$prod" = 0
       - name: Prepare compatible lockfile remediation candidate (no force, no lifecycle scripts)
         if: failure()
         run: |
@@ -38,6 +42,11 @@ jobs:
           path: dependency-evidence/
           retention-days: 14
   verify:
+    name: verify (${{ matrix.pass }})
+    strategy:
+      fail-fast: false
+      matrix:
+        pass: ${{ fromJSON(github.ref == 'refs/heads/audit/omega-v20-seadrift-2026-12-29' && '["A-engineering","B-clean-room","C-release-candidate"]' || '["A-engineering"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
@@ -47,10 +56,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: npm
-      - run: node --version && npm --version
-      - run: npm ci
-      - run: npm ls --all
+      - name: Clean-room dependency and integrity verification
+        run: |
+          mkdir -p omega-dependency-pass
+          node --version | tee omega-dependency-pass/node-version.txt
+          npm --version | tee omega-dependency-pass/npm-version.txt
+          git rev-parse HEAD | tee omega-dependency-pass/commit.txt
+          npm ci
+          npm ls --all --json > omega-dependency-pass/tree.json
+          npm outdated --json > omega-dependency-pass/outdated.json || test "$?" = 1
+          git diff --exit-code -- package.json package-lock.json
       - run: npm test
       - run: npm run lint
       - run: npm run build
@@ -90,10 +105,22 @@ jobs:
           done
           python scripts/railway-preview-smoke.py http://127.0.0.1:3001
           python scripts/omega-preview-matrix.py http://127.0.0.1:3001 pixel-evidence/omega
+      - name: Re-audit installed candidate and runtime-only dependencies
+        if: always()
+        run: |
+          mkdir -p omega-dependency-pass
+          full=0; prod=0
+          npm audit --audit-level=low --json > omega-dependency-pass/audit.json || full=$?
+          npm audit --omit=dev --audit-level=low --json > omega-dependency-pass/production-audit.json || prod=$?
+          printf 'Full audit exit: %s; production audit exit: %s\n' "$full" "$prod"
+          node -e 'for(const file of ["audit","production-audit"]){const a=require("./omega-dependency-pass/"+file+".json");console.log(file,JSON.stringify(a.metadata?.vulnerabilities));if(a.metadata?.vulnerabilities?.total!==0)process.exitCode=1;}'
+          test "$full" = 0 && test "$prod" = 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: pixel-perfect-evidence
-          path: pixel-evidence/
+          name: pixel-perfect-evidence-${{ matrix.pass }}
+          path: |
+            pixel-evidence/
+            omega-dependency-pass/
           if-no-files-found: warn
           retention-days: 14

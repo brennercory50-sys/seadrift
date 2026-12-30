@@ -26,13 +26,17 @@ export async function hashPassword(password: string): Promise<string> {
 }
 
 export async function verifyPassword(password: string, stored: string): Promise<boolean> {
-  const [scheme, n, r, p, salt, hash] = stored.split("$");
-  if (scheme !== "scrypt" || !salt || !hash) return false;
+  const parts = stored.split("$");
+  const [scheme, n, r, p, salt, hash] = parts;
+  if (parts.length !== 6 || scheme !== "scrypt" || n !== String(N) || r !== String(R) || p !== String(P)) return false;
+  if (!salt || !hash || !/^[A-Za-z0-9_-]{22}$/.test(salt) || !/^[A-Za-z0-9_-]{86}$/.test(hash)) return false;
+  const saltBytes = Buffer.from(salt, "base64url");
   const expected = Buffer.from(hash, "base64url");
-  const actual = await scrypt(password, Buffer.from(salt, "base64url"), expected.length, {
-    N: Number(n),
-    r: Number(r),
-    p: Number(p),
+  if (saltBytes.length !== 16 || expected.length !== KEYLEN || saltBytes.toString("base64url") !== salt || expected.toString("base64url") !== hash) return false;
+  const actual = await scrypt(password, saltBytes, KEYLEN, {
+    N,
+    r: R,
+    p: P,
     maxmem: 64 * 1024 * 1024,
   });
   return actual.length === expected.length && timingSafeEqual(actual, expected);
@@ -59,14 +63,15 @@ export function createToken(claims: SessionClaims, secret: string): string {
 /** The claims if the token is genuine and unexpired, otherwise null. */
 export function readToken(token: string | undefined, secret: string, now = Date.now()): SessionClaims | null {
   if (!token) return null;
-  const [body, signature] = token.split(".");
-  if (!body || !signature) return null;
+  const parts = token.split(".");
+  const [body, signature] = parts;
+  if (parts.length !== 2 || !body || !signature) return null;
   const expected = Buffer.from(sign(body, secret));
   const actual = Buffer.from(signature);
   if (expected.length !== actual.length || !timingSafeEqual(expected, actual)) return null;
   try {
     const claims = JSON.parse(Buffer.from(body, "base64url").toString("utf8")) as SessionClaims;
-    if (typeof claims.u !== "string" || typeof claims.v !== "number" || typeof claims.e !== "number") return null;
+    if (typeof claims.u !== "string" || !claims.u || !Number.isSafeInteger(claims.v) || claims.v < 1 || !Number.isSafeInteger(claims.e)) return null;
     return claims.e * 1000 > now ? claims : null;
   } catch {
     return null;

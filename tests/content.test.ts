@@ -101,3 +101,21 @@ test("menu filtering matches tokens and respects owner availability and hidden i
   assert.equal(filterMenuSections(sections,{query:"burger",popularOnly:true})[0].items.length,1);
   assert.equal(filterMenuSections(sections,{query:"secret"}).length,0);
 });
+
+test("corrupt password records fail closed without throwing", async () => {
+  const stored = await hashPassword("Fixture-password-9");
+  const parts = stored.split("$");
+  assert.equal(await verifyPassword("anything", [...parts.slice(0, 5), "!"].join("$")), false);
+  assert.equal(await verifyPassword("anything", stored + "$extra"), false);
+  assert.equal(await verifyPassword("anything", stored.replace("scrypt$16384$", "scrypt$2$")), false);
+  assert.equal(await verifyPassword("Fixture-password-9", stored), true);
+});
+
+test("signed malformed session claims and extra segments are rejected", () => {
+  const secret = "test-secret-test-secret-test-secret";
+  const e = Math.floor(Date.now() / 1000) + 60;
+  assert.equal(readToken(createToken({ u: "", v: 1, e }, secret), secret), null);
+  assert.equal(readToken(createToken({ u: "test", v: 1.5, e }, secret), secret), null);
+  assert.equal(readToken(createToken({ u: "test", v: 1, e: e + 0.5 }, secret), secret), null);
+  assert.equal(readToken(createToken({ u: "test", v: 1, e }, secret) + ".extra", secret), null);
+});

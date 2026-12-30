@@ -38,6 +38,7 @@ let bootstrapped = false;
  * owner's password to ADMIN_PASSWORD (the way back in if it's lost).
  */
 export async function ensureOwner(): Promise<boolean> {
+  if (process.env.SEADRIFT_PREVIEW_ONLY === "1") return false;
   const email = process.env.ADMIN_EMAIL ? normalizeEmail(process.env.ADMIN_EMAIL) : "";
   const password = process.env.ADMIN_PASSWORD ?? "";
   const existing = users();
@@ -82,6 +83,7 @@ async function clientIp(): Promise<string> {
 export type LoginResult = { ok: true } | { ok: false; error: string };
 
 export async function login(emailInput: string, password: string): Promise<LoginResult> {
+  if (process.env.SEADRIFT_PREVIEW_ONLY === "1") return { ok: false, error: "Owner administration is disabled in the public demonstration." };
   await ensureOwner();
   const email = normalizeEmail(emailInput);
   const ip = await clientIp();
@@ -121,6 +123,7 @@ export async function logout(): Promise<void> {
 
 /** The signed-in user, or null. Checks the token and that the user still exists. */
 export async function currentUser(): Promise<SessionUser | null> {
+  if (process.env.SEADRIFT_PREVIEW_ONLY === "1") return null;
   const jar = await cookies();
   const claims = readToken(jar.get(SESSION_COOKIE)?.value, sessionSecret());
   if (!claims) return null;

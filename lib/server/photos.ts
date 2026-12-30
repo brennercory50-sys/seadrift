@@ -19,9 +19,9 @@ export async function storePhoto(file: File): Promise<{ id: string; url: string;
   const input = Buffer.from(await file.arrayBuffer());
   let image: ReturnType<typeof sharp>;
   try {
-    image = sharp(input, { failOn: "error" }).rotate();
+    image = sharp(input, { failOn: "error", limitInputPixels: 64_000_000 }).rotate();
     const meta = await image.metadata();
-    if (!meta.width || !meta.height) throw new Error();
+    if (!meta.width || !meta.height || !["jpeg", "png", "webp"].includes(meta.format ?? "")) throw new Error();
   } catch {
     throw new PhotoError("That file isn't a photo we can read. Use a JPG, PNG or WebP photo.");
   }

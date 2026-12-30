@@ -31,8 +31,28 @@ with sync_playwright() as p:
         page.get_by_role("button",name="Reset search").click()
         expect(search).to_have_value("")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
-        results.append({"viewport":viewport,"status":"passed","checks":["protected route","local fixture sign-in","quick actions","menu search","no horizontal overflow"]})
+        checks = ["protected route","local fixture sign-in","quick actions","menu search","no horizontal overflow"]
+        if viewport["width"] == 1440:
+            page.goto(base+"/admin/photos")
+            expect(page.get_by_role("heading",name="Photos",exact=True)).to_be_visible()
+            upload = page.locator('input[type="file"][name="photos"]')
+            upload.set_input_files("public/photos/tacos.jpg")
+            page.get_by_role("button",name="Upload",exact=True).click()
+            expect(page.get_by_text("1 photo uploaded.",exact=True)).to_be_visible(timeout=15000)
+            img = page.locator('img[src^="/media/"]').first
+            expect(img).to_be_visible()
+            response = page.request.get(base+img.get_attribute("src"))
+            assert response.status == 200
+            assert response.headers.get("content-type","").startswith("image/webp")
+            assert response.body()[8:12] == b"WEBP"
+            count = page.locator('img[src^="/media/"]').count()
+            upload.set_input_files({"name":"invalid.jpg","mimeType":"image/jpeg","buffer":b"not a photo"})
+            page.get_by_role("button",name="Upload",exact=True).click()
+            expect(page.get_by_text("That file isn't a photo we can read.",exact=False)).to_be_visible(timeout=15000)
+            assert page.locator('img[src^="/media/"]').count() == count
+            checks += ["actual owner photo upload", "native WebP media response", "invalid photo rejected"]
+        results.append({"viewport":viewport,"status":"passed","checks":checks})
         ctx.close()
     browser.close()
 Path(output,"owner-dashboard-checks.json").write_text(json.dumps(results,indent=2))
-print("2 owner dashboard viewport checks passed (isolated fixture only).")
+print("2 owner dashboard viewport checks passed (isolated fixture only), including authenticated photo upload and invalid-file rejection.")
