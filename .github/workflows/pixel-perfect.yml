@@ -22,7 +22,8 @@ jobs:
       - name: Audit exact committed dependency graph
         run: |
           mkdir -p dependency-evidence
-          npm audit --audit-level=high --json > dependency-evidence/audit.json
+          npm audit --audit-level=low --json > dependency-evidence/audit.json
+          npm audit --omit=dev --audit-level=low --json > dependency-evidence/production-audit.json
       - name: Prepare compatible lockfile remediation candidate (no force, no lifecycle scripts)
         if: failure()
         run: |
@@ -47,10 +48,13 @@ jobs:
         with:
           node-version: "22"
           cache: npm
+      - run: node --version && npm --version
       - run: npm ci
+      - run: npm ls --all
       - run: npm test
       - run: npm run lint
       - run: npm run build
+      - run: npx --no-install tsc --noEmit
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

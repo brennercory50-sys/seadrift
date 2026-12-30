@@ -23,14 +23,28 @@ jobs:
           npm install --package-lock-only --ignore-scripts --save-exact next@16.5.3 sharp@0.35.5
           npm install --package-lock-only --ignore-scripts --save-dev --save-exact eslint-config-next@16.5.3
           npm audit fix --package-lock-only --ignore-scripts --no-fund --audit-level=high || true
+      - name: Record registry versions and resolution
+        run: |
+          node --version
+          npm --version
+          npm view next@16.5.3 version engines peerDependencies --json
+          npm view sharp@0.35.5 version engines --json
+          npm view eslint-config-next@16.5.3 version peerDependencies --json
       - name: Verify candidate audit and clean build
         run: |
           npm ci
-          npm audit --audit-level=high
+          mkdir -p omega-candidate-evidence
+          npm ls --all --json > omega-candidate-evidence/tree.json
+          npm audit --audit-level=low --json > omega-candidate-evidence/audit.json
+          npm audit --omit=dev --audit-level=low --json > omega-candidate-evidence/production-audit.json
+          npm outdated --json > omega-candidate-evidence/outdated.json || test "$?" = 1
+          node --input-type=module -e 'import sharp from "sharp"; import assert from "node:assert/strict"; const src=await sharp({create:{width:2400,height:1200,channels:3,background:"#008080"}}).jpeg().toBuffer(); const {data,info}=await sharp(src,{failOn:"error"}).rotate().resize({width:2000,height:2000,fit:"inside",withoutEnlargement:true}).webp({quality:80}).toBuffer({resolveWithObject:true}); assert.equal(info.width,2000); assert.equal(info.height,1000); assert.equal((await sharp(data).metadata()).format,"webp"); console.log("Native Sharp JPEG to WebP regression passed",sharp.versions);'
           npm test
           npm run lint
           npm run build
-      - name: Export verified dependency files for reviewed commit
+          npx --no-install tsc --noEmit
+      - name: Export exact generated dependency files for reviewed commit
+        if: always()
         run: |
           for file in package.json package-lock.json; do
             echo "OMEGA_FILE_SHA $file $(git hash-object "$file")"
@@ -44,4 +58,5 @@ jobs:
           path: |
             package.json
             package-lock.json
+            omega-candidate-evidence/
           retention-days: 7

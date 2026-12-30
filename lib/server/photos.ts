@@ -17,7 +17,7 @@ const MAX_BYTES = 15 * 1024 * 1024;
 export async function storePhoto(file: File): Promise<{ id: string; url: string; width: number; height: number }> {
   if (file.size > MAX_BYTES) throw new Error("too-big");
   const input = Buffer.from(await file.arrayBuffer());
-  let image: sharp.Sharp;
+  let image: ReturnType<typeof sharp>;
   try {
     image = sharp(input, { failOn: "error" }).rotate();
     const meta = await image.metadata();
