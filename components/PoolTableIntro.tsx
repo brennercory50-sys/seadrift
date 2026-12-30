@@ -3,11 +3,12 @@
 import { useEffect, useRef } from "react";
 import styles from "./PoolTableIntro.module.css";
 
-const SESSION_KEY = "seadrift-pool-intro-v1";
+const SESSION_KEY = "seadrift-pool-intro-v2";
 
 /** Decorative first-entry intro, never a gate for content or QR menu visits. */
 export function PoolTableIntro() {
   const ref = useRef<HTMLDivElement>(null);
+  const started = useRef(false);
   useEffect(() => {
     const element = ref.current;
     if (!element || window.location.pathname !== "/" ||
@@ -15,15 +16,16 @@ export function PoolTableIntro() {
         window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
         performance.now() > 2200) return;
     try {
-      if (sessionStorage.getItem(SESSION_KEY)) return;
+      if (sessionStorage.getItem(SESSION_KEY) && !started.current) return;
       sessionStorage.setItem(SESSION_KEY, "1");
     } catch {
       // Fail open when storage is unavailable.
       return;
     }
     const dismiss = () => { delete element.dataset.active; };
+    started.current = true;
     element.dataset.active = "true";
-    const timer = window.setTimeout(dismiss, 1800);
+    const timer = window.setTimeout(dismiss, 2050);
     window.addEventListener("pointerdown", dismiss, { once: true, passive: true });
     window.addEventListener("keydown", dismiss, { once: true });
     document.addEventListener("visibilitychange", dismiss);
@@ -41,11 +43,14 @@ export function PoolTableIntro() {
   return (
     <div ref={ref} className={styles.intro} aria-hidden="true">
       <div className={styles.ambient} />
+      <div className={styles.vignette} />
       <div className={styles.scene}>
+        <div className={styles.tableShadow} />
         <div className={styles.table}>
           <div className={styles.apron} />
           <div className={styles.rail}>
             <div className={styles.felt}>
+              <span className={styles.logoGlow} />
               <span className={styles.logo} />
               <span className={styles.cueBall} />
               <span className={styles.eightBall}>8</span>
@@ -59,11 +64,12 @@ export function PoolTableIntro() {
         </div>
       </div>
       <div className={styles.caption}>
-        <span>O R M O N D &nbsp; B E A C H</span>
+        <span>ORMOND BEACH</span>
         <strong>GAME ON.</strong>
         <span>SEADRIFT SPORTS BAR &amp; GRILL</span>
       </div>
       <div className={styles.sweep} />
+      <div className={styles.lightSweep} />
     </div>
   );
 }
