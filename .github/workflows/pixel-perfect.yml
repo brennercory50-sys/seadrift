@@ -1,17 +1,17 @@
 name: Pixel Perfect verification
 on:
   push:
-    branches: [redesign/pixel-perfect]
+    branches: [redesign/pixel-perfect, audit/omega-v20-seadrift-2026-12-29]
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: seadrift-pixel-perfect
+  group: seadrift-pixel-perfect-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 35
     env:
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
@@ -58,6 +58,7 @@ jobs:
             sleep 2
           done
           python scripts/railway-preview-smoke.py http://127.0.0.1:3001
+          python scripts/omega-preview-matrix.py http://127.0.0.1:3001 pixel-evidence/omega
       - uses: actions/upload-artifact@v4
         if: always()
         with:
