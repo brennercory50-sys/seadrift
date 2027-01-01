@@ -215,6 +215,12 @@ img {
   position: relative;
 }
 
+/* Sit exactly under the utility bar whatever its height (it grew when the
+   phone link got a bigger tap area), instead of a hard-coded 41px. */
+.site-top.is-home > .site-header.is-transparent:not(.is-stuck) {
+  top: 100%;
+}
+
 .site-header.is-transparent {
   position: absolute;
   top: 41px;
