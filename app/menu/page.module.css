@@ -166,3 +166,5 @@
 .msecHead>svg{grid-column:2;grid-row:2;width:36px;height:36px;color:#73f8ff;filter:drop-shadow(0 0 6px #00dce755)}
 @media(min-width:1050px){.phead{min-height:clamp(320px,30vw,420px)}.heroCopy{padding-block:45px 55px}.fullMenu .msec{border-radius:12px}.itemCopy h3{letter-spacing:.015em}.msecHead h2{max-width:none;overflow-wrap:anywhere}}
 @media(max-width:760px){.favorites::before,.specials,.cta{background:linear-gradient(155deg,#092d37,#04131b 75%)}.favoriteArt{background:radial-gradient(ellipse at 75% 0,#18afbc55,transparent 65%),linear-gradient(135deg,#092f3a,#02090d)}.msecHead>svg{width:29px;height:29px}.msecHead h2{max-width:100%;overflow-wrap:anywhere}.heroCopy h1{font-size:clamp(3rem,12.5vw,5rem)}}
+/* Tap target: the "Full menu" jump link was 15-20px tall on phones. */
+.sectionHeading a{display:inline-flex;align-items:center;min-height:32px}

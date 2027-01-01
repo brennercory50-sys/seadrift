@@ -12,7 +12,15 @@ const nextConfig: NextConfig = {
     ] }];
   },
   async redirects() {
-    return [{ source: "/careers-demo.html", destination: "/contact", permanent: false }];
+    return [
+      { source: "/careers-demo.html", destination: "/contact", permanent: false },
+      // Old WordPress addresses (from its sitemap, Jan 2027) so existing
+      // Google results and shared links land on the new menu, not a 404.
+      { source: "/food-menu/:slug*", destination: "/menu", permanent: true },
+      { source: "/food-menu-category/:slug*", destination: "/menu", permanent: true },
+      { source: "/cart", destination: "/menu", permanent: true },
+      { source: "/checkout", destination: "/menu", permanent: true },
+    ];
   },
   // Photo uploads from the owner dashboard (phone photos run 5–10 MB).
   experimental: {

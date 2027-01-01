@@ -204,6 +204,17 @@ img {
   z-index: 120;
 }
 
+/* Anchor for the homepage's overlaid header: it sits below the utility bar
+   no matter what notices or announcements are stacked above. */
+.site-top {
+  display: contents; /* inner pages: no box, so the sticky header still sticks */
+}
+
+.site-top.is-home {
+  display: block;
+  position: relative;
+}
+
 .site-header.is-transparent {
   position: absolute;
   top: 41px;
@@ -725,3 +736,6 @@ main [id]{scroll-margin-top:24px;scroll-margin-bottom:90px}.dock a[aria-current=
 /* Let narrow grid children shrink without clipping useful content. */
 .site-header .wrap > *, .dock > * { min-width: 0; }
 @media (max-width: 560px) { .dock .btn { min-width: 0; overflow-wrap: anywhere; } }
+
+/* Tap targets: phone and email links clear the 24px minimum (WCAG 2.2) with room to spare. */
+.util a.tel,.fcontact a{min-height:32px}.fcontact a{display:flex;align-items:center}

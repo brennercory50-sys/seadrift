@@ -58,7 +58,7 @@ export function SiteHeader() {
   }, [isHome]);
 
   return (
-    <>
+    <div className={isHome ? "site-top is-home" : "site-top"}>
       <div className="util">
         <div className="wrap">
           <span className="pin">
@@ -167,6 +167,6 @@ export function SiteHeader() {
           </div>
         </div>
       </header>
-    </>
+    </div>
   );
 }

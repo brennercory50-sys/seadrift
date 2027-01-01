@@ -305,3 +305,5 @@
 
 /* Explicit fill prevents the parent chrome gradient from hiding the subtitle. */
 .phead .script{-webkit-text-fill-color:#42ebed;color:#42ebed;background:none;text-shadow:0 2px 0 #07555c,0 4px 10px #000;filter:none;line-height:1.2}.phead::after{background:linear-gradient(90deg,#020a0eea,#020a0e9e 47%,#020a0e50),linear-gradient(0deg,#020a0ed9,transparent 65%)}.servedbar{background:#08242d;color:#c9f9fb;border-block:1px solid #4fe6eb}.servedbar b{color:#69fbff}
+/* Tap target: the "available now" checkbox was 13px. */
+.available input{width:22px;height:22px}
