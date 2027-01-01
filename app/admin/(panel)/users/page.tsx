@@ -62,7 +62,7 @@ export default async function UsersPage() {
           <div className={styles.grid2}>
             <label className={styles.field}>
               <span>Password</span>
-              <input name="password" type="text" required minLength={10} autoComplete="new-password" />
+              <input name="password" type="password" required minLength={10} autoComplete="new-password" />
               <small>At least 10 characters with a letter and a number. They can change it later.</small>
             </label>
             <label className={styles.field}>

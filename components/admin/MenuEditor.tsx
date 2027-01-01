@@ -42,18 +42,18 @@ function ItemRow({ item, kind, first, last }: { item: MenuItemDoc; kind: Kind; f
           )}
         </span>
       </span>
-      <span className={styles.row}>
+      <div className={styles.menuRowActions}>
         <QuickAction
           action={toggleSoldOut}
           fields={{ id: item.id, kind }}
           label={item.soldOut ? "Back on" : "Sold out"}
           on={item.soldOut}
         />
-        <details className={styles.item} style={{ border: 0 }}>
+        <details className={`${styles.item} ${styles.menuItemEdit}`} style={{ border: 0 }}>
           <summary style={{ padding: "6px 0" }}>
             <span className={styles.sr}>{item.name}</span>
           </summary>
-          <div className={styles.itemBody} style={{ padding: "12px 0 0", minWidth: "min(560px, 80vw)" }}>
+          <div className={styles.itemBody} style={{ padding: "12px 0 0" }}>
             <ActionForm action={saveMenuItem} submit="Save item">
               <input type="hidden" name="id" value={item.id} />
               <input type="hidden" name="kind" value={kind} />
@@ -113,7 +113,7 @@ function ItemRow({ item, kind, first, last }: { item: MenuItemDoc; kind: Kind; f
             </div>
           </div>
         </details>
-      </span>
+      </div>
     </li>
   );
 }

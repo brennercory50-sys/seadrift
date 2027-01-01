@@ -17,6 +17,8 @@
 }
 
 .board {
+  min-width: 0;
+  max-width: 100%;
   --browns: #ff3c00;
 }
 
@@ -285,62 +287,25 @@
   }
 }
 
-/* On a desktop every card on the first look fits; "Show all" is for phones. */
-@media (min-width: 681px) {
-  /* Matches FIRST_LOOK in GamesBoard.tsx. */
-  .grid[data-collapsed] > li:nth-child(n + 10) {
-    display: none;
-  }
-}
-
+/* Mobile: keep cards within the page grid; no inaccessible nested swipe region. */
 @media (max-width: 680px) {
-  /* Phones: one swipeable row of games instead of a long column. */
-  .grid {
-    display: flex;
-    gap: 12px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    margin-inline: -16px;
-    padding: 4px 16px 12px;
-    scrollbar-width: none;
-  }
-  .grid::-webkit-scrollbar {
-    display: none;
-  }
-  .grid > li {
-    flex: 0 0 82%;
-    scroll-snap-align: start;
-  }
-  .more {
-    display: none;
-  }
-  .swipeHint {
-    display: block;
-  }
-
-  .summary b {
-    flex-basis: 100%;
-  }
-
-  .name {
-    font-size: 22px;
-  }
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .card { min-width: 0; padding: 14px 12px; }
+  .cardTop { flex-wrap: wrap; gap: 6px 10px; }
+  .cardTop > *, .cardFoot > * { min-width: 0; overflow-wrap: anywhere; }
+  .status { text-align: left; }
+  .summary b { flex-basis: 100%; }
+  .name { font-size: 22px; white-space: normal; overflow-wrap: anywhere; }
+  .more { width: 100%; max-width: 100%; white-space: normal; padding: 10px 14px; line-height: 1.25; }
+  .scheduleRows li { grid-template-columns: minmax(0,1fr) minmax(0,2fr); }
+  .scheduleRows li > small { grid-column: 2; overflow-wrap: anywhere; }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .dot {
     animation: none;
   }
 }
 
-.swipeHint {
-  display: none;
-  margin-top: 4px;
-  font-size: 13px;
-  color: var(--muted);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
 
 /* Pixel Perfect: approved illuminated live-sports panels. */
 .card{border:1px solid #246b77;border-radius:14px;background:linear-gradient(160deg,#15323c,#061117 62%);box-shadow:inset 0 1px 0 #65b7c84d,0 8px 20px #0005}.card[data-state="live"]{border-color:#36eef5;box-shadow:0 0 18px #00dfe645,inset 0 1px 0 #bbffff88}.chip{border-radius:9px;min-height:44px;background:#081920}.chip[aria-pressed="true"]{background:linear-gradient(180deg,#c6ffff,#14dce8 42%,#057c9c);border:1px solid #afffff;box-shadow:0 0 14px #00cdd87d;color:#001b22}.chip[aria-pressed="true"] span{color:inherit}

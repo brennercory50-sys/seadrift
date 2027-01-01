@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CartButton } from "./CartButton";
 import { useSiteData } from "./SiteData";
+import { CartButton } from "./CartButton";
 import logo from "@/public/brand/seadrift-logo-on-dark.png";
 
 /* Six primary destinations match the reference; all existing routes remain in the drawer. */
@@ -17,7 +17,6 @@ const NAV_LINKS = [
   { href: "/game-day", label: "Sports" },
   { href: "/specials", label: "Specials" },
   { href: "/events", label: "Entertainment" },
-  { href: "/shop", label: "Merch" },
   { href: "/about", label: "About" },
   { href: "/gallery", label: "Photos" },
   { href: "/contact", label: "Contact" },

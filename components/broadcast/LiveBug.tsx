@@ -13,6 +13,7 @@ export function LiveBug() {
   const closedToday = now ? closureFor(now.date, cfg)?.closed : false;
   const status =
     state === "idle" ? "Open daily" : state === "open" ? "Open now" : closedToday ? "Closed today" : "Closed";
+  const kitchen = now && isOpen(now, cfg) ? now.minute < cfg.kitchenCloses ? "Full menu" : "Late-night fried food" : null;
   const short = (label: string) => label.replace(/M$/, "").replace(/:00/, "");
 
   return (
@@ -29,7 +30,7 @@ export function LiveBug() {
           Hours {cfg.labels.opens} to {cfg.labels.closes}
         </span>
       </span>
-      <span className={styles.bugClock}>{now ? now.clock : "Ormond Beach"}</span>
+      <span className={styles.bugClock}>{kitchen ?? (now ? now.clock : "Ormond Beach")}</span>
     </div>
   );
 }

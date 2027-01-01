@@ -2626,3 +2626,13 @@
 /* Single responsive poster beneath the opt-in video; no duplicate full-size CSS/video posters. */
 .heroPoster{object-fit:cover;object-position:center;z-index:0}.heroVideo{position:relative;z-index:0}
 @media(max-width:760px){.homeFinal .hero .copy,.heroTop,.heroBody{min-width:0;max-width:93vw}.heroTop .bug{max-width:100%;min-width:0}.bug>span{min-width:0;white-space:normal}.bug .bugClock{min-width:0;padding-right:12px}.stats ul{grid-template-columns:repeat(2,minmax(0,1fr))}.stats li{min-width:0;overflow-wrap:anywhere}.stats b{font-size:clamp(21px,6vw,34px)}.head{min-width:0;flex-wrap:wrap}.head>*{min-width:0;max-width:100%}.homeFinal .heroLocation{width:fit-content;max-width:100%}.party{background:linear-gradient(160deg,#07313a,#020b0f)}}
+/* 320px regression: long CTA labels wrap instead of expanding the page. */
+@media(max-width:760px){
+ .btn{min-width:0;max-width:100%;height:auto;min-height:44px;white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.25;padding:10px 16px;letter-spacing:.065em}
+ .btn::after{flex:none;line-height:1}
+ .ctas>*{min-width:0;max-width:100%}
+ .heroTop{min-width:0;gap:8px}
+ .bug{height:auto;max-width:100%;min-width:0;flex-wrap:wrap}
+ .bug>span{min-height:38px;min-width:0;max-width:100%;white-space:normal;line-height:1.15;overflow-wrap:anywhere;padding:7px 9px;font-size:13px}
+ .bug .bugClock{min-width:0;padding-right:16px;flex:1 1 auto;clip-path:none}
+}

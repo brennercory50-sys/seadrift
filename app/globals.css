@@ -509,7 +509,7 @@ footer {
   }
 }
 
-footer h4 {
+footer h2 {
   font-size: 0.82rem;
   letter-spacing: 0.1em;
   margin-bottom: 1rem;
@@ -722,3 +722,6 @@ main [id]{scroll-margin-top:24px;scroll-margin-bottom:90px}.dock a[aria-current=
 
 /* More prominent authentic brand and illuminated navigation, without a logo replacement. */
 @media(min-width:1081px){.site-header:not(.is-transparent)>.wrap>.logo .logo-img{height:108px;max-width:340px;object-fit:contain}.site-header:not(.is-transparent)>.wrap>nav.main{margin-top:9px;padding-block:12px}.site-header nav.main a[aria-current=page]{position:relative}.site-header nav.main a[aria-current=page]::after{box-shadow:0 0 7px #00e6ed,0 0 16px #00e6ed88}}
+/* Let narrow grid children shrink without clipping useful content. */
+.site-header .wrap > *, .dock > * { min-width: 0; }
+@media (max-width: 560px) { .dock .btn { min-width: 0; overflow-wrap: anywhere; } }

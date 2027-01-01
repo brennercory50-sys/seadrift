@@ -205,6 +205,7 @@ export type Message = {
   eventType?: string;
   createdAt: string;
   status: "new" | "read" | "archived";
+  notification?: { status: "pending" | "accepted" | "failed"; attempts: number; updatedAt: string };
 };
 
 export type Role = "owner" | "staff";

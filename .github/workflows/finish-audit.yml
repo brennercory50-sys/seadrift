@@ -1,0 +1,112 @@
+name: SeaDrift nine-phase audit
+on:
+  push:
+    branches: [audit/finish-seadrift-2026-12-25]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: seadrift-finish-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      SEADRIFT_PREVIEW_ONLY: "1"
+      SCOREBOARD_FEED_URL: http://127.0.0.1:3001
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Verify resolved dependency snapshot
+        run: |
+          node -e 'const fs=require("node:fs"),crypto=require("node:crypto");const hash=crypto.createHash("sha256").update(JSON.stringify(JSON.parse(fs.readFileSync("package-lock.json","utf8")))).digest("hex");if(hash!=="0ddbcb4ac880d600b2f9526cb3b7b455799ab9306f813fa2d181620505d10d0a")throw Error("Unexpected lockfile digest: "+hash)'
+      - run: npm ci
+      - name: Inspect installed Next.js documentation
+        run: |
+          find node_modules/next/dist/docs -iname '*route-handlers*' -o -iname '*headers*' -o -iname '*dynamic*' | head -20
+      - run: npm test
+      - run: npm run lint
+      - run: npm run build
+      - name: Dependency audit (production)
+        run: |
+          mkdir -p audit-evidence
+          result=0
+          npm audit --omit=dev --audit-level=high --json > audit-evidence/npm-audit.json || result=$?
+          node -e 'const a=require("./audit-evidence/npm-audit.json"); console.log(JSON.stringify({metadata:a.metadata,vulnerabilities:a.vulnerabilities},null,2))'
+          exit "$result"
+        continue-on-error: true
+      - name: Full dependency audit (including development)
+        run: npm audit --audit-level=high
+        continue-on-error: true
+      - name: Install isolated QA utilities
+        run: npm install --no-save --package-lock=false axe-core@4.10.3
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install playwright==1.51.0 Pillow==11.3.0
+      - run: python -m playwright install --with-deps chromium firefox webkit
+      - name: Full browser and accessibility audit (local only)
+        run: |
+          set -euo pipefail
+          export DATA_DIR="$(mktemp -d)"
+          echo '{"closures":[{"id":"test","date":"2027-01-17","label":"TEST holiday closure","closed":true}]}' > "$DATA_DIR/hours.json"
+          node scripts/audit-scoreboard-fixture.mjs >/tmp/fixture.log 2>&1 &
+          fixture=$!
+          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3000 >/tmp/seadrift.log 2>&1 &
+          server=$!
+          trap 'kill "$server" "$fixture" 2>/dev/null || true; rm -rf "$DATA_DIR"' EXIT
+          for i in $(seq 1 40); do curl -fsS http://127.0.0.1:3000/ >/dev/null && break; sleep 1; done
+          python scripts/finish-audit-browser.py audit-evidence
+      - name: Isolated dashboard login smoke
+        if: always()
+        run: |
+          set -euo pipefail
+          export DATA_DIR="$(mktemp -d)" ADMIN_EMAIL="owner-demo@example.invalid" ADMIN_PASSWORD="$(openssl rand -hex 24)9a" SESSION_SECRET="$(openssl rand -hex 32)" RESEND_API_KEY="" NOTIFY_EMAIL="" SEADRIFT_PREVIEW_ONLY="0"
+          echo "::add-mask::$ADMIN_PASSWORD"
+          echo "::add-mask::$SESSION_SECRET"
+          mkdir -p audit-evidence
+          npm run build
+          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3000 >/tmp/seadrift-admin.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true; rm -rf "$DATA_DIR"' EXIT
+          for i in $(seq 1 40); do curl -fsS http://127.0.0.1:3000/ >/dev/null && break; sleep 1; done
+          python scripts/owner-dashboard-smoke.py http://127.0.0.1:3000 audit-evidence
+      - name: Isolated owner writes, staff permissions and inquiry recovery
+        if: always()
+        run: |
+          set -euo pipefail
+          export DATA_DIR="$(mktemp -d)" ADMIN_EMAIL="owner-demo@example.invalid" ADMIN_PASSWORD="$(openssl rand -hex 24)9a" STAFF_TEST_PASSWORD="$(openssl rand -hex 24)9a" SESSION_SECRET="$(openssl rand -hex 32)" SEADRIFT_PREVIEW_ONLY="0" SEADRIFT_INQUIRIES_ENABLED="1"
+          export RESEND_API_KEY="fixture-not-real" NOTIFY_EMAIL="owner-demo@example.invalid" NOTIFY_FROM="TEST <sender@example.invalid>" SEADRIFT_TEST_MAIL_URL="http://127.0.0.1:3002/emails"
+          echo "::add-mask::$ADMIN_PASSWORD"
+          echo "::add-mask::$STAFF_TEST_PASSWORD"
+          echo "::add-mask::$SESSION_SECRET"
+          echo '[{"id":"test","title":"TEST menu section","items":[{"id":"test-item","name":"TEST fixture dish","priceCents":1234,"desc":"Local fixture only"}]}]' > "$DATA_DIR/menu.json"
+          mkdir -p audit-evidence
+          node scripts/audit-mail-fixture.mjs > /tmp/mail-fixture.log 2>&1 &
+          fixture=$!
+          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3000 >/tmp/seadrift-write.log 2>&1 &
+          server=$!
+          trap 'kill "$server" "$fixture" 2>/dev/null || true; rm -rf "$DATA_DIR"' EXIT
+          for i in $(seq 1 40); do curl -fsS http://127.0.0.1:3000/ >/dev/null && break; sleep 1; done
+          python scripts/owner-dashboard-write-smoke.py audit-evidence write
+          kill "$server"
+          wait "$server" || true
+          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3000 >/tmp/seadrift-restart.log 2>&1 &
+          server=$!
+          for i in $(seq 1 40); do curl -fsS http://127.0.0.1:3000/ >/dev/null && break; sleep 1; done
+          python scripts/owner-dashboard-write-smoke.py audit-evidence restart
+      - name: Enforce release dependency gate
+        if: always()
+        run: npm audit --audit-level=high --package-lock-only
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: finish-audit-evidence
+          path: audit-evidence/
+          if-no-files-found: warn
+          retention-days: 14

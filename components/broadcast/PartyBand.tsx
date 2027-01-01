@@ -5,7 +5,7 @@ import styles from "./broadcast.module.css";
 /** The teal "Bring the whole crew" band that closes each Broadcast page. */
 export function PartyBand({
   title = "Bring the whole crew",
-  text = "We'll help celebrate any party: birthdays, game days, whatever you've got. Call and ask for a manager, or send us the details.",
+  text = "We'll help celebrate any party: birthdays, game days, whatever you've got. Call and ask for a manager.",
 }: {
   title?: string;
   text?: string;

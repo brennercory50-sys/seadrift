@@ -62,7 +62,8 @@ export function readDoc<T>(name: DocName): T | undefined {
   } catch (error) {
     // A damaged file must not take the site down: fall back to the
     // last good copy, then to the defaults.
-    console.error(`[store] could not read ${name}:`, error);
+    if (name === "messages" || name === "users") console.error(`[store] could not read ${name}`);
+    else console.error(`[store] could not read ${name}:`, error);
     try {
       return JSON.parse(readFileSync(path.join(DATA_DIR, `${name}.bak.json`), "utf8")) as T;
     } catch {
@@ -104,7 +105,28 @@ export function writeDoc(name: DocName, value: unknown): Promise<void> {
  */
 export function updateDoc<T>(name: DocName, fallback: T, change: (current: T) => T): Promise<T> {
   return serial(async () => {
-    const next = change(readDoc<T>(name) ?? structuredClone(fallback));
+    // Never replace a damaged or unexpectedly missing inquiry ledger with defaults.
+    // The dashboard may show the backup for recovery, but writes require the primary.
+    let current: T;
+    if (name === "messages") {
+      try {
+        const raw: unknown = JSON.parse(await fs.readFile(fileFor(name), "utf8"));
+        if (!Array.isArray(raw)) throw new Error("Invalid message ledger");
+        current = raw as T;
+      } catch (error) {
+        if (!(error && typeof error === "object" && "code" in error && error.code === "ENOENT")) throw error;
+        try {
+          await fs.access(path.join(DATA_DIR, "messages.bak.json"));
+          throw new Error("Message ledger missing; restore backup before accepting inquiries");
+        } catch (backupError) {
+          if (!(backupError && typeof backupError === "object" && "code" in backupError && backupError.code === "ENOENT")) throw backupError;
+        }
+        current = structuredClone(fallback);
+      }
+    } else {
+      current = readDoc<T>(name) ?? structuredClone(fallback);
+    }
+    const next = change(current);
     await writeNow(name, next);
     return next;
   });

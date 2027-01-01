@@ -52,12 +52,12 @@ function siteData(): SiteData {
       facebookUrl: f.FACEBOOK_URL,
       instagramUrl: f.INSTAGRAM_URL,
       orderOnlineUrl: process.env.SEADRIFT_PREVIEW_ONLY === "1" ? "" : settings.orderOnlineUrl,
-      showBartendersTonight: settings.showBartendersTonight,
+      showBartendersTonight: process.env.SEADRIFT_STAFF_PUBLIC === "1" && process.env.SEADRIFT_PREVIEW_ONLY === "0" && settings.showBartendersTonight,
       backdrops: settings.backdrops,
     },
     announcement: activeAnnouncement(settings),
-    tonight: tonightOn(),
-    staffNames: Object.fromEntries(getStaff().map((member) => [member.id, member.name])),
+    tonight: (() => { const entry = tonightOn(); return entry && !(process.env.SEADRIFT_STAFF_PUBLIC === "1" && process.env.SEADRIFT_PREVIEW_ONLY === "0") ? { ...entry, bartenders: [] } : entry; })(),
+    staffNames: process.env.SEADRIFT_STAFF_PUBLIC === "1" && process.env.SEADRIFT_PREVIEW_ONLY === "0" ? Object.fromEntries(getStaff().map((member) => [member.id, member.name])) : {},
     food,
   };
 }
@@ -81,7 +81,7 @@ const permanentMarker = Permanent_Marker({
 });
 
 export const metadata: Metadata = {
-  ...(process.env.SEADRIFT_PREVIEW_ONLY === "1" ? { robots: { index: false, follow: false } } : {}),
+  ...(process.env.SEADRIFT_PREVIEW_ONLY !== "0" ? { robots: { index: false, follow: false } } : {}),
   metadataBase: new URL("https://www.seadriftobs.com"),
   title: {
     template: "%s | Seadrift Sports Bar & Grill",
@@ -113,7 +113,7 @@ export default function RootLayout({
               Skip to main content
             </a>
             <PublicOnly>
-              {process.env.SEADRIFT_PREVIEW_ONLY === "1" && <div role="note" style={{padding:"8px 12px",background:"#05343c",color:"#fff",textAlign:"center",fontSize:"13px",fontWeight:600}}>Owner demonstration · Not accepting orders or inquiries</div>}
+              {process.env.SEADRIFT_PREVIEW_ONLY !== "0" && <div role="note" style={{padding:"8px 12px",background:"#05343c",color:"#fff",textAlign:"center",fontSize:"13px",fontWeight:600}}>Website preview · Not the official SeaDrift website · Business details pending owner confirmation · No online orders or inquiries</div>}
               <PageBackdrop />
               <AnnouncementBar />
               <SiteHeader />

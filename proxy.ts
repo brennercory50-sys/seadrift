@@ -9,8 +9,12 @@ import { sessionSecret } from "@/lib/server/secret";
  */
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  if (process.env.SEADRIFT_PREVIEW_ONLY === "1") {
-    if (pathname === "/admin" || pathname.startsWith("/admin/")) return new NextResponse("Owner administration is disabled in the public demonstration.", { status: 403, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
+  const preview = process.env.SEADRIFT_PREVIEW_ONLY;
+  // Fail closed: the owner dashboard only opens when preview mode is explicitly off.
+  if (preview !== "0" && (pathname === "/admin" || pathname.startsWith("/admin/"))) {
+    return new NextResponse("Owner administration is disabled in the public demonstration.", { status: 403, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
+  }
+  if (preview === "1") {
     if (pathname === "/shop" || pathname.startsWith("/shop/") || pathname === "/order" || pathname.startsWith("/order/") || pathname === "/careers-demo.html") return new NextResponse("This feature is not available in the owner demonstration.", { status: 404, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
   }
   if (!pathname.startsWith("/admin")) return NextResponse.next();

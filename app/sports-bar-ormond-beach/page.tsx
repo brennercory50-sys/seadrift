@@ -25,7 +25,7 @@ import aerial from "@/public/photos/aerial.jpg";
 const PATH = "/sports-bar-ormond-beach";
 const TITLE = "Sports Bar in Ormond Beach, FL | Seadrift Sports Bar & Grill";
 const DESCRIPTION =
-  "Smoke-free sports bar on A1A in Ormond Beach, FL: 42 TVs, every NFL & college game, happy hour 11AM–7PM, pool, darts, karaoke, live music, food till 1AM.";
+  "Smoke-free sports bar on A1A in Ormond Beach, FL: sports on big screens, happy hour 11AM–7PM, pool, darts, karaoke, live music, food till 1AM.";
 
 export const metadata = pageMetadata({
   path: PATH,
@@ -50,7 +50,7 @@ const FAQS: FaqItem[] = [
   },
   {
     q: "Does Seadrift show NFL and college football?",
-    a: "Yes. Seadrift shows every NFL and college football game, on 42 flat screens.",
+    a: "Call 386-333-9786 to confirm your game and channel.",
   },
   {
     q: "Does Seadrift have a happy hour?",
@@ -149,10 +149,9 @@ export default function SportsBarPage() {
                   wherever you look.
                 </p>
 
-                <h3>Every game, on 42 screens</h3>
+                <h3>Sports on the big screens</h3>
                 <p>
-                  Every NFL and college football game plays on 42 flat screens throughout the
-                  bar, and Seadrift is the home of the Ormond Beach Browns Backers.{" "}
+                  Ask the bar which games and channels are available today.{" "}
                   <Link href="/game-day">Game day at Seadrift</Link>.
                 </p>
 

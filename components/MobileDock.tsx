@@ -6,9 +6,8 @@ import { useCart } from "./CartProvider";
 import { formatPrice } from "@/lib/menu";
 import { useSiteData } from "./SiteData";
 
-/* Phone bottom bar: the three things people reach for most. "Order Food"
-   follows the owner's order link when one is set in the dashboard, the
-   same as the header's Order Online button; otherwise it opens the menu. */
+/* Phone bottom bar: the three things people reach for most. With items in
+   the cart on the menu page it becomes the "View order" bar instead. */
 export function MobileDock() {
   const { settings, previewOnly } = useSiteData();
   const pathname = usePathname();
@@ -27,20 +26,12 @@ export function MobileDock() {
   return (
     <nav className="dock" aria-label="Quick actions">
       {settings.orderOnlineUrl ? (
-        <a className="btn btn-brand btn-sm" href={settings.orderOnlineUrl} rel="noopener">
-          Order Food
-        </a>
+        <a className="btn btn-brand btn-sm" href={settings.orderOnlineUrl} rel="noopener">Order Food</a>
       ) : (
-        <Link className="btn btn-brand btn-sm" href="/menu">
-          View Menu
-        </Link>
+        <Link className="btn btn-brand btn-sm" href="/menu">View Menu</Link>
       )}
-      <Link className="btn btn-ghost btn-sm" href="/game-day">
-        Today&apos;s Games
-      </Link>
-      <a className="btn btn-ghost btn-sm" href={settings.directionsUrl}>
-        Directions
-      </a>
+      <a className="btn btn-ghost btn-sm" href={settings.tel}>Call</a>
+      <a className="btn btn-ghost btn-sm" href={settings.directionsUrl}>Directions</a>
     </nav>
   );
 }

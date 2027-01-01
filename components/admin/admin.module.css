@@ -772,3 +772,12 @@
 
 /* Management console: coastal identity, high-contrast working surfaces. */
 .app{--bg:#eaf1f2;--line:#cfdee0;--radius:14px;--teal:#00747d}.side{background:linear-gradient(160deg,#102c35,#08161d 65%);border-right:1px solid #335d64}.brand{padding-block:12px;border-bottom:1px solid #39616b}.nav a{min-height:44px}.nav a[aria-current=page]{background:#0a6269;box-shadow:inset 3px 0 #77e8ea}.main{background:radial-gradient(ellipse at 100% 0,#c5e5e8,transparent 45%),var(--bg)}.inner{max-width:1160px;margin-inline:auto}.pageHead{padding:20px;border:1px solid #c2d7db;border-radius:var(--radius);background:linear-gradient(130deg,#fff,#e7f6f6)}.card,.stat{box-shadow:0 5px 16px #1b4d5510}.card{border-top:3px solid #92cbd0}.stat{min-height:92px}.stat b{color:#12535f}.quickLinks a{border-left:4px solid #62bac1}.app button:focus-visible,.app input:focus-visible,.app select:focus-visible,.app a:focus-visible{outline:3px solid #00838d;outline-offset:2px}@media(max-width:600px){.pageHead{padding:14px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:14px}.table th,.table td{overflow-wrap:anywhere}.main{padding-inline:12px}}
+
+/* Menu edits must expand inside the card rather than forcing the viewport wider. */
+.menuRowActions{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;min-width:0;max-width:100%}
+.menuRowActions:has(.menuItemEdit[open]){flex:1 1 100%}
+.menuItemEdit{min-width:0;max-width:100%}
+.menuItemEdit[open]{flex:1 1 100%;width:100%}
+.menuItemEdit .itemBody,.menuItemEdit .form,.menuItemEdit .grid2>*{min-width:0;max-width:100%}
+.menuItemEdit>summary{min-height:44px}
+@media(max-width:600px){.menuRowActions{width:100%;justify-content:flex-start}.menuRow{min-width:0}.menuItemEdit[open]{width:100%}.menuItemEdit .field input,.menuItemEdit .field textarea{min-width:0;width:100%}}
