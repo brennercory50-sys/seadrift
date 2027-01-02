@@ -24,7 +24,7 @@ jobs:
           cache: npm
       - name: Verify resolved dependency snapshot
         run: |
-          node -e 'const fs=require("node:fs"),crypto=require("node:crypto");const hash=crypto.createHash("sha256").update(JSON.stringify(JSON.parse(fs.readFileSync("package-lock.json","utf8")))).digest("hex");if(hash!=="0ddbcb4ac880d600b2f9526cb3b7b455799ab9306f813fa2d181620505d10d0a")throw Error("Unexpected lockfile digest: "+hash)'
+          node -e 'const fs=require("node:fs"),crypto=require("node:crypto");const hash=crypto.createHash("sha256").update(JSON.stringify(JSON.parse(fs.readFileSync("package-lock.json","utf8")))).digest("hex");if(hash!=="99272b7c813e0b21d2e626f23f2fc84c5fb9ebfeb527fee53b14444f155bfc24")throw Error("Unexpected lockfile digest: "+hash)'
       - run: npm ci
       - name: Inspect installed Next.js documentation
         run: |
