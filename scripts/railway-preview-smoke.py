@@ -13,7 +13,7 @@ with sync_playwright() as p:
         response = page.goto(base+path,wait_until="domcontentloaded")
         assert response and response.ok, path
         assert "noindex" in response.headers.get("x-robots-tag",""), path
-        expect(page.get_by_text("Owner demonstration · Not accepting orders or inquiries",exact=True)).to_be_visible()
+        expect(page.get_by_text("Owner demonstration · Not the official SeaDrift website · Not accepting orders or inquiries",exact=True)).to_be_visible()
         assert page.locator('a[href="/shop"],a[href="/order"],button[aria-label^="Add "],button[aria-label^="Your order"]').count()==0, path
         if path=="/contact":
             assert page.locator("main form").count()==0

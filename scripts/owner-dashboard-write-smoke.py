@@ -68,7 +68,7 @@ with sync_playwright() as p:
         page.goto(BASE+"/admin/users")
         page.get_by_label("Name",exact=True).fill("TEST Staff")
         page.get_by_label("Email",exact=True).fill(STAFF)
-        page.get_by_label("Password",exact=True).fill(PASSWORD)
+        page.locator('input[name="password"]').fill(PASSWORD)
         page.get_by_label("Access",exact=True).select_option("staff")
         page.get_by_role("button",name="Create login").click()
         expect(page.get_by_text(STAFF,exact=True)).to_be_visible(timeout=15000)

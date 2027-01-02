@@ -42,7 +42,7 @@ def inspect(browser,engine,path,width,axe=False,shot=False):
         for link in m["links"]:
             u=urlsplit(link)
             if u.hostname=="127.0.0.1":links.add(u.path+("?" + u.query if u.query else "")+("#"+u.fragment if u.fragment else ""))
-        check(record,page.get_by_text("Website preview",exact=False).count()>0,"Missing preview banner")
+        check(record,page.get_by_text("Owner demonstration",exact=False).count()>0,"Missing preview banner")
         if path=="/contact":check(record,page.locator("main form").count()==0,"Inquiry forms exposed");check(record,page.locator('main a[href="tel:+13863339786"]').count()>0,"Missing phone action")
         if path=="/":check(record,page.locator("[data-count]").all_text_contents()==["42","3","4"],"Wrong initial stats")
         if axe:
@@ -88,8 +88,9 @@ def scenario(browser):
         page.unroute("**/api/games")
     run("Scoreboard current-day filter, cache header, feed failure",games)
     def routes():
-        for route,dest in [("/shop","/menu"),("/order","/menu"),("/careers-demo.html","/contact")]:
-            r=ctx.request.get(BASE+route,max_redirects=0);assert r.status in (303,307,308),(route,r.status);assert urlsplit(urljoin(BASE,r.headers["location"])).path==dest
+        # Demo mode hides commerce outright (404) rather than redirecting it.
+        for route in ["/shop","/order","/careers-demo.html"]:
+            r=ctx.request.get(BASE+route,max_redirects=0);assert r.status==404,(route,r.status)
         assert ctx.request.get(BASE+"/admin",max_redirects=0).status==403
         assert ctx.request.get(BASE+"/audit-test-missing-page").status==404
         assert "<loc>" not in ctx.request.get(BASE+"/sitemap.xml").text()
