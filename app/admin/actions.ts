@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
 import {
   type ActionState,
   FieldError,
@@ -658,12 +659,16 @@ export const addUser = guarded("owner", async (_user, form) => {
     password,
   });
   if (error) throw new FieldError(error);
+  // Logins live outside the content store, so nothing else refreshes this
+  // list: without this the new login only appeared after a manual reload.
+  revalidatePath("/admin/users");
   return done("Login created. Give them the email and password.");
 });
 
 export const deleteUser = guarded("owner", async (user, form) => {
   const error = await removeUser(text(form, "id", { required: true }), user);
   if (error) throw new FieldError(error);
+  revalidatePath("/admin/users");
   return done("Removed.");
 });
 
