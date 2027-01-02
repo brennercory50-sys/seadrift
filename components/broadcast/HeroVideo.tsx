@@ -28,16 +28,24 @@ export function HeroVideo() {
       if(document.visibilityState !== "visible" || !visible.current){el.pause();return;}
       if(requested.current) play(el);
     };
+    let ready = false;
+    const defer = window.setTimeout(() => {
+      ready = true;
+      if (visible.current && auto() && !el.getAttribute("src")) {
+        requested.current = true;
+        update();
+      }
+    }, 2500);
     const observer=new IntersectionObserver(entries=>{
       visible.current=entries.some(e=>e.isIntersecting);
-      if(visible.current && auto() && !el.getAttribute("src")) requested.current=true;
+      if(ready && visible.current && auto() && !el.getAttribute("src")) requested.current=true;
       update();
     },{threshold:0.25});
     const onMotion=()=>{if(motion.matches){requested.current=false;el.pause();}};
     observer.observe(el);
     document.addEventListener("visibilitychange",update);
     motion.addEventListener("change",onMotion);
-    return ()=>{observer.disconnect();el.pause();document.removeEventListener("visibilitychange",update);motion.removeEventListener("change",onMotion);};
+    return ()=>{window.clearTimeout(defer);observer.disconnect();el.pause();document.removeEventListener("visibilitychange",update);motion.removeEventListener("change",onMotion);};
   },[]);
   function toggle(){
     const el=video.current;

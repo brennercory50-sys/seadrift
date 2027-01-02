@@ -14,7 +14,7 @@ export function GalleryViewer({photos}:{photos:Photo[]}) {
   return <>
     <ul className={pages.gallery}>
       {photos.map((item,i)=><li key={item.id}><figure>
-        <button type="button" className={pages.galleryOpen} aria-label={`Enlarge ${item.alt||"photo"}`} onClick={e=>{opener.current=e.currentTarget;setActive(i);dialog.current?.showModal();}}>
+        <button type="button" className={pages.galleryOpen} aria-label={`View photo ＋ ${item.alt||"photo"}`} onClick={e=>{opener.current=e.currentTarget;setActive(i);dialog.current?.showModal();}}>
           {/* eslint-disable-next-line @next/next/no-img-element -- existing optimized and owner-resized assets */}
           <img src={item.url} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async"/>
           <span aria-hidden="true">View photo ＋</span>

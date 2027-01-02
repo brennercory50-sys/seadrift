@@ -95,7 +95,7 @@ function useLiveBoard(initial: Board): Board {
       }
     };
 
-    lastFetch.current = Date.now();
+    void refresh();
     schedule();
     document.addEventListener("visibilitychange", onVisible);
     return () => {
@@ -126,15 +126,15 @@ function TeamRow({ team, game }: { team: GameTeam; game: Game }) {
   );
 }
 
-function GameCard({ game }: { game: Game }) {
+function GameCard({ game, delayed }: { game: Game; delayed: boolean }) {
   return (
     <li className={styles.card} data-state={game.state} data-browns={game.browns ? "" : undefined}>
       <div className={styles.cardTop}>
         <span>{game.leagueLabel}</span>
         <span className={styles.status}>
-          {game.state === "live" && <i className={styles.dot} aria-hidden="true" />}
-          {game.state === "live" && <span className={styles.sr}>Live: </span>}
-          {statusText(game)}
+          {!delayed && game.state === "live" && <i className={styles.dot} aria-hidden="true" />}
+          {!delayed && game.state === "live" && <span className={styles.sr}>Live: </span>}
+          {delayed && game.state === "live" ? "Delayed" : statusText(game)}
         </span>
       </div>
 
@@ -164,6 +164,15 @@ function GameCard({ game }: { game: Game }) {
 /** Today's games across the big leagues, with start times, channels and live scores. */
 export function GamesBoard({ initial, detailed = false, compact = false }: { initial: Board; detailed?: boolean; compact?: boolean }) {
   const board = useLiveBoard(initial);
+  const [checkedAt, setCheckedAt] = useState(0);
+  useEffect(() => {
+    const tick = () => setCheckedAt(Date.now());
+    const first = window.setTimeout(tick, 0);
+    const timer = window.setInterval(tick, 30_000);
+    return () => { window.clearTimeout(first); window.clearInterval(timer); };
+  }, []);
+  const delayed = checkedAt - Date.parse(board.updatedAt) > 5 * LIVE_REFRESH_MS ||
+    board.games.some(game => game.state === "live" && board.failed.includes(game.league));
   const [league, setLeague] = useState<LeagueKey | "all">("all");
   const [showAll, setShowAll] = useState(false);
   const [query, setQuery] = useState("");
@@ -203,9 +212,9 @@ export function GamesBoard({ initial, detailed = false, compact = false }: { ini
           <b>{dayLabel(board.day)}</b>
           <span>
             {board.games.length} {board.games.length === 1 ? "game" : "games"}
-            {liveCount > 0 && ` · ${liveCount} live now`}
+            {!delayed && liveCount > 0 && ` · ${liveCount} live now`}
           </span>
-          <span>Feed checked {clock(board.updatedAt)} ET</span>
+          <span>{delayed && "Scores delayed · "}Feed checked {clock(board.updatedAt)} ET</span>
         </p>
 
         {leagues.length > 1 && (
@@ -256,8 +265,8 @@ export function GamesBoard({ initial, detailed = false, compact = false }: { ini
         </p>
       ) : detailed ? (
         <>
-          <div className={styles.detailHeading}><h3>Live now</h3><span>{liveGames.length} live</span></div>
-          {liveGames.length ? <ul className={styles.grid}>{liveGames.map(game => <GameCard key={game.id} game={game} />)}</ul> : <p className={styles.empty}>No games currently live for this selection.</p>}
+          <div className={styles.detailHeading}><h3>{delayed ? "Last reported scores" : "Live now"}</h3><span>{liveGames.length} games</span></div>
+          {liveGames.length ? <ul tabIndex={0} aria-label="Game scores" className={styles.grid}>{liveGames.map(game => <GameCard delayed={delayed} key={game.id} game={game} />)}</ul> : <p className={styles.empty}>No games currently live for this selection.</p>}
           <div className={styles.scheduleSplit}>
             <section className={styles.schedulePanel}>
               <h3>Today&apos;s games</h3>
@@ -274,9 +283,9 @@ export function GamesBoard({ initial, detailed = false, compact = false }: { ini
           </div>
         </>
       ) : (
-        <ul className={styles.grid} data-compact={compact || undefined} data-collapsed={showAll ? undefined : ""}>
+        <ul tabIndex={0} aria-label="Game scores" className={styles.grid} data-compact={compact || undefined} data-collapsed={showAll ? undefined : ""}>
           {visible.map((game) => (
-            <GameCard key={game.id} game={game} />
+            <GameCard delayed={delayed} key={game.id} game={game} />
           ))}
         </ul>
       )}

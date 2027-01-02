@@ -16,7 +16,7 @@ export function MobileDock() {
 
   if (!previewOnly && pathname === "/menu" && count > 0) {
     return (
-      <div className="dock" style={{ paddingBottom: "max(.65rem, env(safe-area-inset-bottom))" }}>
+      <div role="navigation" aria-label="Quick actions" className="dock" style={{ paddingBottom: "max(.65rem, env(safe-area-inset-bottom))" }}>
         <button type="button" className="btn btn-brand" onClick={openDrawer} aria-label={`View order, ${count} items, subtotal ${formatPrice(subtotalCents)}`} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: ".5rem", minHeight: 48 }}>
           <span>View order ({count})</span><span>{formatPrice(subtotalCents)} ›</span>
         </button>

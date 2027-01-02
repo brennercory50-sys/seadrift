@@ -60,7 +60,7 @@ export function SiteHeader() {
 
   return (
     <>
-      <div className="util">
+      <div className="util" role="region" aria-label="Venue address and phone">
         <div className="wrap">
           <span className="pin">
             <svg viewBox="0 0 24 24" aria-hidden="true">

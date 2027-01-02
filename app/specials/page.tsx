@@ -11,14 +11,17 @@ import styles from "@/components/broadcast/broadcast.module.css";
 import { getBarConfig, dailyOffers, upcomingEvents, today } from "@/lib/server/content";
 import { closureFor, DAY_NAMES, barTimeLabel } from "@/lib/schedule";
 import { shortDateLabel, rangeLabel, timeLabel, weekdayOf, addDays } from "@/lib/content/time";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { BUSINESS_ID, businessNode, graph, websiteNode, webPageNode, breadcrumbNode, pageMetadata } from "@/lib/seo";
 import tacos from "@/public/photos/tacos.jpg";
 import cards from "./page.module.css";
 
-export const metadata = pageMetadata({
+const details = {
   path: "/specials", title: "Daily Specials | Seadrift Sports Bar & Grill",
   description: "Explore weekly food and drink specials and upcoming events at Seadrift in Ormond Beach."
-});
+};
+export const metadata = pageMetadata(details);
+const crumbs = [{name:"Home",path:"/"},{name:"Specials",path:"/specials"}];
 
 export default function SpecialsPage() {
   const day = today();
@@ -28,26 +31,41 @@ export default function SpecialsPage() {
   const events = upcomingEvents(day).slice(0, 4);
   return (
     <main id="main" className={`${styles.home} ${fontVariables}`}>
-      <PageHero crumbs={[{name:"Home",path:"/"},{name:"Specials",path:"/specials"}]}
+      <JsonLd data={graph([
+        businessNode(),
+        websiteNode,
+        webPageNode({path: details.path, name: details.title, description: details.description}),
+        breadcrumbNode(details.path, crumbs),
+        ...(closed ? [] : offers.map(offer => ({
+          "@type": "Offer",
+          name: offer.name,
+          description: [offer.detail, offer.price].filter(Boolean).join(" - "),
+          seller: {"@id": BUSINESS_ID},
+        }))),
+      ])} />
+      <PageHero crumbs={crumbs}
         eyebrow="Food · drinks · good times" title="Daily" accent="specials."
         intro="Check the weekly lineup and current specials straight from the bar."
         photo={bar} stats={[{label:"Happy hour",value:config.labels.happyHour}]}
         ctas={<Link className={`${styles.btn} ${styles.btnTeal}`} href="/menu">Full menu</Link>} />
       <section className={styles.section} aria-labelledby="week-title">
         <div className="wrap">
-          <SectionHead id="week-title" title="This week's" accent="specials" kick="Weekly lineup" />
+          <SectionHead id="week-title" title="Daily" accent="specials" kick="Next seven days" />
           <div className={cards.week}>
-            {([1,2,3,4,5,6,0] as const).map(n => {
+            {Array.from({length: 7}, (_, offset) => {
+              const date = addDays(day, offset);
+              const n = weekdayOf(date);
               const entry = config.week.find(e => e.day === n);
-              const date = addDays(day, (n - weekdayOf(day) + 7) % 7);
+              const stageTime = entry?.stage && !entry.stage.approximate
+                ? `${barTimeLabel(entry.stage.from)} – ${barTimeLabel(entry.stage.to)}` : "";
               const closure = closureFor(date, config);
               return <article key={n} className={cards.card} data-today={n === weekdayOf(day) || undefined}>
-                <h3>{DAY_NAMES[n]}</h3>
+                <h3>{DAY_NAMES[n]}</h3><time dateTime={date}>{offset === 0 && "Today, "}{shortDateLabel(date).split(", ").pop()}</time>
                 <div className={cards.weekArt}>{/taco/i.test(entry?.allDay?.title ?? "") ? <Image src={tacos} alt="" fill sizes="180px" /> : /pool/i.test(entry?.allDay?.title ?? "") ? <Image src={pool} alt="" fill sizes="180px" /> : <CoastalIcon name={/music|entertainment/i.test(entry?.night?.title ?? "") ? "music" : /karaoke/i.test(entry?.night?.title ?? "") ? "mic" : /fish|food/i.test(entry?.allDay?.title ?? "") ? "food" : "drinks"} />}</div>
                 {closure?.closed ? <><b>Closed · {closure.label}</b>{closure.note && <p>{closure.note}</p>}</> : <>
                 {closure && <p>{closure.label}{closure.note ? ` · ${closure.note}` : ""}</p>}
                 {entry?.allDay && <><b>{entry.allDay.title}</b><p>{entry.allDay.detail}</p></>}
-                {entry?.night && <><b>{entry.night.title}</b><p>{entry.night.detail}</p>{entry.stage && !entry.stage.approximate && <p>{barTimeLabel(entry.stage.from)} – {barTimeLabel(entry.stage.to)}</p>}</>}
+                {entry?.night && <><b>{entry.night.title}</b><p>{entry.night.detail}</p>{stageTime && entry.night.detail !== stageTime && <p>{stageTime}</p>}</>}
                 <p>{n === 0 && config.happyHourAllDaySunday ? "All-day happy hour" : config.labels.happyHour}</p></>}
               </article>;
             })}
@@ -56,7 +74,7 @@ export default function SpecialsPage() {
       </section>
       <section className={styles.section} aria-labelledby="offers-title">
         <div className="wrap">
-          <SectionHead id="offers-title" title="Featured" accent="promotions" kick="Today at Seadrift" />
+          <SectionHead id="offers-title" title="Featured" accent="promotions" kick={`Today at Seadrift · ${shortDateLabel(day)}`} />
           <ShareActions path="/specials#offers-title" title="SeaDrift daily specials" text="Check the current food and drink specials at SeaDrift. Offers change daily." />
           <div className={cards.offers}>
             {closed ? <p>Closed today. Check back for our next specials.</p> :

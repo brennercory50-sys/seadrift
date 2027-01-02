@@ -12,7 +12,7 @@ const Context = createContext<((item: MenuItemDoc, section: string)=>void) | nul
 export function DemoCustomize({item,section}: {item: MenuItemDoc;section: string}) {
   const customize=useContext(Context);
   if(!customize || item.soldOut || item.hidden) return null;
-  return <button className={styles.customize} type="button" aria-label={`Customize ${item.name}`} onClick={()=>customize(item,section)}>{section==="pizza"?"Build / customize":"Customize +"} </button>;
+  return <button className={styles.customize} type="button" aria-label={`${section==="pizza"?"Build / customize":"Customize +"} ${item.name}`} onClick={()=>customize(item,section)}>{section==="pizza"?"Build / customize":"Customize +"} </button>;
 }
 export function DemoFoodOrder({children}: {children: ReactNode}) {
   const [lines,setLines]=useState<Line[]>([]);

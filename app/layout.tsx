@@ -113,7 +113,7 @@ export default function RootLayout({
               Skip to main content
             </a>
             <PublicOnly>
-              {process.env.SEADRIFT_PREVIEW_ONLY === "1" && <div role="note" style={{padding:"8px 12px",background:"#05343c",color:"#fff",textAlign:"center",fontSize:"13px",fontWeight:600}}>Owner demonstration · Not accepting orders or inquiries</div>}
+              {process.env.SEADRIFT_PREVIEW_ONLY === "1" && <div role="region" aria-label="Demo notice" style={{padding:"8px 12px",background:"#05343c",color:"#fff",textAlign:"center",fontSize:"13px",fontWeight:600}}>Owner demonstration · Not accepting orders or inquiries</div>}
               <PageBackdrop />
               <AnnouncementBar />
               <SiteHeader />

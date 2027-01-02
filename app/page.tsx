@@ -54,7 +54,7 @@ const FEATURES: {icon: CoastalIconName; title:string; text:string; href:string}[
 
 const TITLE = "Seadrift Sports Bar & Grill | Sports Bar in Ormond Beach, FL";
 const DESCRIPTION =
-  "Sports bar & grill on A1A in Ormond Beach, FL: 42 TVs, every NFL & college game, happy hour 11AM–7PM daily, karaoke, live music, pool and darts. Food till 1AM.";
+  "Sports bar & grill on A1A in Ormond Beach, FL: 42 TVs, NFL & college football, happy hour 11AM–7PM daily, karaoke, live music, pool and darts. Food till 1AM.";
 
 export const metadata = pageMetadata({
   path: "/",
@@ -121,7 +121,7 @@ export default async function Home() {
               </h1>
               <div className={styles.heroLocation}><CoastalIcon name="pin" /> {ADDRESS.city}, {ADDRESS.region}</div>
               <p>
-                42 screens with every NFL and college game, pool and darts all day, and
+                42 screens for NFL and college football, pool and darts all day, and
                 the full menu till 1AM and fried food till 2AM on Ocean Shore Blvd.
               </p>
               <div className={styles.ctas}>
