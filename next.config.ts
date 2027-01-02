@@ -13,7 +13,6 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: "/careers-demo.html", destination: "/contact", permanent: false },
       // Old WordPress addresses (from its sitemap, Jan 2027) so existing
       // Google results and shared links land on the new menu, not a 404.
       { source: "/food-menu/:slug*", destination: "/menu", permanent: true },
