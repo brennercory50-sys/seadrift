@@ -1,8 +1,9 @@
 # SeaDrift launch handoff (1 Jan 2027)
 
 Branch `upgrade/all-seven-2027-01-01`. One place for what the owner must
-confirm and what has to happen, in order, before the site goes live. Nothing
-here has been done to the live Railway service or the domain.
+confirm and what has to happen, in order, before the site goes live. The only
+change made to the Railway demo service is the storage volume (step 2, done
+1 Jan 2027); the domain is untouched.
 
 ## 1. Owner sign-off
 
@@ -53,10 +54,11 @@ Tick each line with the owner. Anything not confirmed stays off the site.
 
 ## 2. Go-live steps (in order, each needs a yes)
 
-1. Push this branch; let the GitHub checks run against the real Google Fonts.
-2. Railway: add a volume, mount it, set `DATA_DIR` to the mount path.
-   The service has no volume today, so dashboard edits and inquiries would be
-   lost on every redeploy.
+1. DONE. Branch pushed. No workflow triggers on this branch name, so the
+   Pixel Perfect and nine-phase audit workflows were started by hand.
+2. DONE. Railway volume `seadrift-data` (1 GB) mounted at `/data`. The app
+   picks it up through `RAILWAY_VOLUME_MOUNT_PATH`, so `DATA_DIR` is not
+   needed. The service redeployed the same commit (676901d) successfully.
 3. Railway variables: `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `SESSION_SECRET`,
    `RESEND_API_KEY`, `NOTIFY_EMAIL`, `SEADRIFT_INQUIRIES_ENABLED=1`. Only
    `NEXT_TELEMETRY_DISABLED` and `SEADRIFT_PREVIEW_ONLY` are set now.
@@ -81,6 +83,9 @@ Tick each line with the owner. Anything not confirmed stays off the site.
 - Merged the opt-in 3D billiards scene (`SEADRIFT_IMMERSIVE_DEMO=1`).
 - Fixed the homepage header overlapping the top bars.
 - Tap targets enlarged; redirects for old WordPress addresses.
+- One demo banner wording; the two branches' demo-mode tests reconciled.
+- Owner dashboard fails closed: it opens only when
+  `SEADRIFT_PREVIEW_ONLY=0`. Unset now means closed.
 
 Checked here: 28/28 unit tests, lint, type check, production build, and all
 11 public pages at 320, 390, 768 and 1440px (no sideways scroll, no console
