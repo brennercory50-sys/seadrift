@@ -80,8 +80,8 @@ with sync_playwright() as p:
         sp.locator("summary").filter(has=sp.get_by_text("TEST menu section",exact=True)).click()
         sp.locator("summary").filter(has=sp.get_by_text("TEST fixture dish",exact=True)).click()
         assert sp.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),"Opened menu editor overflows at 390px"
-        sp.get_by_label("Price",exact=True).fill("13.57")
-        sp.get_by_label("Sold out",exact=True).check()
+        sp.locator('input[name="price"]').first.fill("13.57")
+        sp.locator('input[name="soldOut"]').first.check()
         sp.get_by_role("button",name="Save item").click()
         expect(sp.get_by_text("TEST fixture dish saved.",exact=True)).to_be_visible(timeout=15000)
         elapsed=round(time.monotonic()-start,2)
